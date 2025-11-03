@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: 29fb6e78d0c7ccb4b83790020264a661
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7997380372739537019
+    second: Vehicle_0
+  - first:
+      213: 8144728413176581339
+    second: Vehicle_1
+  - first:
+      213: -6941187877599200898
+    second: Vehicle_2
+  - first:
+      213: 8624678294559926024
+    second: Vehicle_3
+  - first:
+      213: -4380943860327066476
+    second: Vehicle_4
+  - first:
+      213: -5420320138099429677
+    second: Vehicle_5
+  - first:
+      213: 1330217267818344666
+    second: Vehicle_6
+  - first:
+      213: 2381193891133340543
+    second: Vehicle_7
+  - first:
+      213: -1497400822179539811
+    second: Vehicle_8
+  - first:
+      213: -2268313202069223358
+    second: Vehicle_9
+  - first:
+      213: 2070270545908351657
+    second: Vehicle_10
+  - first:
+      213: 6524811639672391109
+    second: Vehicle_11
+  - first:
+      213: 677370615918352547
+    second: Vehicle_12
+  - first:
+      213: 8875179597856731893
+    second: Vehicle_13
+  - first:
+      213: -2730461373008504329
+    second: Vehicle_14
+  - first:
+      213: -3416059114088943463
+    second: Vehicle_15
+  - first:
+      213: -7516690248266488011
+    second: Vehicle_16
+  - first:
+      213: -3060471731813162589
+    second: Vehicle_17
+  - first:
+      213: -6410523106486258
+    second: Vehicle_18
+  - first:
+      213: 7338613170883625914
+    second: Vehicle_19
+  - first:
+      213: -3676594235459018452
+    second: Vehicle_20
+  - first:
+      213: -8506530586304132921
+    second: Vehicle_21
+  - first:
+      213: 4053007981652272587
+    second: Vehicle_22
+  - first:
+      213: 3717847742516106869
+    second: Vehicle_23
+  - first:
+      213: 2050948210878435428
+    second: Vehicle_24
+  - first:
+      213: 6452477673962730543
+    second: Vehicle_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vehicle_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 305
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7832dab3176cfe60800000000000000
+      internalID: 7997380372739537019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_1
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 309
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdccb63d653e70170800000000000000
+      internalID: 8144728413176581339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_2
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 263
+        width: 52
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e79b37cb662fbaf90800000000000000
+      internalID: -6941187877599200898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_3
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 262
+        width: 52
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8072441a63301b770800000000000000
+      internalID: 8624678294559926024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_4
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 246
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494d64035c2c333c0800000000000000
+      internalID: -4380943860327066476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_5
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 246
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3deefaf6d8727c4b0800000000000000
+      internalID: -5420320138099429677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_6
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 246
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0376aae81e57210800000000000000
+      internalID: 1330217267818344666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_7
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 246
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7b35565a33bb0120800000000000000
+      internalID: 2381193891133340543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_8
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 246
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d945c93c2e9283be0800000000000000
+      internalID: -1497400822179539811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_9
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 221
+        width: 46
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 248c55729255580e0800000000000000
+      internalID: -2268313202069223358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 217
+        width: 53
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a242ddb7141bbc10800000000000000
+      internalID: 2070270545908351657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_11
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 181
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c5c109cd99cc8a50800000000000000
+      internalID: 6524811639672391109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_12
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 181
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a8d91f7cf0866900800000000000000
+      internalID: 677370615918352547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_13
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 183
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f27b0052d8fa2b70800000000000000
+      internalID: 8875179597856731893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_14
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 183
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f917ec09d37b1ad0800000000000000
+      internalID: -2730461373008504329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_15
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 181
+        width: 52
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9903ef4b558b790d0800000000000000
+      internalID: -3416059114088943463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_16
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 170
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 537ee695b0a5fa790800000000000000
+      internalID: -7516690248266488011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_17
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 84
+        width: 69
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a1e62ccc250785d0800000000000000
+      internalID: -3060471731813162589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_18
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 87
+        width: 81
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08d967c9a939eff0800000000000000
+      internalID: -6410523106486258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_19
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 88
+        width: 70
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab3858a1ccdf7d560800000000000000
+      internalID: 7338613170883625914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_20
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 114
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c216734b50d1afcc0800000000000000
+      internalID: -3676594235459018452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_21
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 78
+        width: 63
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c8c854508bb2f980800000000000000
+      internalID: -8506530586304132921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_22
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 84
+        width: 63
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc5e43a194d2f3830800000000000000
+      internalID: 4053007981652272587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_23
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 20
+        width: 70
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57619a5e2d2789330800000000000000
+      internalID: 3717847742516106869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_24
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 24
+        width: 26
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460d12a088e667c10800000000000000
+      internalID: 2050948210878435428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vehicle_25
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 24
+        width: 26
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f24ffadf14ecb8950800000000000000
+      internalID: 6452477673962730543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vehicle_0: 7997380372739537019
+      Vehicle_1: 8144728413176581339
+      Vehicle_10: 2070270545908351657
+      Vehicle_11: 6524811639672391109
+      Vehicle_12: 677370615918352547
+      Vehicle_13: 8875179597856731893
+      Vehicle_14: -2730461373008504329
+      Vehicle_15: -3416059114088943463
+      Vehicle_16: -7516690248266488011
+      Vehicle_17: -3060471731813162589
+      Vehicle_18: -6410523106486258
+      Vehicle_19: 7338613170883625914
+      Vehicle_2: -6941187877599200898
+      Vehicle_20: -3676594235459018452
+      Vehicle_21: -8506530586304132921
+      Vehicle_22: 4053007981652272587
+      Vehicle_23: 3717847742516106869
+      Vehicle_24: 2050948210878435428
+      Vehicle_25: 6452477673962730543
+      Vehicle_3: 8624678294559926024
+      Vehicle_4: -4380943860327066476
+      Vehicle_5: -5420320138099429677
+      Vehicle_6: 1330217267818344666
+      Vehicle_7: 2381193891133340543
+      Vehicle_8: -1497400822179539811
+      Vehicle_9: -2268313202069223358
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

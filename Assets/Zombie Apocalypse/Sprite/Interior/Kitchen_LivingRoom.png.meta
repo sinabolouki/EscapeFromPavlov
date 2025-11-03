@@ -1,0 +1,2977 @@
+fileFormatVersion: 2
+guid: 82973e628639e734b91d9baab21fb0ff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7543188030672597660
+    second: Kitchen_LivingRoom_0
+  - first:
+      213: -921077787714246029
+    second: Kitchen_LivingRoom_1
+  - first:
+      213: -6866811770580134628
+    second: Kitchen_LivingRoom_2
+  - first:
+      213: -2850801833690976949
+    second: Kitchen_LivingRoom_3
+  - first:
+      213: -2873250994560061834
+    second: Kitchen_LivingRoom_4
+  - first:
+      213: -8036406476340877462
+    second: Kitchen_LivingRoom_5
+  - first:
+      213: 937103809652672178
+    second: Kitchen_LivingRoom_6
+  - first:
+      213: 226762295649194495
+    second: Kitchen_LivingRoom_7
+  - first:
+      213: -2060436326345297262
+    second: Kitchen_LivingRoom_8
+  - first:
+      213: -3128881339437906775
+    second: Kitchen_LivingRoom_9
+  - first:
+      213: 4845783405761384986
+    second: Kitchen_LivingRoom_10
+  - first:
+      213: 3762637111646061541
+    second: Kitchen_LivingRoom_11
+  - first:
+      213: 5108961034523225200
+    second: Kitchen_LivingRoom_12
+  - first:
+      213: -8280575093076894570
+    second: Kitchen_LivingRoom_13
+  - first:
+      213: -1685039148859411348
+    second: Kitchen_LivingRoom_14
+  - first:
+      213: -3119289106660190145
+    second: Kitchen_LivingRoom_15
+  - first:
+      213: 3422802769091568562
+    second: Kitchen_LivingRoom_16
+  - first:
+      213: 4544549473242159860
+    second: Kitchen_LivingRoom_17
+  - first:
+      213: -5535199800449047789
+    second: Kitchen_LivingRoom_18
+  - first:
+      213: -7902518047424700798
+    second: Kitchen_LivingRoom_19
+  - first:
+      213: 5520165873891854384
+    second: Kitchen_LivingRoom_20
+  - first:
+      213: -2655087100541541860
+    second: Kitchen_LivingRoom_21
+  - first:
+      213: 1704568578534345678
+    second: Kitchen_LivingRoom_22
+  - first:
+      213: 4915890273468788139
+    second: Kitchen_LivingRoom_23
+  - first:
+      213: 7346364432729100369
+    second: Kitchen_LivingRoom_24
+  - first:
+      213: -2780078131606412988
+    second: Kitchen_LivingRoom_25
+  - first:
+      213: -3029017799533568019
+    second: Kitchen_LivingRoom_26
+  - first:
+      213: 4160449733338633511
+    second: Kitchen_LivingRoom_27
+  - first:
+      213: 8605116208694692377
+    second: Kitchen_LivingRoom_28
+  - first:
+      213: -2440049663737962130
+    second: Kitchen_LivingRoom_29
+  - first:
+      213: 3266025642600656477
+    second: Kitchen_LivingRoom_30
+  - first:
+      213: -2415475251807546724
+    second: Kitchen_LivingRoom_31
+  - first:
+      213: 7317851298598852269
+    second: Kitchen_LivingRoom_32
+  - first:
+      213: 5356415948042003879
+    second: Kitchen_LivingRoom_33
+  - first:
+      213: 3767837151187477591
+    second: Kitchen_LivingRoom_34
+  - first:
+      213: 2172715949880979842
+    second: Kitchen_LivingRoom_35
+  - first:
+      213: -6563138070547285062
+    second: Kitchen_LivingRoom_36
+  - first:
+      213: 1684091520053725784
+    second: Kitchen_LivingRoom_37
+  - first:
+      213: -7390418984091372735
+    second: Kitchen_LivingRoom_38
+  - first:
+      213: -6589422942613230837
+    second: Kitchen_LivingRoom_39
+  - first:
+      213: 2900183398995341542
+    second: Kitchen_LivingRoom_40
+  - first:
+      213: 8761957249302479560
+    second: Kitchen_LivingRoom_41
+  - first:
+      213: 2483602071127398841
+    second: Kitchen_LivingRoom_42
+  - first:
+      213: -6391110070288930356
+    second: Kitchen_LivingRoom_43
+  - first:
+      213: -5383729138157764525
+    second: Kitchen_LivingRoom_44
+  - first:
+      213: -6569239171806014340
+    second: Kitchen_LivingRoom_45
+  - first:
+      213: -1008477507690362310
+    second: Kitchen_LivingRoom_46
+  - first:
+      213: -7225340854997748938
+    second: Kitchen_LivingRoom_47
+  - first:
+      213: -1331438977053495131
+    second: Kitchen_LivingRoom_48
+  - first:
+      213: -3713990716749486983
+    second: Kitchen_LivingRoom_49
+  - first:
+      213: 4993740836492970120
+    second: Kitchen_LivingRoom_50
+  - first:
+      213: 8071273367796692469
+    second: Kitchen_LivingRoom_51
+  - first:
+      213: -6734597462838451814
+    second: Kitchen_LivingRoom_52
+  - first:
+      213: 5769974408029178062
+    second: Kitchen_LivingRoom_53
+  - first:
+      213: -379507602881361988
+    second: Kitchen_LivingRoom_54
+  - first:
+      213: -4582942958669108004
+    second: Kitchen_LivingRoom_55
+  - first:
+      213: -1275682577587236935
+    second: Kitchen_LivingRoom_56
+  - first:
+      213: -6578095796859145691
+    second: Kitchen_LivingRoom_57
+  - first:
+      213: 7365862559374700556
+    second: Kitchen_LivingRoom_58
+  - first:
+      213: 4223755032515736333
+    second: Kitchen_LivingRoom_59
+  - first:
+      213: 2563368178198249387
+    second: Kitchen_LivingRoom_60
+  - first:
+      213: 6807786807087886867
+    second: Kitchen_LivingRoom_61
+  - first:
+      213: 7023360637561321552
+    second: Kitchen_LivingRoom_62
+  - first:
+      213: 1890367490838616025
+    second: Kitchen_LivingRoom_63
+  - first:
+      213: -2716870815247329870
+    second: Kitchen_LivingRoom_64
+  - first:
+      213: 4757439178514886874
+    second: Kitchen_LivingRoom_65
+  - first:
+      213: 8236241987903559487
+    second: Kitchen_LivingRoom_66
+  - first:
+      213: 6592507440288284194
+    second: Kitchen_LivingRoom_67
+  - first:
+      213: 6385015920004617878
+    second: Kitchen_LivingRoom_68
+  - first:
+      213: 4191533181686264667
+    second: Kitchen_LivingRoom_69
+  - first:
+      213: -4035899719580174940
+    second: Kitchen_LivingRoom_70
+  - first:
+      213: 2810948032106460842
+    second: Kitchen_LivingRoom_71
+  - first:
+      213: 2639930161317105198
+    second: Kitchen_LivingRoom_72
+  - first:
+      213: -4306044555707988319
+    second: Kitchen_LivingRoom_73
+  - first:
+      213: 6187487826105598395
+    second: Kitchen_LivingRoom_74
+  - first:
+      213: 6038145678891019754
+    second: Kitchen_LivingRoom_75
+  - first:
+      213: -5840017339038052147
+    second: Kitchen_LivingRoom_76
+  - first:
+      213: 3331855288256601390
+    second: Kitchen_LivingRoom_77
+  - first:
+      213: 6706526121898883464
+    second: Kitchen_LivingRoom_78
+  - first:
+      213: 6337418942611709465
+    second: Kitchen_LivingRoom_79
+  - first:
+      213: 6870262890452871006
+    second: Kitchen_LivingRoom_80
+  - first:
+      213: 6527150753835179603
+    second: Kitchen_LivingRoom_81
+  - first:
+      213: -4863786915892277124
+    second: Kitchen_LivingRoom_82
+  - first:
+      213: 6012960054151117339
+    second: Kitchen_LivingRoom_83
+  - first:
+      213: -12720182855775587
+    second: Kitchen_LivingRoom_84
+  - first:
+      213: 570786887964168737
+    second: Kitchen_LivingRoom_85
+  - first:
+      213: -1884613529084323103
+    second: Kitchen_LivingRoom_86
+  - first:
+      213: -2312722716101784362
+    second: Kitchen_LivingRoom_87
+  - first:
+      213: 9035878325088709140
+    second: Kitchen_LivingRoom_88
+  - first:
+      213: -6970172372612168986
+    second: Kitchen_LivingRoom_89
+  - first:
+      213: -8677555719853967707
+    second: Kitchen_LivingRoom_90
+  - first:
+      213: -281693417843262286
+    second: Kitchen_LivingRoom_91
+  - first:
+      213: 2995847911488833871
+    second: Kitchen_LivingRoom_92
+  - first:
+      213: 5051895096353684364
+    second: Kitchen_LivingRoom_93
+  - first:
+      213: -2319256898181466919
+    second: Kitchen_LivingRoom_94
+  - first:
+      213: -5684042810845064685
+    second: Kitchen_LivingRoom_95
+  - first:
+      213: -4398188516764566453
+    second: Kitchen_LivingRoom_96
+  - first:
+      213: -6682556654385153234
+    second: Kitchen_LivingRoom_97
+  - first:
+      213: -7689393464895537076
+    second: Kitchen_LivingRoom_98
+  - first:
+      213: -2083827229123646370
+    second: Kitchen_LivingRoom_99
+  - first:
+      213: 6583837423412122480
+    second: Kitchen_LivingRoom_100
+  - first:
+      213: 2568550785386603139
+    second: Kitchen_LivingRoom_101
+  - first:
+      213: 984843754960141248
+    second: Kitchen_LivingRoom_102
+  - first:
+      213: 8253231862742417258
+    second: Kitchen_LivingRoom_103
+  - first:
+      213: -508034394714429043
+    second: Kitchen_LivingRoom_104
+  - first:
+      213: 7359295684100405249
+    second: Kitchen_LivingRoom_105
+  - first:
+      213: -6951926561149329491
+    second: Kitchen_LivingRoom_106
+  - first:
+      213: -6888436465966927772
+    second: Kitchen_LivingRoom_107
+  - first:
+      213: -5995851895915990153
+    second: Kitchen_LivingRoom_108
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1196
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c92f7326c89cea860800000000000000
+      internalID: 7543188030672597660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 1223
+        width: 77
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37a2ac4d1aca733f0800000000000000
+      internalID: -921077787714246029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_2
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 1220
+        width: 77
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15991b931f24b0a0800000000000000
+      internalID: -6866811770580134628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_3
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1196
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4d21d126daef68d0800000000000000
+      internalID: -2850801833690976949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_4
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1143
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67ea5be81792028d0800000000000000
+      internalID: -2873250994560061834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_5
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 1160
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a67ad0373e2f87090800000000000000
+      internalID: -8036406476340877462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_6
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1160
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b6430c23f2410d00800000000000000
+      internalID: 937103809652672178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1160
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff15f904b1f952300800000000000000
+      internalID: 226762295649194495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_8
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 1160
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 292b0ede31cd763e0800000000000000
+      internalID: -2060436326345297262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_9
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1134
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a48472dffaf394d0800000000000000
+      internalID: -3128881339437906775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_10
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1107
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a12d3ee555eaf3340800000000000000
+      internalID: 4845783405761384986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_11
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1107
+        width: 5
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e38d5a8482973430800000000000000
+      internalID: 3762637111646061541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_12
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1107
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07ca1121efca6e640800000000000000
+      internalID: 5108961034523225200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_13
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1108
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69c543143dc751d80800000000000000
+      internalID: -8280575093076894570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_14
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 1107
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c64bb9362d98d98e0800000000000000
+      internalID: -1685039148859411348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_15
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1104
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3816cd851f06b4d0800000000000000
+      internalID: -3119289106660190145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_16
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1070
+        width: 12
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b32de3dbfc308f20800000000000000
+      internalID: 3422802769091568562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_17
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1070
+        width: 64
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa99c8faab711f30800000000000000
+      internalID: 4544549473242159860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_18
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 1067
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 313eb65bb150f23b0800000000000000
+      internalID: -5535199800449047789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_19
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1070
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e132884bd945290800000000000000
+      internalID: -7902518047424700798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_20
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 1070
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 038ce8e7d919b9c40800000000000000
+      internalID: 5520165873891854384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_21
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 1076
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c12ef7c695c372bd0800000000000000
+      internalID: -2655087100541541860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_22
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 1080
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecb05da4718d7a710800000000000000
+      internalID: 1704568578534345678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_23
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 1079
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bada7e08820c83440800000000000000
+      internalID: 4915890273468788139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_24
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1081
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 150d163678783f560800000000000000
+      internalID: 7346364432729100369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_25
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 1081
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 441a4c53bad2b69d0800000000000000
+      internalID: -2780078131606412988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_26
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 1080
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: def57781c54c6f5d0800000000000000
+      internalID: -3029017799533568019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_27
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1078
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725948d4df2ecb930800000000000000
+      internalID: 4160449733338633511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_28
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1040
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91a043699938b6770800000000000000
+      internalID: 8605116208694692377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_29
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1044
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e61669e32c3332ed0800000000000000
+      internalID: -2440049663737962130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_30
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 1047
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5e678e8401435d20800000000000000
+      internalID: 3266025642600656477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_31
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1006
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9293446e028a7ed0800000000000000
+      internalID: -2415475251807546724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_32
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 1006
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da69d140cfa3e8560800000000000000
+      internalID: 7317851298598852269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_33
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 1006
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a5e74cdcefc55a40800000000000000
+      internalID: 5356415948042003879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_34
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 1006
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 754ac081deb0a4430800000000000000
+      internalID: 3767837151187477591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_35
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1006
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2813b7615a9072e10800000000000000
+      internalID: 2172715949880979842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_36
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1006
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abbbf25a2bc0be4a0800000000000000
+      internalID: -6563138070547285062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_37
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1006
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85acc0690581f5710800000000000000
+      internalID: 1684091520053725784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_38
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1006
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1433eef0715ff6990800000000000000
+      internalID: -7390418984091372735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_39
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1006
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0baab6febaad84a0800000000000000
+      internalID: -6589422942613230837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_40
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 974
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e03a908f658f3820800000000000000
+      internalID: 2900183398995341542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_41
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c245d502b9b89970800000000000000
+      internalID: 8761957249302479560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_42
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b919fccce6877220800000000000000
+      internalID: 2483602071127398841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_43
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc9a10ca0473e47a0800000000000000
+      internalID: -6391110070288930356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_44
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 350cf218fd62945b0800000000000000
+      internalID: -5383729138157764525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_45
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c74dbef47cf55d4a0800000000000000
+      internalID: -6569239171806014340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_46
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a0526cc0b2102f0800000000000000
+      internalID: -1008477507690362310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_47
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 974
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 633fdbc16ce6abb90800000000000000
+      internalID: -7225340854997748938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_48
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 910
+        width: 64
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0fd9cfd47c58de0800000000000000
+      internalID: -1331438977053495131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 910
+        width: 67
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9746c05ee11457cc0800000000000000
+      internalID: -3713990716749486983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_50
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 910
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888868335d45d4540800000000000000
+      internalID: 4993740836492970120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_51
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 910
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f5b7945d5ce20070800000000000000
+      internalID: 8071273367796692469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_52
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 910
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a91644af947e982a0800000000000000
+      internalID: -6734597462838451814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_53
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 910
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec88ca94721131050800000000000000
+      internalID: 5769974408029178062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_54
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 910
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb742bc88d7bbbaf0800000000000000
+      internalID: -379507602881361988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_55
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 910
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdc66aa19ad1660c0800000000000000
+      internalID: -4582942958669108004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_56
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 905
+        width: 11
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf02cc547ddb4ee0800000000000000
+      internalID: -1275682577587236935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_57
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 878
+        width: 22
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52278b999b8e5b4a0800000000000000
+      internalID: -6578095796859145691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_58
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 878
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c00f0e3c8fcc83660800000000000000
+      internalID: 7365862559374700556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_59
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 878
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d037e5bd2dacd9a30800000000000000
+      internalID: 4223755032515736333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_60
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 878
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baffb0ad6c9e29320800000000000000
+      internalID: 2563368178198249387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_61
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 782
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3127017280e1a7e50800000000000000
+      internalID: 6807786807087886867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_62
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 782
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 058bd4bd94df77160800000000000000
+      internalID: 7023360637561321552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_63
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 782
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d7d162a73feb3a10800000000000000
+      internalID: 1890367490838616025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_64
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 782
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b59e8c536cbb4ad0800000000000000
+      internalID: -2716870815247329870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_65
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 782
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0f7e31ab1d50240800000000000000
+      internalID: 4757439178514886874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_66
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 782
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f37162553720d4270800000000000000
+      internalID: 8236241987903559487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_67
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 686
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22eb08d969a4d7b50800000000000000
+      internalID: 6592507440288284194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_68
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 686
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 696d61566222c9850800000000000000
+      internalID: 6385015920004617878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_69
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 686
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b533ca698315b2a30800000000000000
+      internalID: 4191533181686264667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_70
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 686
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a53351969a9df7c0800000000000000
+      internalID: -4035899719580174940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_71
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 686
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa6f9c7975e720720800000000000000
+      internalID: 2810948032106460842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_72
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 686
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e4529ae7ae2a420800000000000000
+      internalID: 2639930161317105198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_73
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 686
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a6450e7a4bdd34c0800000000000000
+      internalID: -4306044555707988319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_74
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 557
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb10417256f5ed550800000000000000
+      internalID: 6187487826105598395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_75
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 557
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aedeb54e08dcbc350800000000000000
+      internalID: 6038145678891019754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_76
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 590
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0d3800c2714fea0800000000000000
+      internalID: -5840017339038052147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_77
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 590
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d9a835bb02d3e20800000000000000
+      internalID: 3331855288256601390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_78
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 590
+        width: 32
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88939a4a9fd521d50800000000000000
+      internalID: 6706526121898883464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_79
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 590
+        width: 32
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91ed33383f803f750800000000000000
+      internalID: 6337418942611709465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_80
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 590
+        width: 32
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e57edfad2b3185f50800000000000000
+      internalID: 6870262890452871006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_81
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 526
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ed4cd3709159a50800000000000000
+      internalID: 6527150753835179603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_82
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 526
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c705c07c19b508cb0800000000000000
+      internalID: -4863786915892277124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_83
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 526
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1a7a4caf43527350800000000000000
+      internalID: 6012960054151117339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_84
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 526
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9a4763af0fc2dff0800000000000000
+      internalID: -12720182855775587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_85
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 526
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1221e8386a7dbe700800000000000000
+      internalID: 570786887964168737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_86
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 526
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ea980cfaf188d5e0800000000000000
+      internalID: -1884613529084323103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_87
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 494
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dcc6ca61fe87efd0800000000000000
+      internalID: -2312722716101784362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_88
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 494
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41a60986673e56d70800000000000000
+      internalID: 9035878325088709140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_89
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 493
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2c53b1829f44f90800000000000000
+      internalID: -6970172372612168986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_90
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 462
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a6f1776c01239780800000000000000
+      internalID: -8677555719853967707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_91
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 474
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bcf2e53459371cf0800000000000000
+      internalID: -281693417843262286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_92
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 472
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4943658dc3639920800000000000000
+      internalID: 2995847911488833871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_93
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 462
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8bf2b4f2dfeb1640800000000000000
+      internalID: 5051895096353684364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_94
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 462
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d4f409932850dfd0800000000000000
+      internalID: -2319256898181466919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_95
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 462
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 312977bcd293e11b0800000000000000
+      internalID: -5684042810845064685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_96
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 462
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4cbb0bb8de76f2c0800000000000000
+      internalID: -4398188516764566453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_97
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 462
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2b33f7e02ac243a0800000000000000
+      internalID: -6682556654385153234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_98
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 462
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4001b24269c94590800000000000000
+      internalID: -7689393464895537076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_99
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 430
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c6ccafc22c413e0800000000000000
+      internalID: -2083827229123646370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_100
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 447
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0731761014d7e5b50800000000000000
+      internalID: 6583837423412122480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_101
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 446
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 382e48e945355a320800000000000000
+      internalID: 2568550785386603139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_102
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 401
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb39ad5d2edaad00800000000000000
+      internalID: 984843754960141248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_103
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 404
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f72b3d6ae598270800000000000000
+      internalID: 8253231862742417258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_104
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 402
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d89ad51e86913f8f0800000000000000
+      internalID: -508034394714429043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_105
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 402
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 108bed7fe68712660800000000000000
+      internalID: 7359295684100405249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_106
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 894
+        width: 5
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daf571220abc58f90800000000000000
+      internalID: -6951926561149329491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_107
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 888
+        width: 3
+        height: 2
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460b13cd78b5760a0800000000000000
+      internalID: -6888436465966927772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kitchen_LivingRoom_108
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 878
+        width: 1
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7733312d7747acca0800000000000000
+      internalID: -5995851895915990153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Kitchen_LivingRoom_0: 7543188030672597660
+      Kitchen_LivingRoom_1: -921077787714246029
+      Kitchen_LivingRoom_10: 4845783405761384986
+      Kitchen_LivingRoom_100: 6583837423412122480
+      Kitchen_LivingRoom_101: 2568550785386603139
+      Kitchen_LivingRoom_102: 984843754960141248
+      Kitchen_LivingRoom_103: 8253231862742417258
+      Kitchen_LivingRoom_104: -508034394714429043
+      Kitchen_LivingRoom_105: 7359295684100405249
+      Kitchen_LivingRoom_106: -6951926561149329491
+      Kitchen_LivingRoom_107: -6888436465966927772
+      Kitchen_LivingRoom_108: -5995851895915990153
+      Kitchen_LivingRoom_11: 3762637111646061541
+      Kitchen_LivingRoom_12: 5108961034523225200
+      Kitchen_LivingRoom_13: -8280575093076894570
+      Kitchen_LivingRoom_14: -1685039148859411348
+      Kitchen_LivingRoom_15: -3119289106660190145
+      Kitchen_LivingRoom_16: 3422802769091568562
+      Kitchen_LivingRoom_17: 4544549473242159860
+      Kitchen_LivingRoom_18: -5535199800449047789
+      Kitchen_LivingRoom_19: -7902518047424700798
+      Kitchen_LivingRoom_2: -6866811770580134628
+      Kitchen_LivingRoom_20: 5520165873891854384
+      Kitchen_LivingRoom_21: -2655087100541541860
+      Kitchen_LivingRoom_22: 1704568578534345678
+      Kitchen_LivingRoom_23: 4915890273468788139
+      Kitchen_LivingRoom_24: 7346364432729100369
+      Kitchen_LivingRoom_25: -2780078131606412988
+      Kitchen_LivingRoom_26: -3029017799533568019
+      Kitchen_LivingRoom_27: 4160449733338633511
+      Kitchen_LivingRoom_28: 8605116208694692377
+      Kitchen_LivingRoom_29: -2440049663737962130
+      Kitchen_LivingRoom_3: -2850801833690976949
+      Kitchen_LivingRoom_30: 3266025642600656477
+      Kitchen_LivingRoom_31: -2415475251807546724
+      Kitchen_LivingRoom_32: 7317851298598852269
+      Kitchen_LivingRoom_33: 5356415948042003879
+      Kitchen_LivingRoom_34: 3767837151187477591
+      Kitchen_LivingRoom_35: 2172715949880979842
+      Kitchen_LivingRoom_36: -6563138070547285062
+      Kitchen_LivingRoom_37: 1684091520053725784
+      Kitchen_LivingRoom_38: -7390418984091372735
+      Kitchen_LivingRoom_39: -6589422942613230837
+      Kitchen_LivingRoom_4: -2873250994560061834
+      Kitchen_LivingRoom_40: 2900183398995341542
+      Kitchen_LivingRoom_41: 8761957249302479560
+      Kitchen_LivingRoom_42: 2483602071127398841
+      Kitchen_LivingRoom_43: -6391110070288930356
+      Kitchen_LivingRoom_44: -5383729138157764525
+      Kitchen_LivingRoom_45: -6569239171806014340
+      Kitchen_LivingRoom_46: -1008477507690362310
+      Kitchen_LivingRoom_47: -7225340854997748938
+      Kitchen_LivingRoom_48: -1331438977053495131
+      Kitchen_LivingRoom_49: -3713990716749486983
+      Kitchen_LivingRoom_5: -8036406476340877462
+      Kitchen_LivingRoom_50: 4993740836492970120
+      Kitchen_LivingRoom_51: 8071273367796692469
+      Kitchen_LivingRoom_52: -6734597462838451814
+      Kitchen_LivingRoom_53: 5769974408029178062
+      Kitchen_LivingRoom_54: -379507602881361988
+      Kitchen_LivingRoom_55: -4582942958669108004
+      Kitchen_LivingRoom_56: -1275682577587236935
+      Kitchen_LivingRoom_57: -6578095796859145691
+      Kitchen_LivingRoom_58: 7365862559374700556
+      Kitchen_LivingRoom_59: 4223755032515736333
+      Kitchen_LivingRoom_6: 937103809652672178
+      Kitchen_LivingRoom_60: 2563368178198249387
+      Kitchen_LivingRoom_61: 6807786807087886867
+      Kitchen_LivingRoom_62: 7023360637561321552
+      Kitchen_LivingRoom_63: 1890367490838616025
+      Kitchen_LivingRoom_64: -2716870815247329870
+      Kitchen_LivingRoom_65: 4757439178514886874
+      Kitchen_LivingRoom_66: 8236241987903559487
+      Kitchen_LivingRoom_67: 6592507440288284194
+      Kitchen_LivingRoom_68: 6385015920004617878
+      Kitchen_LivingRoom_69: 4191533181686264667
+      Kitchen_LivingRoom_7: 226762295649194495
+      Kitchen_LivingRoom_70: -4035899719580174940
+      Kitchen_LivingRoom_71: 2810948032106460842
+      Kitchen_LivingRoom_72: 2639930161317105198
+      Kitchen_LivingRoom_73: -4306044555707988319
+      Kitchen_LivingRoom_74: 6187487826105598395
+      Kitchen_LivingRoom_75: 6038145678891019754
+      Kitchen_LivingRoom_76: -5840017339038052147
+      Kitchen_LivingRoom_77: 3331855288256601390
+      Kitchen_LivingRoom_78: 6706526121898883464
+      Kitchen_LivingRoom_79: 6337418942611709465
+      Kitchen_LivingRoom_8: -2060436326345297262
+      Kitchen_LivingRoom_80: 6870262890452871006
+      Kitchen_LivingRoom_81: 6527150753835179603
+      Kitchen_LivingRoom_82: -4863786915892277124
+      Kitchen_LivingRoom_83: 6012960054151117339
+      Kitchen_LivingRoom_84: -12720182855775587
+      Kitchen_LivingRoom_85: 570786887964168737
+      Kitchen_LivingRoom_86: -1884613529084323103
+      Kitchen_LivingRoom_87: -2312722716101784362
+      Kitchen_LivingRoom_88: 9035878325088709140
+      Kitchen_LivingRoom_89: -6970172372612168986
+      Kitchen_LivingRoom_9: -3128881339437906775
+      Kitchen_LivingRoom_90: -8677555719853967707
+      Kitchen_LivingRoom_91: -281693417843262286
+      Kitchen_LivingRoom_92: 2995847911488833871
+      Kitchen_LivingRoom_93: 5051895096353684364
+      Kitchen_LivingRoom_94: -2319256898181466919
+      Kitchen_LivingRoom_95: -5684042810845064685
+      Kitchen_LivingRoom_96: -4398188516764566453
+      Kitchen_LivingRoom_97: -6682556654385153234
+      Kitchen_LivingRoom_98: -7689393464895537076
+      Kitchen_LivingRoom_99: -2083827229123646370
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
