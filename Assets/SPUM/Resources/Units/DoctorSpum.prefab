@@ -4942,7 +4942,7 @@ GameObject:
   - component: {fileID: 3595377158766549402}
   - component: {fileID: 5784536909686213075}
   m_Layer: 5
-  m_Name: SPUM_20251103212712436
+  m_Name: DoctorSpum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

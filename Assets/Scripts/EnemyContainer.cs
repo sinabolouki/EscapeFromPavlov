@@ -1,8 +1,12 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
 
-    public class EnemyContainer : MonoBehaviour
+public class EnemyContainer : MonoBehaviour
     {
+        // character container to control animations
+        [FormerlySerializedAs("characterContainer")] [SerializeField] private AnimationController animationController;
+        
         [SerializeField] private float detectionRange = 10f;
         [SerializeField] private float detectionAngle = 45f;
         
