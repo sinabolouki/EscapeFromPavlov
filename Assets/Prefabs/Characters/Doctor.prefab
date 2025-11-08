@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3558933085174821199}
   - component: {fileID: 3983588698890984274}
+  - component: {fileID: 1140359127747687985}
+  - component: {fileID: 2583234296529049299}
   m_Layer: 0
   m_Name: Doctor
   m_TagString: Untagged
@@ -48,9 +50,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyContainer
   animationController: {fileID: 5701181341028606944}
-  scanLight: {fileID: 0}
-  detectionRange: 10
+  navMeshAgent: {fileID: 1140359127747687985}
+  scanLight: {fileID: 5833563433129859472}
+  detectionRange: 2
   detectionAngle: 45
+--- !u!195 &1140359127747687985
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309856261688671933}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &2583234296529049299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309856261688671933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e39f6090724e4a4a8aadeb042afa2bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Extensions.AgentOverride2d
 --- !u!1 &7437319234843088068
 GameObject:
   m_ObjectHideFlags: 0

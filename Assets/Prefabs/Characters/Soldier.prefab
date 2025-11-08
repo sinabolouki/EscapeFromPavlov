@@ -94,6 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5015111510988280180}
   - component: {fileID: 5078421520418015556}
+  - component: {fileID: 7096914752520897915}
   m_Layer: 0
   m_Name: Soldier
   m_TagString: Untagged
@@ -132,9 +133,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyContainer
   animationController: {fileID: 8927152208284693612}
-  scanLight: {fileID: 0}
-  detectionRange: 10
+  navMeshAgent: {fileID: 7096914752520897915}
+  scanLight: {fileID: 8288288229103081201}
+  detectionRange: 2
   detectionAngle: 45
+--- !u!195 &7096914752520897915
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6354859560371189523}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &7349555060297778107
 GameObject:
   m_ObjectHideFlags: 0

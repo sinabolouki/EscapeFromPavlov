@@ -34,10 +34,10 @@ public class AnimationController : MonoBehaviour
         }
     }
 
-    public void SetCharacterSide(bool isLeft)
+    public void SetCharacterSide(bool isRight, bool isLeft)
     {
         var localScale = transform.localScale;
-        localScale.x = isLeft ? -Mathf.Abs(localScale.x) : Mathf.Abs(localScale.x);
+        localScale.x = isLeft ? Mathf.Abs(localScale.x) : isRight ? -Mathf.Abs(localScale.x) : localScale.x;
         transform.localScale = localScale;
     }
 }

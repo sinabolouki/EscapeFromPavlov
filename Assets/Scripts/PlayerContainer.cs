@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 public class PlayerContainer : MonoBehaviour
 {
     // character container to control animations
-    [FormerlySerializedAs("characterContainer")] [SerializeField] private AnimationController animationController;
+    [SerializeField] private AnimationController animationController;
 
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private InputActionAsset actionAsset;
@@ -51,7 +51,7 @@ public class PlayerContainer : MonoBehaviour
         if (moveInput.x != 0 || moveInput.y != 0)
         {
             animationController.SetAnimation(AnimationState.Walk);
-            animationController.SetCharacterSide(moveInput.x > 0);
+            animationController.SetCharacterSide(moveInput.x > 0, moveInput.x < 0);
             // if (moveInput.x != 0)_wasLastMoveRight = moveInput.x > 0;
         }
         else
