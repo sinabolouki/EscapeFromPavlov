@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     {
         if (Instance) return;
         Instance = this;
+        Application.targetFrameRate = 300;
     }
 
     #endregion
