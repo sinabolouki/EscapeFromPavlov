@@ -54,10 +54,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
-    - _OutlineWidth: 0.397
+    - _OutlineWidth: 0.5
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.84276724, g: 0.27297163, b: 0.27297163, a: 1}
+    - _BaseColor: {r: 0.91194963, g: 0.41009048, b: 0.41009048, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 25.99207, g: 0, b: 0, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}

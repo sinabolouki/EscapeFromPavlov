@@ -8,12 +8,6 @@
         },
         {
             "m_Id": "d71e5219ab1049d18cf8b068f9227d11"
-        },
-        {
-            "m_Id": "8da43db1173c41b2b39b98f5324c755d"
-        },
-        {
-            "m_Id": "66f1f8e66700432186d0fe8c6edb31dc"
         }
     ],
     "m_Keywords": [],
@@ -719,46 +713,6 @@
 }
 
 {
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
-    "m_ObjectId": "66f1f8e66700432186d0fe8c6edb31dc",
-    "m_Guid": {
-        "m_GuidSerialized": "e48eaeec-82de-4ef4-a840-f5e9ddc62a82"
-    },
-    "m_Name": "OutlineWidth",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "OutlineWidth",
-    "m_DefaultReferenceName": "_OutlineWidth",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": 0.05000000074505806,
-    "m_FloatType": 1,
-    "m_RangeValues": {
-        "x": 0.05000000074505806,
-        "y": 0.5
-    },
-    "m_SliderType": 0,
-    "m_SliderPower": 3.0,
-    "m_EnumType": 0,
-    "m_CSharpEnumString": "",
-    "m_EnumNames": [
-        "Default"
-    ],
-    "m_EnumValues": [
-        0
-    ]
-}
-
-{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
     "m_ObjectId": "6b93af23b2c747c1bc87cfa3d1486575",
@@ -994,38 +948,6 @@
         "e32": 0.0,
         "e33": 1.0
     }
-}
-
-{
-    "m_SGVersion": 3,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.ColorShaderProperty",
-    "m_ObjectId": "8da43db1173c41b2b39b98f5324c755d",
-    "m_Guid": {
-        "m_GuidSerialized": "b12cbf78-020b-4819-924f-e0cd3066d115"
-    },
-    "m_Name": "OutlineColor",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "OutlineColor",
-    "m_DefaultReferenceName": "_OutlineColor",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": {
-        "r": 25.99207305908203,
-        "g": 0.0,
-        "b": 0.0,
-        "a": 1.0
-    },
-    "isMainColor": false,
-    "m_ColorMode": 1
 }
 
 {
@@ -1407,8 +1329,8 @@
     "m_ObjectId": "c5c30ad09c224bcc8fc8b7a66dc31436",
     "m_Title": "MainColor",
     "m_Position": {
-        "x": -1748.0,
-        "y": -52.666656494140628
+        "x": -1748.000244140625,
+        "y": -52.66661071777344
     }
 }
 
@@ -1713,12 +1635,6 @@
         },
         {
             "m_Id": "d71e5219ab1049d18cf8b068f9227d11"
-        },
-        {
-            "m_Id": "8da43db1173c41b2b39b98f5324c755d"
-        },
-        {
-            "m_Id": "66f1f8e66700432186d0fe8c6edb31dc"
         }
     ]
 }
