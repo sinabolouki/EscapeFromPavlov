@@ -1,7 +1,7 @@
+using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-using UnityEngine;
 
 public class MaterialChanger : MonoBehaviour
 {
@@ -13,9 +13,9 @@ public class MaterialChanger : MonoBehaviour
     {
         var renderers = objectToChange.GetComponentsInChildren<Renderer>();
         foreach (var objRenderer in renderers) objRenderer.sharedMaterial = materialToApply;
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         // PrefabUtility.ApplyPrefabInstance(objectToChange, InteractionMode.UserAction);
-        #endif
+#endif
     }
 
     public void SetZ()
@@ -25,8 +25,11 @@ public class MaterialChanger : MonoBehaviour
         {
             if (!spriteRenderer.enabled) continue;
             var currentPosition = spriteRenderer.transform.position;
-            spriteRenderer.transform.position = new Vector3(currentPosition.x, currentPosition.y, -(float)((double)spriteRenderer.sortingOrder / 600.0));
-            Debug.Log($"{spriteRenderer.gameObject.name}: {spriteRenderer.sortingOrder}, new Z: {(float)((double)spriteRenderer.sortingOrder / 600.0)}, {spriteRenderer.transform.position.z}, {spriteRenderer.transform.localPosition.z} ", spriteRenderer.gameObject);
+            spriteRenderer.transform.position = new Vector3(currentPosition.x, currentPosition.y,
+                -(float)(spriteRenderer.sortingOrder / 600.0));
+            Debug.Log(
+                $"{spriteRenderer.gameObject.name}: {spriteRenderer.sortingOrder}, new Z: {(float)(spriteRenderer.sortingOrder / 600.0)}, {spriteRenderer.transform.position.z}, {spriteRenderer.transform.localPosition.z} ",
+                spriteRenderer.gameObject);
         }
     }
 }

@@ -45,7 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b7af5b215d240f79384e81ca6837910, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerContainer
-  characterContainer: {fileID: 1984109305257619263}
+  animationController: {fileID: 1984109305257619263}
+  moveSpeed: 5
+  actionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1001 &3359110188860527532
 PrefabInstance:
   m_ObjectHideFlags: 0

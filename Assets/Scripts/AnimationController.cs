@@ -34,6 +34,12 @@ public class AnimationController : MonoBehaviour
         }
     }
 
+    public void SetCharacterSide(bool isLeft)
+    {
+        var localScale = transform.localScale;
+        localScale.x = isLeft ? -Mathf.Abs(localScale.x) : Mathf.Abs(localScale.x);
+        transform.localScale = localScale;
+    }
 }
 
 public enum AnimationState
