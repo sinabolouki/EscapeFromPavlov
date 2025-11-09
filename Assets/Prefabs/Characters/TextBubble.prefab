@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8017391145529970482}
   - component: {fileID: 5206415295161413008}
   - component: {fileID: 7458912082968393982}
+  - component: {fileID: 8134039892462710768}
   m_Layer: 0
   m_Name: TextBubble
   m_TagString: Untagged
@@ -104,6 +105,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2750769677442157864}
   m_CullTransparentMesh: 1
+--- !u!114 &8134039892462710768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2750769677442157864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e7f3c37929aafdd5a2db3220164609e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  textLifeDuration: 7
 --- !u!1 &5393343615408818572
 GameObject:
   m_ObjectHideFlags: 0
