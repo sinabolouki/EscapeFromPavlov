@@ -1,6 +1,10 @@
-﻿using TMPro;
+﻿using System;
+using TMPro;
+using Unity.Android.Gradle;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.Timeline;
 
 namespace UI
 {
@@ -8,11 +12,15 @@ namespace UI
     {
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private GameObject gameOverMenu;
+        [SerializeField] private InputActionAsset inputActionAsset;
         
         [Header("Game Over Menu Elements")]
         [SerializeField] private TextMeshProUGUI gameOverText;
         [SerializeField] private string winText = "You Win!";
         [SerializeField] private string loseText = "Game Over:(";
+        
+        
+        private InputAction _pauseAction;
         
         #region Singleton
 
@@ -31,6 +39,29 @@ namespace UI
         }
 
         #endregion
+
+        private void Start()
+        {
+            var actionMap = inputActionAsset.FindActionMap("UI", true);
+            _pauseAction = actionMap.FindAction("Pause", true);
+        }
+
+        private void OnEnable()
+        {
+            _pauseAction.Enable();
+            _pauseAction.performed += OnPausePerformed;
+        }
+        
+        private void OnDisable()
+        {
+            _pauseAction.Disable();
+            _pauseAction.performed -= OnPausePerformed;
+        }
+
+        private void OnPausePerformed(InputAction.CallbackContext ctx)
+        {
+            TurnPauseMenu(!pauseMenu.activeSelf);
+        }
 
         public void TurnPauseMenu(bool open)
         {
