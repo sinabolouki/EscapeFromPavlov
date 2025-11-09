@@ -5672,8 +5672,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e172e24ef764485bc06977ab85e87e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameUIManager
-  pauseMenu: {fileID: 0}
+  pauseMenu: {fileID: 1322513795}
   gameOverMenu: {fileID: 1076077011}
+  gameOverText: {fileID: 868529303}
+  winText: You Win!
+  loseText: Game Over:(
 --- !u!114 &1938210134
 MonoBehaviour:
   m_ObjectHideFlags: 0

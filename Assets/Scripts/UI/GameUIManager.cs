@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace UI
@@ -7,6 +8,11 @@ namespace UI
     {
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private GameObject gameOverMenu;
+        
+        [Header("Game Over Menu Elements")]
+        [SerializeField] private TextMeshProUGUI gameOverText;
+        [SerializeField] private string winText = "You Win!";
+        [SerializeField] private string loseText = "Game Over:(";
         
         #region Singleton
 
@@ -39,9 +45,10 @@ namespace UI
             pauseMenu.SetActive(open);
         }
 
-        public void TurnGameOverMenu(bool open)
+        public void TurnGameOverMenu(bool open, bool won)
         {
             gameOverMenu.SetActive(open);
+            gameOverText.text = won ? winText : loseText;
         }
 
         public void RestartGame()
