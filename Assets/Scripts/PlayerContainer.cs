@@ -1,8 +1,7 @@
-﻿using System;
-using DefaultNamespace;
+﻿using DefaultNamespace;
+using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 public class PlayerContainer : MonoBehaviour
 {
@@ -97,6 +96,14 @@ public class PlayerContainer : MonoBehaviour
         if (moveInput != Vector2.zero)
         {
             _lastMoveDirection = moveInput.normalized;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Win"))
+        {
+            GameUIManager.Instance.TurnGameOverMenu(true, true);
         }
     }
 }
