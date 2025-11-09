@@ -1,60 +1,86 @@
 using UnityEngine;
+using UnityEngine.AI;
+using Cooperation;
 
 namespace FiniteStateMachine
 {
+    /// <summary>
+    /// NPC finite state machine with:
+    /// - Idle / Patrol / Warn / Alert / Chase / Attack / Sleep
+    /// - FOV-based perception
+    /// - Movement using NavMeshAgent
+    /// - Integration with BlackboardSystem for shared Alert/Chase
+    /// </summary>
+    [RequireComponent(typeof(NavMeshAgent))]
     public class NpcController : MonoBehaviour
     {
         [Header("References")]
         public Transform player;
-        public Transform eyes;                   // Origin point for vision raycasts
-        public Transform[] patrolPoints;         // Waypoints for patrolling
+        public Transform eyes;                   // Origin for vision checks
+        public Transform[] patrolPoints;         // Waypoints for patrol
 
-        [Header("Movement Speeds")]
+        [Header("Movement (NavMeshAgent)")]
         public float patrolSpeed = 2f;
         public float warnSpeed = 3.5f;
         public float chaseSpeed = 5f;
 
         [Header("Vision (FOV Cone)")]
-        public float viewRadius = 10f;           // Vision distance
+        public float viewRadius = 10f;           // Maximum detection distance
         [Range(0f, 360f)]
         public float viewAngle = 90f;            // Full cone angle
-        public LayerMask obstacleMask;           // Layers that block vision (walls, terrain, NOT player)
+        public LayerMask obstacleMask;           // Blocks vision (walls, terrain, NOT player)
 
-        [Header("Distances")]
-        public float suspicionDistance = 8f;     // Distance to trigger warn state
-        public float attackDistance = 1.8f;
+        [Header("Behavior Distances")]
+        public float suspicionDistance = 8f;     // Distance to become suspicious (Warn)
+        public float attackDistance = 1.8f;      // Distance to attack
 
         [Header("Timers")]
-        public float idleDuration = 2f;
-        public float timeToConfirmPlayer = 1.5f;
-        public float alertDuration = 5f;
-        public float loseSightDelay = 0.5f;
-        public float defaultSleepDuration = 3f;
+        public float idleDuration = 2f;          // Stay idle before patrolling
+        public float timeToConfirmPlayer = 1.5f; // Time seeing player in Warn to start chase
+        public float alertDuration = 5f;         // How long to remain Alert
+        public float loseSightDelay = 0.5f;      // Grace time after losing visual in Chase
+        public float defaultSleepDuration = 3f;  // Sleep (stun) duration
 
         [Header("Warn (Investigate) Settings")]
-        public float warnRotationSpeed = 180f;   // Degrees per second for rotation scan
+        public float warnRotationSpeed = 180f;   // Degrees per second when scanning
 
-        [Header("Allies (for detecting sleeping guards)")]
-        public LayerMask allyMask;               // Layer mask for other NPCs
-        public float allyCheckRadius = 6f;       // Radius to check for sleeping allies
-
-        // Internal state variables
+        private NavMeshAgent agent;
         private NpcState currentState = NpcState.Idle;
 
+        // Patrol
         private int patrolIndex = 0;
         private float idleTimer = 0f;
 
+        // Warn
         private Vector3 warnPoint;
         private bool warnRotating = false;
         private float remainingWarnRotation = 0f;
         private float playerVisibleTimer = 0f;
 
+        // Chase / Alert
         private Vector3 lastSeenPlayerPos;
         private float alertTimer = 0f;
         private float loseSightTimer = 0f;
+
+        // Sleep
         private float sleepTimer = 0f;
 
         public NpcState CurrentState => currentState;
+
+        private void Awake()
+        {
+            agent = GetComponent<NavMeshAgent>();
+        }
+
+        private void OnEnable()
+        {
+            BlackboardSystem.Instance?.RegisterNpc(this);
+        }
+
+        private void OnDisable()
+        {
+            BlackboardSystem.Instance?.UnregisterNpc(this);
+        }
 
         private void Start()
         {
@@ -62,7 +88,7 @@ namespace FiniteStateMachine
                 eyes = transform;
 
             idleTimer = idleDuration;
-            EnterState(currentState);
+            EnterState(currentState, fromBlackboard: false);
         }
 
         private void Update()
@@ -78,11 +104,11 @@ namespace FiniteStateMachine
                 case NpcState.Warn:
                     UpdateWarn();
                     break;
-                case NpcState.Chase:
-                    UpdateChase();
-                    break;
                 case NpcState.Alert:
                     UpdateAlert();
+                    break;
+                case NpcState.Chase:
+                    UpdateChase();
                     break;
                 case NpcState.Attack:
                     UpdateAttack();
@@ -93,7 +119,7 @@ namespace FiniteStateMachine
             }
         }
 
-        #region === STATE UPDATES ===
+        #region State Updates
 
         private void UpdateIdle()
         {
@@ -109,34 +135,31 @@ namespace FiniteStateMachine
                 warnPoint = player.position;
                 ChangeState(NpcState.Warn);
             }
-
-            CheckForSleepingAllies();
         }
 
-        // 1. Patrolling - moves between waypoints
         private void UpdatePatrol()
         {
             if (patrolPoints != null && patrolPoints.Length > 0)
             {
                 Transform target = patrolPoints[patrolIndex];
-                MoveTowards(target.position, patrolSpeed);
+                MoveTo(target.position, patrolSpeed);
 
-                if (Vector3.Distance(transform.position, target.position) < 0.2f)
+                if (!agent.pathPending &&
+                    agent.remainingDistance <= agent.stoppingDistance &&
+                    (!agent.hasPath || agent.velocity.sqrMagnitude < 0.01f))
                 {
                     patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
                 }
             }
 
-            if (player != null && Vector3.Distance(transform.position, player.position) <= suspicionDistance)
+            if (player != null &&
+                Vector3.Distance(transform.position, player.position) <= suspicionDistance)
             {
                 warnPoint = player.position;
                 ChangeState(NpcState.Warn);
             }
-
-            CheckForSleepingAllies();
         }
 
-        // 2. Warn (Investigate)
         private void UpdateWarn()
         {
             if (!warnRotating)
@@ -144,10 +167,12 @@ namespace FiniteStateMachine
                 float dist = Vector3.Distance(transform.position, warnPoint);
                 if (dist > 0.3f)
                 {
-                    MoveTowards(warnPoint, warnSpeed);
+                    MoveTo(warnPoint, warnSpeed);
                 }
                 else
                 {
+                    // Reached the investigation point: stop and rotate
+                    StopMoving();
                     warnRotating = true;
                     remainingWarnRotation = 360f;
                     playerVisibleTimer = 0f;
@@ -155,6 +180,7 @@ namespace FiniteStateMachine
             }
             else
             {
+                // Rotate in place to scan the area
                 float step = warnRotationSpeed * Time.deltaTime;
                 if (step > remainingWarnRotation)
                     step = remainingWarnRotation;
@@ -185,11 +211,28 @@ namespace FiniteStateMachine
                     ChangeState(NpcState.Patrol);
                 }
             }
-
-            CheckForSleepingAllies();
         }
 
-        // 3. Chase - actively pursuing the player
+        private void UpdateAlert()
+        {
+            alertTimer -= Time.deltaTime;
+
+            // Optionally move towards the last known player position
+            MoveTo(lastSeenPlayerPos, warnSpeed);
+
+            if (CanSeePlayer())
+            {
+                lastSeenPlayerPos = player.position;
+                ChangeState(NpcState.Chase);
+                return;
+            }
+
+            if (alertTimer <= 0f)
+            {
+                ChangeState(NpcState.Patrol);
+            }
+        }
+
         private void UpdateChase()
         {
             if (player == null)
@@ -214,7 +257,7 @@ namespace FiniteStateMachine
                 }
             }
 
-            MoveTowards(lastSeenPlayerPos, chaseSpeed);
+            MoveTo(lastSeenPlayerPos, chaseSpeed);
 
             float dist = Vector3.Distance(transform.position, player.position);
             if (canSee && dist <= attackDistance)
@@ -223,29 +266,6 @@ namespace FiniteStateMachine
             }
         }
 
-        // 4. Alert - searching for a while after losing the target
-        private void UpdateAlert()
-        {
-            alertTimer -= Time.deltaTime;
-
-            if (CanSeePlayer())
-            {
-                lastSeenPlayerPos = player.position;
-                ChangeState(NpcState.Chase);
-                return;
-            }
-
-            FaceTowards(lastSeenPlayerPos);
-
-            if (alertTimer <= 0f)
-            {
-                ChangeState(NpcState.Patrol);
-            }
-
-            CheckForSleepingAllies();
-        }
-
-        // 5. Attack - perform attack actions
         private void UpdateAttack()
         {
             if (player == null)
@@ -254,10 +274,12 @@ namespace FiniteStateMachine
                 return;
             }
 
-            float dist = Vector3.Distance(transform.position, player.position);
+            StopMoving();
             FaceTowards(player.position);
 
-            // TODO: Implement attack animation or damage system here.
+            float dist = Vector3.Distance(transform.position, player.position);
+
+            // TODO: Trigger attack animations / damage here.
 
             if (dist > attackDistance * 1.1f)
             {
@@ -272,7 +294,6 @@ namespace FiniteStateMachine
             }
         }
 
-        // 6. Sleep - stunned for some time
         private void UpdateSleep()
         {
             sleepTimer -= Time.deltaTime;
@@ -284,17 +305,23 @@ namespace FiniteStateMachine
 
         #endregion
 
-        #region === PERCEPTION & MOVEMENT HELPERS ===
+        #region Movement & Perception
 
-        private void MoveTowards(Vector3 targetPos, float speed)
+        private void MoveTo(Vector3 targetPos, float speed)
         {
-            Vector3 dir = targetPos - transform.position;
-            dir.y = 0f;
-            if (dir.sqrMagnitude < 0.0001f) return;
+            if (agent == null) return;
 
-            dir.Normalize();
-            transform.position += dir * speed * Time.deltaTime;
-            transform.rotation = Quaternion.LookRotation(dir);
+            agent.speed = speed;
+            agent.isStopped = false;
+            agent.SetDestination(targetPos);
+        }
+
+        private void StopMoving()
+        {
+            if (agent == null) return;
+
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
         }
 
         private void FaceTowards(Vector3 targetPos)
@@ -303,25 +330,27 @@ namespace FiniteStateMachine
             dir.y = 0f;
             if (dir.sqrMagnitude < 0.0001f) return;
 
-            transform.rotation = Quaternion.LookRotation(dir);
+            Quaternion targetRot = Quaternion.LookRotation(dir);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, Time.deltaTime * 10f);
         }
 
         /// <summary>
-        /// Checks if the player is inside the NPC’s vision cone and not blocked by obstacles.
+        /// Check if the player is inside the FOV cone and not blocked by obstacles.
         /// </summary>
         private bool CanSeePlayer()
         {
-            if (player == null || eyes == null) return false;
+            if (player == null || eyes == null)
+                return false;
 
             Vector3 origin = eyes.position;
             Vector3 toTarget = player.position - origin;
             float distanceToTarget = toTarget.magnitude;
 
-            // 1. Distance check
+            // 1) Distance check
             if (distanceToTarget > viewRadius)
                 return false;
 
-            // 2. Angle check
+            // 2) Angle check
             Vector3 dirToTarget = toTarget.normalized;
             Vector3 forward = eyes.forward;
             float angleToTarget = Vector3.Angle(forward, dirToTarget);
@@ -329,133 +358,132 @@ namespace FiniteStateMachine
             if (angleToTarget > viewAngle * 0.5f)
                 return false;
 
-            // 3. Raycast for obstacles
+            // 3) Line of sight check
             if (Physics.Raycast(origin, dirToTarget, out RaycastHit hit, distanceToTarget, obstacleMask))
-                return false;
-
-            return true;
-        }
-
-        /// <summary>
-        /// Checks if a given position is visible in the FOV (used for detecting sleeping allies).
-        /// </summary>
-        private bool CanSeePosition(Vector3 worldPos)
-        {
-            if (eyes == null) return false;
-
-            Vector3 origin = eyes.position;
-            Vector3 toTarget = worldPos - origin;
-            float distanceToTarget = toTarget.magnitude;
-
-            if (distanceToTarget > viewRadius)
-                return false;
-
-            Vector3 dirToTarget = toTarget.normalized;
-            Vector3 forward = eyes.forward;
-            float angleToTarget = Vector3.Angle(forward, dirToTarget);
-
-            if (angleToTarget > viewAngle * 0.5f)
-                return false;
-
-            if (Physics.Raycast(origin, dirToTarget, out RaycastHit hit, distanceToTarget, obstacleMask))
-                return false;
-
-            return true;
-        }
-
-        /// <summary>
-        /// Checks nearby allies to see if any are in Sleep state.
-        /// If one is visible, trigger chase or alert.
-        /// </summary>
-        private void CheckForSleepingAllies()
-        {
-            Collider[] hits = Physics.OverlapSphere(transform.position, allyCheckRadius, allyMask);
-            foreach (var hit in hits)
             {
-                if (hit.transform == transform)
-                    continue;
-
-                var otherNpc = hit.GetComponent<NpcController>();
-                if (otherNpc == null)
-                    continue;
-
-                if (otherNpc.CurrentState != NpcState.Sleep)
-                    continue;
-
-                Vector3 allyPos = otherNpc.eyes != null ? otherNpc.eyes.position : otherNpc.transform.position;
-                if (!CanSeePosition(allyPos))
-                    continue;
-
-                OnFoundSleepingGuard(allyPos);
-                break;
+                // Hit an obstacle before reaching player
+                return false;
             }
+
+            return true;
         }
 
         #endregion
 
-        #region === STATE MANAGEMENT ===
+        #region State Management
 
-        private void ChangeState(NpcState newState)
+        private void ChangeState(NpcState newState, bool fromBlackboard = false)
         {
-            if (currentState == newState) return;
+            if (currentState == newState)
+                return;
 
             ExitState(currentState);
             currentState = newState;
-            EnterState(newState);
+            EnterState(newState, fromBlackboard);
+
 #if UNITY_EDITOR
             Debug.Log($"[NpcController] State changed to: {currentState}");
 #endif
         }
 
-        private void EnterState(NpcState state)
+        private void EnterState(NpcState state, bool fromBlackboard)
         {
             switch (state)
             {
                 case NpcState.Idle:
                     idleTimer = idleDuration;
+                    StopMoving();
                     break;
+
+                case NpcState.Patrol:
+                    if (patrolPoints != null && patrolPoints.Length > 0)
+                    {
+                        agent.stoppingDistance = 0.1f;
+                        MoveTo(patrolPoints[patrolIndex].position, patrolSpeed);
+                    }
+                    break;
+
                 case NpcState.Warn:
                     warnRotating = false;
                     remainingWarnRotation = 0f;
                     playerVisibleTimer = 0f;
                     break;
-                case NpcState.Chase:
-                    loseSightTimer = loseSightDelay;
-                    break;
+
                 case NpcState.Alert:
                     alertTimer = alertDuration;
+                    // Spread alert to others only if this was not triggered by the blackboard
+                    if (!fromBlackboard)
+                    {
+                        BlackboardSystem.Instance?.ReportAlert(this);
+                    }
                     break;
+
+                case NpcState.Chase:
+                    loseSightTimer = loseSightDelay;
+                    if (!fromBlackboard)
+                    {
+                        Vector3 pos = player != null ? player.position : lastSeenPlayerPos;
+                        BlackboardSystem.Instance?.ReportChase(this, pos);
+                    }
+                    break;
+
+                case NpcState.Attack:
+                    StopMoving();
+                    break;
+
                 case NpcState.Sleep:
                     sleepTimer = defaultSleepDuration;
+                    StopMoving();
                     break;
             }
         }
 
         private void ExitState(NpcState state)
         {
-            // Optional: reset animations or stop coroutines
+            // Reserved for animation / cleanup logic if needed.
         }
 
         #endregion
 
-        #region === PUBLIC API ===
+        #region Public API for Blackboard
 
         /// <summary>
-        /// Stun this NPC for a given duration (Sleep state).
+        /// Called by the blackboard when any NPC has entered Alert.
+        /// NPC will enter Alert after the configured delay,
+        /// unless it is already in Alert or Chase.
+        /// </summary>
+        public void OnGlobalAlert()
+        {
+            if (currentState == NpcState.Alert || currentState == NpcState.Chase)
+                return;
+
+            ChangeState(NpcState.Alert, fromBlackboard: true);
+        }
+
+        /// <summary>
+        /// Called by the blackboard when any NPC has entered Chase.
+        /// NPC will immediately enter Chase and use the shared last known player position.
+        /// </summary>
+        public void OnGlobalChase(Vector3 lastKnownPosition)
+        {
+            if (currentState == NpcState.Sleep)
+                return; // Sleeping NPC does not react
+
+            lastSeenPlayerPos = lastKnownPosition;
+
+            if (currentState != NpcState.Chase)
+            {
+                ChangeState(NpcState.Chase, fromBlackboard: true);
+            }
+        }
+
+        /// <summary>
+        /// Stun this NPC (Sleep state).
         /// </summary>
         public void Stun(float sleepDuration)
         {
             defaultSleepDuration = sleepDuration;
             ChangeState(NpcState.Sleep);
-        }
-
-        /// <summary>
-        /// Called when this NPC notices a sleeping ally.
-        /// </summary>
-        public void OnFoundSleepingGuard(Vector3 suspicionPoint)
-        {
-            lastSeenPlayerPos = suspicionPoint;
-            ChangeState(NpcState.Chase);
         }
 
         #endregion
