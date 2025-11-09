@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using Cooperation;
+using UI;
 
 namespace FiniteStateMachine
 {
@@ -269,7 +270,10 @@ namespace FiniteStateMachine
             {
                 float d = Vector3.Distance(transform.position, player.position);
                 if (d <= attackDistance)
+                {
                     ChangeState(NpcState.Attack);
+                    GameUIManager.Instance.TurnGameOverMenu(true, false);
+                }
             }
         }
 

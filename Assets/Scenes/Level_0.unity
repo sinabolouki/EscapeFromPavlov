@@ -15721,7 +15721,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5770960994915936148, guid: 30a655add47bccc42909b6ecc00770fb, type: 3}
       propertyPath: sweepAngle
-      value: 80
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 5770960994915936148, guid: 30a655add47bccc42909b6ecc00770fb, type: 3}
       propertyPath: detectionAngle
@@ -15729,7 +15729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5770960994915936148, guid: 30a655add47bccc42909b6ecc00770fb, type: 3}
       propertyPath: detectionRange
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7152024742629499446, guid: 30a655add47bccc42909b6ecc00770fb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18023,7 +18023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5770960994915936148, guid: 30a655add47bccc42909b6ecc00770fb, type: 3}
       propertyPath: detectionAngle
-      value: 70
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 5770960994915936148, guid: 30a655add47bccc42909b6ecc00770fb, type: 3}
       propertyPath: detectionRange
