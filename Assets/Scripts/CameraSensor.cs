@@ -5,7 +5,7 @@ using Cooperation;
 /// Static security camera that detects the player and reports to the BlackboardSystem.
 
 
-public class CameraSensor : MonoBehavior
+public class CameraSensor : MonoBehaviour
 {
     [Header("Detection Settings")]
     [SerializeField] private Light2D scanLight;
