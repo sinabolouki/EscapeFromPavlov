@@ -23,7 +23,7 @@ namespace FiniteStateMachine
         public LayerMask obstacleMask;
 
         [Header("Behavior Distances")]
-        public float suspicionDistance = 8f;
+        // public float suspicionDistance = 8f;
         public float attackDistance = 1.8f;
 
         [Header("Timers")]

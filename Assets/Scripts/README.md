@@ -244,7 +244,7 @@ You can think of each NPC’s decision-making priority like this:
 ---
 
 ## 4. Per-NPC state machine (with blackboard-triggered transitions)
-
+[Online interactive view](https://www.mermaidchart.com/play?utm_source=mermaid_live_editor&utm_medium=share#pako:eNqdVMGK20AM_RUR2JIUTKFHHwrb3UuhLAs99FD3INuyPWQ8Y2bkTUvpv1czY8eOky60OSWj96SnJym_dpWtaZfvPCPTo8LWYZ-9vC8MyOfb2--QZR_gU62pMOnt7g4-2wo1sEPjFStrfIoEVIQ_Izurc1DhgVVPQBoHT_UG9xWdycETeRg0_iQ310gJVpgUBkPo4B340Q-qUnacCgdMBD906OkiI2hrWiBjx7YrCrOvrGmU64HRtcSHDX8W7is00CijfCeiC2MsTEQM_c4yY7lIvGfG6nhZ-Y0QT4o7ZQBjGMSwlhI1EdaiJ5YdGWwDPWkiSVDKT89Ka3hRXpX6mn6vyXEufXop7VXbRf6lnyuhCc2EPSjTWEmOMo2gVcepVhEahuaAfgzKzVOLzL-4vEXMPmJ8udiAaKahU6y-2qlHQu42-_FFPBhyOEr7s4rVZtyIngd5I7aouxFcDLrFXMzeRM_qn6yYpdhD42yfUCkWv0aq3FIOe2l-uZvDKsNHLTVKi67O2Km2JTH--sRW7U-TbLUtZWzJaT84wuDxPupAY7mTOT49Pxw21r7CvnTyNeAm57QXEzQtkqyX4yAobpxGz9nR2JOBwfrDVU__mWF7___Kv1rtsJ-NI98thxIylOcZwTjU8n9ZS4Ld7z-Errtf)
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
