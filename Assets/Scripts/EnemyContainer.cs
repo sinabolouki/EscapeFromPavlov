@@ -35,6 +35,7 @@ public class EnemyContainer : MonoBehaviour
         
         var playerLayer = LayerMask.NameToLayer("Player");
         _notPlayerLayer = ~(1 << playerLayer);
+        navMeshAgent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
     }
 
 
