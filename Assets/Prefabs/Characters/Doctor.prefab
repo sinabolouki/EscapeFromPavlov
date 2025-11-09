@@ -54,8 +54,8 @@ MonoBehaviour:
   animationController: {fileID: 5701181341028606944}
   navMeshAgent: {fileID: 1140359127747687985}
   scanLight: {fileID: 5833563433129859472}
-  detectionRange: 2
-  detectionAngle: 45
+  detectionRange: 5
+  detectionAngle: 90
   rotationSpeed: 360
 --- !u!195 &1140359127747687985
 NavMeshAgent:
