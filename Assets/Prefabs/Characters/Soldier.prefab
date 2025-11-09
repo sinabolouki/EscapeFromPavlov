@@ -602,9 +602,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: TextBubble
       objectReference: {fileID: 0}
+    - target: {fileID: 5206415295161413008, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_text
       value: Test Text
+      objectReference: {fileID: 0}
+    - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_fontSize
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_Pivot.x
