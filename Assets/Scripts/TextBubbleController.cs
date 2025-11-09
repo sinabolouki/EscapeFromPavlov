@@ -17,13 +17,16 @@ public class TextBubbleController : MonoBehaviour
             textTillInactive -= Time.deltaTime;
             if (textTillInactive <= 0.0f)
             {
+                GetComponent<TextMesh>().text = "";
                 this.gameObject.SetActive(false);
             }
         }
     }
 
-    public void SetupText() {
+    public void SetupText(string textToSetup)
+    {
         this.gameObject.SetActive(true);
         textTillInactive = textLifeDuration;
+        GetComponent<TextMesh>().text = textToSetup;
     }
 }
