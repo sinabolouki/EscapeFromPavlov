@@ -1,0 +1,438 @@
+using UnityEngine;
+using UnityEngine.AI;
+using Cooperation;
+
+namespace FiniteStateMachine
+{
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class NpcController : MonoBehaviour
+    {
+        [Header("References")]
+        public Transform player;
+        public Transform eyes;
+        public Transform[] patrolPoints;
+
+        [Header("Movement")]
+        public float patrolSpeed = 2f;
+        public float warnSpeed = 3.5f;
+        public float chaseSpeed = 5f;
+
+        [Header("Vision")]
+        public float viewRadius = 10f;
+        [Range(0f, 360f)] public float viewAngle = 90f;
+        public LayerMask obstacleMask;
+
+        [Header("Behavior Distances")]
+        // public float suspicionDistance = 8f;
+        public float attackDistance = 1.8f;
+
+        [Header("Timers")]
+        public float idleDuration = 2f;
+        public float timeToConfirmPlayer = 1.5f;
+        public float alertDuration = 5f;
+        public float chaseLoseDelay = 3f;
+
+        [Header("Warn Settings")]
+        public float warnRotationSpeed = 180f;
+
+        private NavMeshAgent nav;
+        private NpcState currentState = NpcState.Idle;
+
+        // Basic timers
+        private float idleTimer;
+        private int patrolIndex;
+
+        // Warn
+        private Vector3 warnPoint;
+        private bool warnRotating;
+        private float remainingWarnRotation;
+        private float playerVisibleTimer;
+
+        // Chase / Alert
+        private Vector3 lastSeenPlayerPos;
+        private float chaseLoseTimer;
+        private float alertTimer;
+        private float lastConsumedChaseInfoTime;
+
+        public NpcState CurrentState => currentState;
+
+        private void Awake()
+        {
+            nav = GetComponent<NavMeshAgent>();
+        }
+
+        private void OnEnable()
+        {
+            BlackboardSystem.Instance?.RegisterNpc(this);
+        }
+
+        private void OnDisable()
+        {
+            BlackboardSystem.Instance?.UnregisterNpc(this);
+        }
+
+        private void Start()
+        {
+            if (eyes == null) eyes = transform;
+            idleTimer = idleDuration;
+            EnterState(currentState, false);
+        }
+
+        private void Update()
+        {
+            if (currentState == NpcState.Sleep) return;
+
+            switch (currentState)
+            {
+                case NpcState.Idle: UpdateIdle(); break;
+                case NpcState.Patrol: UpdatePatrol(); break;
+                case NpcState.Warn: UpdateWarn(); break;
+                case NpcState.Alert: UpdateAlert(); break;
+                case NpcState.Chase: UpdateChase(); break;
+                case NpcState.Attack: UpdateAttack(); break;
+            }
+        }
+
+        #region --- FSM Logic ---
+
+        private void UpdateIdle()
+        {
+            idleTimer -= Time.deltaTime;
+            if (idleTimer <= 0f)
+            {
+                ChangeState(NpcState.Patrol);
+                return;
+            }
+
+            if (CanSeePlayer())
+            {
+                warnPoint = player.position;
+                ChangeState(NpcState.Warn);
+            }
+        }
+
+        private void UpdatePatrol()
+        {
+            if (patrolPoints != null && patrolPoints.Length > 0)
+            {
+                Transform target = patrolPoints[patrolIndex];
+                MoveTo(target.position, patrolSpeed);
+
+                if (!nav.pathPending &&
+                    nav.remainingDistance <= nav.stoppingDistance &&
+                    (!nav.hasPath || nav.velocity.sqrMagnitude < 0.01f))
+                {
+                    patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
+                }
+            }
+
+            if (player != null && CanSeePlayer())
+            {
+                warnPoint = player.position;
+                ChangeState(NpcState.Warn);
+            }
+        }
+
+        private void UpdateWarn()
+        {
+            if (!warnRotating)
+            {
+                float dist = Vector3.Distance(transform.position, warnPoint);
+                if (dist > 0.3f)
+                    MoveTo(warnPoint, warnSpeed);
+                else
+                {
+                    StopMoving();
+                    warnRotating = true;
+                    remainingWarnRotation = 360f;
+                    playerVisibleTimer = 0f;
+                }
+            }
+            else
+            {
+                float step = warnRotationSpeed * Time.deltaTime;
+                step = Mathf.Min(step, remainingWarnRotation);
+                transform.Rotate(0f, step, 0f);
+                remainingWarnRotation -= step;
+
+                bool canSee = CanSeePlayer();
+
+                if (canSee)
+                {
+                    playerVisibleTimer += Time.deltaTime;
+                    lastSeenPlayerPos = player.position;
+
+                    if (playerVisibleTimer >= timeToConfirmPlayer)
+                    {
+                        ChangeState(NpcState.Chase);
+                        return;
+                    }
+                }
+                else
+                    playerVisibleTimer = 0f;
+
+                if (remainingWarnRotation <= 0f && !canSee)
+                    ChangeState(NpcState.Patrol);
+            }
+        }
+
+        private void UpdateAlert()
+        {
+            alertTimer -= Time.deltaTime;
+
+            if (CanSeePlayer())
+            {
+                lastSeenPlayerPos = player.position;
+                ChangeState(NpcState.Chase);
+                return;
+            }
+
+            BlackboardSystem blackboard = BlackboardSystem.Instance;
+            if (blackboard != null && blackboard.HasFreshChaseInfo())
+            {
+                if (blackboard.LastKnownPlayerTime > lastConsumedChaseInfoTime)
+                {
+                    lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                    lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
+                    ChangeState(NpcState.Chase, true);
+                    return;
+                }
+            }
+
+            MoveTo(lastSeenPlayerPos, warnSpeed);
+            if (alertTimer <= 0f)
+                ChangeState(NpcState.Patrol);
+        }
+
+        private void UpdateChase()
+        {
+            BlackboardSystem blackboard = BlackboardSystem.Instance;
+
+            bool sees = CanSeePlayer();
+            bool teamHasInfo = blackboard != null && blackboard.HasFreshChaseInfo();
+
+            if (sees)
+            {
+                lastSeenPlayerPos = player.position;
+                chaseLoseTimer = chaseLoseDelay;
+                blackboard?.ReportPlayerSeen(player.position);
+            }
+            else
+            {
+                if (teamHasInfo)
+                {
+                    if (blackboard.LastKnownPlayerTime > lastConsumedChaseInfoTime)
+                    {
+                        lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                        lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
+                    }
+
+                    chaseLoseTimer = chaseLoseDelay;
+                }
+                else
+                {
+                    chaseLoseTimer -= Time.deltaTime;
+                    if (chaseLoseTimer <= 0f)
+                    {
+                        ChangeState(NpcState.Alert);
+                        return;
+                    }
+                }
+            }
+
+            MoveTo(lastSeenPlayerPos, chaseSpeed);
+
+            if (sees && player != null)
+            {
+                float d = Vector3.Distance(transform.position, player.position);
+                if (d <= attackDistance)
+                    ChangeState(NpcState.Attack);
+            }
+        }
+
+        private void UpdateAttack()
+        {
+            if (player == null)
+            {
+                ChangeState(NpcState.Alert);
+                return;
+            }
+
+            StopMoving();
+            FaceTowards(player.position);
+
+            float dist = Vector3.Distance(transform.position, player.position);
+            if (dist > attackDistance * 1.1f && CanSeePlayer())
+            {
+                lastSeenPlayerPos = player.position;
+                ChangeState(NpcState.Chase);
+                return;
+            }
+
+            if (!CanSeePlayer())
+                ChangeState(NpcState.Alert);
+        }
+
+        #endregion
+
+        #region --- Helpers ---
+
+        private void MoveTo(Vector3 pos, float speed)
+        {
+            nav.speed = speed;
+            nav.isStopped = false;
+            nav.SetDestination(pos);
+        }
+
+        private void StopMoving()
+        {
+            nav.isStopped = true;
+            nav.velocity = Vector3.zero;
+        }
+
+        private void FaceTowards(Vector3 target)
+        {
+            Vector3 dir = target - transform.position;
+            dir.y = 0f;
+            if (dir.sqrMagnitude < 0.0001f) return;
+            Quaternion rot = Quaternion.LookRotation(dir);
+            transform.rotation = Quaternion.Slerp(transform.rotation, rot, Time.deltaTime * 10f);
+        }
+
+        private bool CanSeePlayer()
+        {
+            if (player == null || eyes == null) return false;
+
+            Vector3 origin = eyes.position;
+            Vector3 toTarget = player.position - origin;
+            float dist = toTarget.magnitude;
+            if (dist > viewRadius) return false;
+
+            Vector3 dir = toTarget.normalized;
+            if (Vector3.Angle(eyes.forward, dir) > viewAngle * 0.5f)
+                return false;
+
+            if (Physics.Raycast(origin, dir, out RaycastHit hit, dist, obstacleMask))
+                return false;
+
+            return true;
+        }
+
+        #endregion
+
+        #region --- State Management ---
+
+        private void ChangeState(NpcState newState, bool fromBlackboard = false)
+        {
+            if (currentState == NpcState.Sleep) return;
+            if (currentState == newState) return;
+
+            ExitState(currentState);
+            currentState = newState;
+            EnterState(newState, fromBlackboard);
+
+#if UNITY_EDITOR
+            Debug.Log($"[{name}] → {currentState}");
+#endif
+        }
+
+        private void EnterState(NpcState state, bool fromBlackboard)
+        {
+            BlackboardSystem blackboard = BlackboardSystem.Instance;
+
+            switch (state)
+            {
+                case NpcState.Idle:
+                    idleTimer = idleDuration;
+                    StopMoving();
+                    break;
+
+                case NpcState.Patrol:
+                    if (patrolPoints?.Length > 0)
+                        MoveTo(patrolPoints[patrolIndex].position, patrolSpeed);
+                    break;
+
+                case NpcState.Warn:
+                    warnRotating = false;
+                    remainingWarnRotation = 0f;
+                    playerVisibleTimer = 0f;
+                    break;
+
+                case NpcState.Alert:
+                    alertTimer = alertDuration;
+                    // If this Alert comes from local logic (lost target, woke up, etc.),
+                    // report it to the blackboard so it can spread to others after a delay.
+                    if (!fromBlackboard && blackboard != null)
+                    {
+                        blackboard.ReportAlert(this);
+                    }
+
+                    // Optionally pull team last-known chase info, if any.
+                    if (blackboard != null && blackboard.HasFreshChaseInfo())
+                    {
+                        lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                        lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
+                    }
+                    break;
+
+                case NpcState.Chase:
+                    chaseLoseTimer = chaseLoseDelay;
+                    if (!fromBlackboard)
+                    {
+                        Vector3 start = player ? player.position : lastSeenPlayerPos;
+                        lastSeenPlayerPos = start;
+                        blackboard?.ReportInitialChase(this, start);
+                        lastConsumedChaseInfoTime = blackboard?.LastKnownPlayerTime ?? 0f;
+                    }
+                    MoveTo(lastSeenPlayerPos, chaseSpeed);
+                    break;
+
+                case NpcState.Attack:
+                    StopMoving();
+                    break;
+
+                case NpcState.Sleep:
+                    // Permanent death: unregister and disable movement
+                    StopMoving();
+                    nav.enabled = false;
+                    BlackboardSystem.Instance?.UnregisterNpc(this);
+                    break;
+            }
+        }
+
+        private void ExitState(NpcState state) { }
+
+        #endregion
+
+        #region --- Blackboard Events ---
+
+        public void OnGlobalAlert()
+        {
+            if (currentState == NpcState.Sleep ||
+                currentState == NpcState.Alert ||
+                currentState == NpcState.Chase ||
+                currentState == NpcState.Attack)
+                return;
+
+            ChangeState(NpcState.Alert, true);
+        }
+
+        public void OnGlobalChaseStart(Vector3 pos, float infoTime)
+        {
+            if (currentState == NpcState.Sleep || currentState == NpcState.Chase || currentState == NpcState.Attack) return;
+
+            lastSeenPlayerPos = pos;
+            lastConsumedChaseInfoTime = infoTime;
+
+            if (currentState != NpcState.Chase)
+                ChangeState(NpcState.Chase, true);
+        }
+
+        public void Die()
+        {
+            ChangeState(NpcState.Sleep);
+        }
+
+        #endregion
+    }
+}
