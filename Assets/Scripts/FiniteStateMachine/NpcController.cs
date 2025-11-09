@@ -126,8 +126,7 @@ namespace FiniteStateMachine
                 }
             }
 
-            if (player != null &&
-                Vector3.Distance(transform.position, player.position) <= suspicionDistance)
+            if (player != null && CanSeePlayer())
             {
                 warnPoint = player.position;
                 ChangeState(NpcState.Warn);
@@ -188,13 +187,13 @@ namespace FiniteStateMachine
                 return;
             }
 
-            BlackboardSystem bb = BlackboardSystem.Instance;
-            if (bb != null && bb.HasFreshChaseInfo())
+            BlackboardSystem blackboard = BlackboardSystem.Instance;
+            if (blackboard != null && blackboard.HasFreshChaseInfo())
             {
-                if (bb.LastKnownPlayerTime > lastConsumedChaseInfoTime)
+                if (blackboard.LastKnownPlayerTime > lastConsumedChaseInfoTime)
                 {
-                    lastSeenPlayerPos = bb.LastKnownPlayerPosition;
-                    lastConsumedChaseInfoTime = bb.LastKnownPlayerTime;
+                    lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                    lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
                     ChangeState(NpcState.Chase, true);
                     return;
                 }
@@ -207,25 +206,25 @@ namespace FiniteStateMachine
 
         private void UpdateChase()
         {
-            BlackboardSystem bb = BlackboardSystem.Instance;
+            BlackboardSystem blackboard = BlackboardSystem.Instance;
 
             bool sees = CanSeePlayer();
-            bool teamHasInfo = bb != null && bb.HasFreshChaseInfo();
+            bool teamHasInfo = blackboard != null && blackboard.HasFreshChaseInfo();
 
             if (sees)
             {
                 lastSeenPlayerPos = player.position;
                 chaseLoseTimer = chaseLoseDelay;
-                bb?.ReportPlayerSeen(player.position);
+                blackboard?.ReportPlayerSeen(player.position);
             }
             else
             {
                 if (teamHasInfo)
                 {
-                    if (bb.LastKnownPlayerTime > lastConsumedChaseInfoTime)
+                    if (blackboard.LastKnownPlayerTime > lastConsumedChaseInfoTime)
                     {
-                        lastSeenPlayerPos = bb.LastKnownPlayerPosition;
-                        lastConsumedChaseInfoTime = bb.LastKnownPlayerTime;
+                        lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                        lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
                     }
 
                     chaseLoseTimer = chaseLoseDelay;
@@ -339,7 +338,7 @@ namespace FiniteStateMachine
 
         private void EnterState(NpcState state, bool fromBlackboard)
         {
-            BlackboardSystem bb = BlackboardSystem.Instance;
+            BlackboardSystem blackboard = BlackboardSystem.Instance;
 
             switch (state)
             {
@@ -361,10 +360,18 @@ namespace FiniteStateMachine
 
                 case NpcState.Alert:
                     alertTimer = alertDuration;
-                    if (bb != null && bb.HasFreshChaseInfo())
+                    // If this Alert comes from local logic (lost target, woke up, etc.),
+                    // report it to the blackboard so it can spread to others after a delay.
+                    if (!fromBlackboard && blackboard != null)
                     {
-                        lastSeenPlayerPos = bb.LastKnownPlayerPosition;
-                        lastConsumedChaseInfoTime = bb.LastKnownPlayerTime;
+                        blackboard.ReportAlert(this);
+                    }
+
+                    // Optionally pull team last-known chase info, if any.
+                    if (blackboard != null && blackboard.HasFreshChaseInfo())
+                    {
+                        lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                        lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
                     }
                     break;
 
@@ -374,8 +381,8 @@ namespace FiniteStateMachine
                     {
                         Vector3 start = player ? player.position : lastSeenPlayerPos;
                         lastSeenPlayerPos = start;
-                        bb?.ReportInitialChase(this, start);
-                        lastConsumedChaseInfoTime = bb?.LastKnownPlayerTime ?? 0f;
+                        blackboard?.ReportInitialChase(this, start);
+                        lastConsumedChaseInfoTime = blackboard?.LastKnownPlayerTime ?? 0f;
                     }
                     MoveTo(lastSeenPlayerPos, chaseSpeed);
                     break;
@@ -412,7 +419,7 @@ namespace FiniteStateMachine
 
         public void OnGlobalChaseStart(Vector3 pos, float infoTime)
         {
-            if (currentState == NpcState.Sleep) return;
+            if (currentState == NpcState.Sleep || currentState == NpcState.Chase || currentState == NpcState.Attack) return;
 
             lastSeenPlayerPos = pos;
             lastConsumedChaseInfoTime = infoTime;
