@@ -53,7 +53,6 @@ public class EnemyContainer : MonoBehaviour
         else
             animationController.SetAnimation(AnimationState.Idle);
         animationController.SetCharacterSide(navMeshAgent.velocity.x > 0, navMeshAgent.velocity.x < 0);
-        print(navMeshAgent.velocity);
     }
 
 
@@ -69,7 +68,6 @@ public class EnemyContainer : MonoBehaviour
         if (angleToPlayer < (lightAngle - detectionAngle / 2) % 360 || angleToPlayer > (lightAngle + detectionAngle / 2) % 360) return;
         if (Physics2D.Raycast(transform.position, directionToPlayer, distanceToPlayer, _notPlayerLayer)) return;
         // TODO: Player detected, change state to HighAlert
-        print("Player Detected");
     }
 }
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using DefaultNamespace;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -10,8 +11,21 @@ public class PlayerContainer : MonoBehaviour
 
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private InputActionAsset actionAsset;
+    
+    [Header("Sleep Dart")]
+    [SerializeField] private SleepDartContainer sleepDartPrefab;
+    [SerializeField] private float sleepDartDistance;
+    [SerializeField] private float sleepDartSpeed;
+    [SerializeField] private float sleepDartCooldown;
+    
+    private bool _canShoot = true;
+    private float _sleepDartCooldownTimer = 0f;
+    
     private InputAction _interactAction;
     private InputAction _moveAction;
+    private Vector3 _lastMoveDirection;
+    
+    
 
     private Rigidbody2D _rigidbody2D;
 
@@ -38,16 +52,37 @@ public class PlayerContainer : MonoBehaviour
         _interactAction.performed -= OnInteractPerformed;
     }
 
+    private void Update()
+    {
+        if (_canShoot) return;
+        _sleepDartCooldownTimer += Time.deltaTime;
+        if (_sleepDartCooldownTimer >= sleepDartCooldown)
+        {
+            _canShoot = true;
+            _sleepDartCooldownTimer = 0f;
+        }
+    }
+
     private void OnInteractPerformed(InputAction.CallbackContext obj)
     {
-        // TODO: add sleep dart logic
+        if (!_canShoot) return;
+        _canShoot = false;
+        var direction = _lastMoveDirection;
+        if (direction == Vector3.zero)
+        {
+            direction = Vector3.left;
+        }
+        var sleepDartDirection = Quaternion.FromToRotation(Vector2.up, direction);
+        var sleepDart = Instantiate(sleepDartPrefab, transform.position, sleepDartDirection);
+        sleepDart.direction = direction;
+        sleepDart.speed = sleepDartSpeed;
+        sleepDart.maxDistance = sleepDartDistance;
     }
     private void FixedUpdate()
     {
         var moveInput = _moveAction.ReadValue<Vector2>();
         moveInput *= moveSpeed;
         _rigidbody2D.linearVelocity = moveInput;
-        var position = transform.position;
         if (moveInput.x != 0 || moveInput.y != 0)
         {
             animationController.SetAnimation(AnimationState.Walk);
@@ -57,6 +92,11 @@ public class PlayerContainer : MonoBehaviour
         else
         {
             animationController.SetAnimation(AnimationState.Idle);
+        }
+
+        if (moveInput != Vector2.zero)
+        {
+            _lastMoveDirection = moveInput.normalized;
         }
     }
 }
