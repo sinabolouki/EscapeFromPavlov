@@ -66,8 +66,8 @@ public class CameraSensor : MonoBehaviour
         if (angle > detectionAngle / 2f) return;
 
         // Raycast to check obstacles
-        if (Physics2D.Raycast(transform.position, toPlayer.normalized, distance, obstacleMask))
-            return;
+        // if (Physics2D.Raycast(transform.position, toPlayer.normalized, distance, obstacleMask))
+        //     return;
 
         // Throttle so we don't spam BlackboardSystem
         if (Time.time - _lastReportTime > 1f)
