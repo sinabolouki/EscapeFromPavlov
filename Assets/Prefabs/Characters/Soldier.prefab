@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 7096914752520897915}
   - component: {fileID: 8630507117592597866}
   - component: {fileID: 5601239508854883237}
+  - component: {fileID: 5241664591867142261}
   m_Layer: 0
   m_Name: Soldier
   m_TagString: Enemy
@@ -137,8 +138,9 @@ MonoBehaviour:
   animationController: {fileID: 8927152208284693612}
   navMeshAgent: {fileID: 7096914752520897915}
   scanLight: {fileID: 8288288229103081201}
-  detectionRange: 2
-  detectionAngle: 45
+  detectionRange: 5
+  detectionAngle: 90
+  rotationSpeed: 360
 --- !u!195 &7096914752520897915
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -219,6 +221,40 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.74, y: 0.98}
   m_EdgeRadius: 0
+--- !u!114 &5241664591867142261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6354859560371189523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33f915fc00ed4c1486cad58b6d2e8b48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiniteStateMachine.NpcController
+  player: {fileID: 0}
+  eyes: {fileID: 33772054347053501}
+  patrolPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  patrolSpeed: 2
+  warnSpeed: 3.5
+  chaseSpeed: 5
+  viewRadius: 5
+  viewAngle: 90
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 320
+  attackDistance: 0.2
+  idleDuration: 2
+  timeToConfirmPlayer: 0.5
+  alertDuration: 5
+  chaseLoseDelay: 3
+  warnRotationSpeed: 50
 --- !u!1 &7349555060297778107
 GameObject:
   m_ObjectHideFlags: 0

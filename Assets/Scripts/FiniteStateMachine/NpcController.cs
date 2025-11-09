@@ -46,6 +46,7 @@ namespace FiniteStateMachine
         private Vector3 warnPoint;
         private bool warnRotating;
         private float remainingWarnRotation;
+        private bool secondWarnPass;
         private float playerVisibleTimer;
 
         // Chase / Alert
@@ -74,6 +75,7 @@ namespace FiniteStateMachine
         private void Start()
         {
             if (eyes == null) eyes = transform;
+            if (player == null) player = GameManager.Instance.playerContainer.transform;
             idleTimer = idleDuration;
             EnterState(currentState, false);
         }
@@ -138,13 +140,14 @@ namespace FiniteStateMachine
             if (!warnRotating)
             {
                 float dist = Vector3.Distance(transform.position, warnPoint);
-                if (dist > 0.3f)
+                if (dist > 4f)
                     MoveTo(warnPoint, warnSpeed);
                 else
                 {
                     StopMoving();
                     warnRotating = true;
-                    remainingWarnRotation = 360f;
+                    remainingWarnRotation = 90f;
+                    secondWarnPass = false;
                     playerVisibleTimer = 0f;
                 }
             }
@@ -152,7 +155,8 @@ namespace FiniteStateMachine
             {
                 float step = warnRotationSpeed * Time.deltaTime;
                 step = Mathf.Min(step, remainingWarnRotation);
-                transform.Rotate(0f, step, 0f);
+                var rotDirectionPosNeg = Vector3.Cross(eyes.forward, (warnPoint - eyes.position).normalized).y < 0f ? 1f : -1f;
+                eyes.Rotate(0f,0f, rotDirectionPosNeg * step * (secondWarnPass ? -1f : 1f));
                 remainingWarnRotation -= step;
 
                 bool canSee = CanSeePlayer();
@@ -171,8 +175,21 @@ namespace FiniteStateMachine
                 else
                     playerVisibleTimer = 0f;
 
+
                 if (remainingWarnRotation <= 0f && !canSee)
-                    ChangeState(NpcState.Patrol);
+                {
+                    if (!secondWarnPass)
+                    {
+                        secondWarnPass = true;
+                        remainingWarnRotation = 180f;
+                    }
+                    else
+                    {
+                        // Finished warning without seeing player
+                        ChangeState(NpcState.Patrol);
+                    }
+                    // ChangeState(NpcState.Patrol);
+                }
             }
         }
 
@@ -238,6 +255,12 @@ namespace FiniteStateMachine
                         return;
                     }
                 }
+
+                if (Vector2.Distance(lastSeenPlayerPos, transform.position) < 0.0001f)
+                {
+                    ChangeState(NpcState.Alert);
+                    return;
+                }
             }
 
             MoveTo(lastSeenPlayerPos, chaseSpeed);
@@ -295,8 +318,6 @@ namespace FiniteStateMachine
             Vector3 dir = target - transform.position;
             dir.y = 0f;
             if (dir.sqrMagnitude < 0.0001f) return;
-            Quaternion rot = Quaternion.LookRotation(dir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, rot, Time.deltaTime * 10f);
         }
 
         private bool CanSeePlayer()
@@ -308,11 +329,11 @@ namespace FiniteStateMachine
             float dist = toTarget.magnitude;
             if (dist > viewRadius) return false;
 
-            Vector3 dir = toTarget.normalized;
-            if (Vector3.Angle(eyes.forward, dir) > viewAngle * 0.5f)
+            Vector2 dir = toTarget.normalized;
+            if (Vector2.Angle(eyes.up, dir) > viewAngle * 0.5f)
                 return false;
 
-            if (Physics.Raycast(origin, dir, out RaycastHit hit, dist, obstacleMask))
+            if (Physics2D.Raycast(origin, dir, dist, obstacleMask))
                 return false;
 
             return true;

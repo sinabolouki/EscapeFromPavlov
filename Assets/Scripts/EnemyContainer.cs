@@ -12,6 +12,8 @@ public class EnemyContainer : MonoBehaviour
     [Header("Light")][SerializeField] private Light2D scanLight;
     [SerializeField] private float detectionRange = 10f;
     [SerializeField] private float detectionAngle = 45f;
+    [SerializeField] private float rotationSpeed = 360f; // degrees per second
+
     private Vector2 _characterDirection;
 
     private Transform _scanLightTransform;
@@ -29,7 +31,7 @@ public class EnemyContainer : MonoBehaviour
         _scanLightTransform = scanLight.transform;
         
         //Test
-        navMeshAgent.SetDestination(new Vector3(5f,2f,0f));
+        // navMeshAgent.SetDestination(new Vector3(5f,2f,0f));
         
         var playerLayer = LayerMask.NameToLayer("Player");
         _notPlayerLayer = ~(1 << playerLayer);
@@ -48,7 +50,17 @@ public class EnemyContainer : MonoBehaviour
         if (navMeshAgent.velocity.magnitude > 0.01f)
         {
             animationController.SetAnimation(AnimationState.Walk);
-            _scanLightTransform.rotation = Quaternion.FromToRotation(Vector3.up, navMeshAgent.velocity);
+
+            var vel = navMeshAgent.velocity;
+            if (vel.sqrMagnitude > 0.0001f)
+            {
+                var targetRot = Quaternion.FromToRotation(Vector3.up, vel.normalized);
+                _scanLightTransform.rotation = Quaternion.RotateTowards(
+                    _scanLightTransform.rotation,
+                    targetRot,
+                    rotationSpeed * Time.deltaTime);
+            }
+
         }
         else
             animationController.SetAnimation(AnimationState.Idle);
