@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using FiniteStateMachine;
+using UnityEngine;
 
 namespace DefaultNamespace
 {
@@ -26,6 +27,7 @@ namespace DefaultNamespace
             if (other.CompareTag("Enemy"))
             {
                 // TODO: Implement sleep effect on the enemy
+                other.GetComponent<NpcController>().ChangeState(NpcState.Sleep);
                 Destroy(gameObject);
             }
             else

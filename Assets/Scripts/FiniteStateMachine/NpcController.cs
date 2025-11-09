@@ -343,7 +343,7 @@ namespace FiniteStateMachine
 
         #region --- State Management ---
 
-        private void ChangeState(NpcState newState, bool fromBlackboard = false)
+        public void ChangeState(NpcState newState, bool fromBlackboard = false)
         {
             if (currentState == NpcState.Sleep) return;
             if (currentState == newState) return;
