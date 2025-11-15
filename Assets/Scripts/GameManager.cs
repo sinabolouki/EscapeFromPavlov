@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1;
         //TODO: implement navmesh logic, (perhaps in seperate class if needed)
     }
 

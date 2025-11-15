@@ -273,6 +273,7 @@ namespace FiniteStateMachine
                 {
                     ChangeState(NpcState.Attack);
                     GameUIManager.Instance.TurnGameOverMenu(true, false);
+                    Time.timeScale = 0;
                 }
             }
         }

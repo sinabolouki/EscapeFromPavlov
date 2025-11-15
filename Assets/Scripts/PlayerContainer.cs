@@ -104,6 +104,7 @@ public class PlayerContainer : MonoBehaviour
         if (collision.CompareTag("Win"))
         {
             GameUIManager.Instance.TurnGameOverMenu(true, true);
+            Time.timeScale = 0;
         }
     }
 }
