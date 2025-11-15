@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using Cooperation;
+using UI;
 
 namespace FiniteStateMachine
 {
@@ -34,6 +35,10 @@ namespace FiniteStateMachine
 
         [Header("Warn Settings")]
         public float warnRotationSpeed = 180f;
+
+        [Header("Global Blackboard Settings")]
+        [Tooltip("The distance that can be called for global chase")]
+        public float chaseDistanceGlobal = 20f;
 
         private NavMeshAgent nav;
         private NpcState currentState = NpcState.Idle;
@@ -217,7 +222,7 @@ namespace FiniteStateMachine
             }
 
             MoveTo(lastSeenPlayerPos, warnSpeed);
-            if (alertTimer <= 0f)
+            if (alertTimer <= 0f || Vector3.Distance(transform.position, lastSeenPlayerPos) < 0.1f)
                 ChangeState(NpcState.Patrol);
         }
 
@@ -269,7 +274,10 @@ namespace FiniteStateMachine
             {
                 float d = Vector3.Distance(transform.position, player.position);
                 if (d <= attackDistance)
+                {
                     ChangeState(NpcState.Attack);
+                    GameUIManager.Instance.TurnGameOverMenu(true, false);
+                }
             }
         }
 
@@ -445,8 +453,9 @@ namespace FiniteStateMachine
             lastSeenPlayerPos = pos;
             lastConsumedChaseInfoTime = infoTime;
 
-            if (currentState != NpcState.Chase)
-                ChangeState(NpcState.Chase, true);
+            if (Vector3.Distance(transform.position, pos) <= chaseDistanceGlobal)
+                if (currentState != NpcState.Chase)
+                    ChangeState(NpcState.Chase, true);
         }
 
         public void Die()
