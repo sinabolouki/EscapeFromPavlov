@@ -171,6 +171,7 @@ MonoBehaviour:
   alertDuration: 5
   chaseLoseDelay: 3
   warnRotationSpeed: 50
+  chaseDistanceGlobal: 20
 --- !u!1 &7437319234843088068
 GameObject:
   m_ObjectHideFlags: 0

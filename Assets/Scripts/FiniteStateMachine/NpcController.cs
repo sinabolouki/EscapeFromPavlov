@@ -118,12 +118,12 @@ namespace FiniteStateMachine
             }
         }
 
-        private void UpdatePatrol()
+        private void Patrol(float currentPatrolSpeed)
         {
             if (patrolPoints != null && patrolPoints.Length > 0)
             {
                 Transform target = patrolPoints[patrolIndex];
-                MoveTo(target.position, patrolSpeed);
+                MoveTo(target.position, currentPatrolSpeed);
 
                 if (!nav.pathPending &&
                     nav.remainingDistance <= nav.stoppingDistance &&
@@ -132,6 +132,11 @@ namespace FiniteStateMachine
                     patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
                 }
             }
+        }
+
+        private void UpdatePatrol()
+        {
+            Patrol(patrolSpeed);
 
             if (player != null && CanSeePlayer())
             {
@@ -216,12 +221,16 @@ namespace FiniteStateMachine
                 {
                     lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
                     lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
-                    ChangeState(NpcState.Chase, true);
+                    if (Vector3.Distance(transform.position, lastSeenPlayerPos) <= chaseDistanceGlobal)
+                        ChangeState(NpcState.Chase, true);
                     return;
                 }
             }
 
-            MoveTo(lastSeenPlayerPos, warnSpeed);
+            if (Vector3.Distance(transform.position, lastSeenPlayerPos) <= chaseDistanceGlobal)
+                MoveTo(lastSeenPlayerPos, warnSpeed);
+            else
+                Patrol(warnSpeed);
             if (alertTimer <= 0f || Vector3.Distance(transform.position, lastSeenPlayerPos) < 0.1f)
                 ChangeState(NpcState.Patrol);
         }

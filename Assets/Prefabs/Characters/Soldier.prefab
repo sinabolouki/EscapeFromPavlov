@@ -252,10 +252,11 @@ MonoBehaviour:
     m_Bits: 320
   attackDistance: 0.2
   idleDuration: 2
-  timeToConfirmPlayer: 0.5
+  timeToConfirmPlayer: 0.25
   alertDuration: 5
   chaseLoseDelay: 3
   warnRotationSpeed: 50
+  chaseDistanceGlobal: 20
 --- !u!1 &7349555060297778107
 GameObject:
   m_ObjectHideFlags: 0
