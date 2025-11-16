@@ -35,15 +35,11 @@ namespace UI
         {
             if (_instance) return;
             _instance = this;
-        }
-
-        #endregion
-
-        private void Start()
-        {
             var actionMap = inputActionAsset.FindActionMap("UI", true);
             _pauseAction = actionMap.FindAction("Pause", true);
         }
+
+        #endregion
 
         private void OnEnable()
         {
