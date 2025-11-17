@@ -63,7 +63,7 @@ namespace LLM
         /// <summary>
         /// Generates text from the LLM based on a given prompt.
         /// </summary>
-        public async Task<string> GenerateTextAsync(string prompt, string npcName = "Guard")
+        public async Task<string> GenerateTextAsync(string prompt,string systemPrompt, string npcName = "Guard")
         {
             try
             {
@@ -72,7 +72,7 @@ namespace LLM
                     model = model,
                     messages = new object[]
                     {
-                        new { role = "system", content = "You are a medieval guard patrolling a castle at night. Speak in short, believable guard chatter." },
+                        new { role = "system", content = systemPrompt },
                         new { role = "user", content = prompt }
                     }
                 };

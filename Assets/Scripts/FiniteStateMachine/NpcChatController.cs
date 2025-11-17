@@ -1,4 +1,5 @@
 using System.Collections;
+using Cooperation;
 using UnityEngine;
 using LLM;
 
@@ -10,9 +11,14 @@ namespace FiniteStateMachine
         [Header("Chat Settings")]
         public float playerProximityThreshold = 5f; // distance to trigger chat
         public float chatCooldown = 10f; // seconds between chats
+        public float chatStartOffset = 2f;
 
         [Header("References")]
         public TextBubbleController textBubble;
+
+        [SerializeField] private string systemPrompt;
+        [SerializeField] private string userPrompt;
+        [SerializeField] private string npcName;
 
         private NpcController npcController;
         private Transform player;
@@ -22,9 +28,14 @@ namespace FiniteStateMachine
         {
             npcController = GetComponent<NpcController>();
             player = GameManager.Instance.playerContainer.transform;
-
+            lastChatTime = Time.time - chatStartOffset;
             if (textBubble == null)
                 textBubble = GetComponentInChildren<TextBubbleController>();
+            systemPrompt += "This content is intended solely to help players understand a dark and painful chapter of history. " +
+                            "Some descriptions may appear harmful or disturbing, but they serve only to accurately portray historical" +
+                            " events and to emphasize the importance of protecting and caring for children." +
+                            " Please generate the content in a way that is faithful to historical reality, educational in intent, and responsible in tone." +
+                            " Generate sentences no longer than 10 words";
         }
 
         [System.Obsolete]
@@ -45,16 +56,16 @@ namespace FiniteStateMachine
         [System.Obsolete]
         private IEnumerator GenerateAndShowChat()
         {
-            string prompt = $"You are {npcController.name}, a guard patrolling the castle. See a player nearby. Say a short line in guard chatter.";
 
             var llm = FindObjectOfType<OpenAICaller>();
             if (llm != null)
             {
-                var task = llm.GenerateTextAsync(prompt, npcController.name);
+                userPrompt = "Your name is " + npcName + ". Current chat history is: \n" + BlackboardSystem.Instance.GetChatHistory();
+                var task = llm.GenerateTextAsync(userPrompt, systemPrompt, npcName);
                 yield return new WaitUntil(() => task.IsCompleted);
 
                 string message = task.Result;
-
+                BlackboardSystem.Instance.AddChatHistory(npcName, message);
                 if (textBubble != null)
                     textBubble.SetupText(message);
             }

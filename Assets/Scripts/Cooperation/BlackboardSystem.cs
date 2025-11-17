@@ -27,6 +27,8 @@ namespace Cooperation
         [Tooltip("How long last-known-player info stays valid.")]
         public float chaseInfoFreshnessDuration = 10f;
 
+        public List<string> chatHistory = new List<string>();
+
         private readonly List<NpcController> npcs = new List<NpcController>();
 
         private Vector3 lastKnownPlayerPosition;
@@ -44,6 +46,16 @@ namespace Cooperation
             }
 
             Instance = this;
+        }
+        
+        public void AddChatHistory(string npcName, string message)
+        {
+            chatHistory.Add($"{npcName}: {message}");
+        }
+        
+        public string GetChatHistory()
+        {
+            return string.Join("\n", chatHistory);
         }
 
         #region NPC registration

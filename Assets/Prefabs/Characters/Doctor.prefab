@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2583234296529049299}
   - component: {fileID: 7300066248478000758}
   - component: {fileID: 2374936088864767892}
+  - component: {fileID: 1188376504075542415}
   m_Layer: 0
   m_Name: Doctor
   m_TagString: Enemy
@@ -37,6 +38,7 @@ Transform:
   - {fileID: 4446526047356461637}
   - {fileID: 2735335596874586645}
   - {fileID: 1113378133125646236}
+  - {fileID: 8594686219594678828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3983588698890984274
@@ -172,6 +174,36 @@ MonoBehaviour:
   chaseLoseDelay: 3
   warnRotationSpeed: 50
   chaseDistanceGlobal: 20
+--- !u!114 &1188376504075542415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309856261688671933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e63471536a0d184fa4de85e062a9136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiniteStateMachine.NpcChatController
+  playerProximityThreshold: 5
+  chatCooldown: 10
+  chatStartOffset: 8
+  textBubble: {fileID: 7558414014495548142}
+  systemPrompt: "Rise of Internet-Addiction Camps in China (mid-2000s\u20132010s)
+    From 2005\u20132015, as internet use rapidly expanded, anxious parents turned
+    to newly emerging \u201Cinternet-addiction schools,\u201D \u201Cboot camps,\u201D
+    and \u201Crehabilitation centers.\u201D These institutions often used closed
+    management, military drills, behavioral punishments, and sometimes illegal confinement,
+    leading to multiple injury and death cases and repeated government crackdowns.
+    You should play the role of the guard, then say something or talk with other
+    gurds. It is used to let player who play the game understand this dark history.
+    You are a guard that They love playing video games themselves, yet take pleasure
+    in inflicting violence on students who are sent there for 'internet addiction
+    treatment . Generate the sentence based on chat history or generate the first
+    sentence to say something happened today."
+  userPrompt: 
+  npcName: Jones
 --- !u!1 &7437319234843088068
 GameObject:
   m_ObjectHideFlags: 0
@@ -340,6 +372,131 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1001 &1730802071433628958
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3558933085174821199}
+    m_Modifications:
+    - target: {fileID: 2750769677442157864, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_Name
+      value: TextBubble (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5206415295161413008, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_Size.x
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 5206415295161413008, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+    - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_text
+      value: Test Text
+      objectReference: {fileID: 0}
+    - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+--- !u!114 &7558414014495548142 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8134039892462710768, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+  m_PrefabInstance: {fileID: 1730802071433628958}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e7f3c37929aafdd5a2db3220164609e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!224 &8594686219594678828 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+  m_PrefabInstance: {fileID: 1730802071433628958}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4510033940701060614
 PrefabInstance:
   m_ObjectHideFlags: 0
