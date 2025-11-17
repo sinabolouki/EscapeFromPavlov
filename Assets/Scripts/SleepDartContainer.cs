@@ -28,6 +28,7 @@ namespace DefaultNamespace
             {
                 // TODO: Implement sleep effect on the enemy
                 other.GetComponent<NpcController>().ChangeState(NpcState.Sleep);
+                other.GetComponent<EnemyContainer>().Sleep();
                 Destroy(gameObject);
             }
             else

@@ -18,6 +18,7 @@ public class EnemyContainer : MonoBehaviour
 
     private Transform _scanLightTransform;
     private Transform _playerTransform;
+    private bool _isSleep;
     
     private int _notPlayerLayer;
 
@@ -41,7 +42,7 @@ public class EnemyContainer : MonoBehaviour
 
     private void Update()
     {
-        //TODO: implement state machine logic here
+        if (_isSleep) return;        
         CheckAnimation();
         CheckPlayerPosition();
     }
@@ -66,6 +67,13 @@ public class EnemyContainer : MonoBehaviour
         else
             animationController.SetAnimation(AnimationState.Idle);
         animationController.SetCharacterSide(navMeshAgent.velocity.x > 0, navMeshAgent.velocity.x < 0);
+    }
+
+    public void Sleep()
+    {
+        animationController.SetAnimation(AnimationState.Death);
+        scanLight.gameObject.SetActive(false);
+        _isSleep = true;
     }
 
 

@@ -28,7 +28,7 @@ public class TextBubbleController : MonoBehaviour
             textTillInactive -= Time.deltaTime;
             if (textTillInactive <= 0.0f)
             {
-                GetComponent<TextMesh>().text = "";
+                text.text = "";
                 gameObject.SetActive(false);
             }
         }
