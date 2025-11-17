@@ -47,7 +47,9 @@ namespace LLM
 
             try
             {
-                string path = Path.Combine(Application.streamingAssetsPath, "openai_key.txt");
+                // string path = Path.Combine(Application.streamingAssetsPath, "openai_key.txt");
+                // read the API key from the root folder
+                string path = Path.Combine(Application.dataPath, "../openai_key.txt");
                 apiKey = File.ReadAllText(path).Trim();
                 client.DefaultRequestHeaders.Clear();
                 client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
