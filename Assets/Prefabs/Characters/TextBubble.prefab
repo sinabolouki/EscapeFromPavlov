@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.446, y: 1.046}
-  m_SizeDelta: {x: 0.36, y: 0.33}
+  m_SizeDelta: {x: 0.5, y: 0.33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!212 &5206415295161413008
 SpriteRenderer:
@@ -86,12 +86,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 9193995253578770205, guid: fde65401fc62fcdb6adceea719173032, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fde65401fc62fcdb6adceea719173032, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.36, y: 0.33}
+  m_DrawMode: 1
+  m_Size: {x: 0.48, y: 0.48}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -117,7 +117,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e7f3c37929aafdd5a2db3220164609e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  text: {fileID: 7098901693819378482}
+  charSize: 0.05
   textLifeDuration: 7
+  paddingX: 0.05
+  paddingY: 0.4
+  maxWidth: 400
+  background: {fileID: 5206415295161413008}
 --- !u!1 &5393343615408818572
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,11 +156,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8017391145529970482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 20, y: 5}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -0.25, y: 0}
+  m_SizeDelta: {x: 1.0743, y: 0.4}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!23 &7927777715033070995
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -223,7 +229,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 'Text
+
+    Text'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0fabe62e7f64f5faea8336eb27519919, type: 2}
   m_sharedMaterial: {fileID: 703570196951428061, guid: 0fabe62e7f64f5faea8336eb27519919, type: 2}
@@ -250,7 +258,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.3
+  m_fontSize: 1.1
   m_fontSizeBase: 0.3
   m_fontWeight: 400
   m_enableAutoSizing: 0
@@ -266,7 +274,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -288,7 +296,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.842018, y: 2.3544843, z: 9.840949, w: 2.404336}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0

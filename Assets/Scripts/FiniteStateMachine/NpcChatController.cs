@@ -18,7 +18,7 @@ namespace FiniteStateMachine
         private Transform player;
         private float lastChatTime = -999f;
 
-        private void Awake()
+        private void Start()
         {
             npcController = GetComponent<NpcController>();
             player = GameManager.Instance.playerContainer.transform;

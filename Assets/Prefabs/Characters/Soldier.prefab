@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 8630507117592597866}
   - component: {fileID: 5601239508854883237}
   - component: {fileID: 5241664591867142261}
+  - component: {fileID: 7359033208591969653}
   m_Layer: 0
   m_Name: Soldier
   m_TagString: Enemy
@@ -257,6 +258,21 @@ MonoBehaviour:
   chaseLoseDelay: 3
   warnRotationSpeed: 50
   chaseDistanceGlobal: 20
+--- !u!114 &7359033208591969653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6354859560371189523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e63471536a0d184fa4de85e062a9136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiniteStateMachine.NpcChatController
+  playerProximityThreshold: 5
+  chatCooldown: 10
+  textBubble: {fileID: 803355643244606336}
 --- !u!1 &7349555060297778107
 GameObject:
   m_ObjectHideFlags: 0
@@ -612,10 +628,6 @@ PrefabInstance:
       value: Test Text
       objectReference: {fileID: 0}
     - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
-      propertyPath: m_fontSize
-      value: 0.9
-      objectReference: {fileID: 0}
-    - target: {fileID: 7098901693819378482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_fontSizeBase
       value: 0.9
       objectReference: {fileID: 0}
@@ -644,12 +656,8 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0.36
-      objectReference: {fileID: 0}
-    - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0.33
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -681,7 +689,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.454
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -704,6 +712,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+--- !u!114 &803355643244606336 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8134039892462710768, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+  m_PrefabInstance: {fileID: 8919376437060754544}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e7f3c37929aafdd5a2db3220164609e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!224 &1478450991703774018 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}

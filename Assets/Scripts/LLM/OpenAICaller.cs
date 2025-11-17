@@ -74,9 +74,7 @@ namespace LLM
                     {
                         new { role = "system", content = "You are a medieval guard patrolling a castle at night. Speak in short, believable guard chatter." },
                         new { role = "user", content = prompt }
-                    },
-                    temperature = 0.8,
-                    max_tokens = 60
+                    }
                 };
 
                 string json = JsonConvert.SerializeObject(requestBody);
