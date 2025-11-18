@@ -2,6 +2,7 @@
 using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerContainer : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class PlayerContainer : MonoBehaviour
     [SerializeField] private float sleepDartDistance;
     [SerializeField] private float sleepDartSpeed;
     [SerializeField] private float sleepDartCooldown;
+    [SerializeField] private Image sleepDartCooldownImage;
     
     private bool _canShoot = true;
     private float _sleepDartCooldownTimer = 0f;
@@ -55,10 +57,12 @@ public class PlayerContainer : MonoBehaviour
     {
         if (_canShoot) return;
         _sleepDartCooldownTimer += Time.deltaTime;
+        sleepDartCooldownImage.fillAmount = _sleepDartCooldownTimer / sleepDartCooldown;
         if (_sleepDartCooldownTimer >= sleepDartCooldown)
         {
             _canShoot = true;
             _sleepDartCooldownTimer = 0f;
+            sleepDartCooldownImage.gameObject.SetActive(false);
         }
     }
 
@@ -76,6 +80,8 @@ public class PlayerContainer : MonoBehaviour
         sleepDart.direction = direction;
         sleepDart.speed = sleepDartSpeed;
         sleepDart.maxDistance = sleepDartDistance;
+        sleepDartCooldownImage.gameObject.SetActive(true);
+        sleepDartCooldownImage.fillAmount = 0f;
     }
     private void FixedUpdate()
     {
