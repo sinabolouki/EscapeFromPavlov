@@ -29,7 +29,8 @@ namespace FiniteStateMachine
 
         [Header("Timers")]
         public float idleDuration = 2f;
-        public float timeToConfirmPlayer = 1.5f;
+        public float confirmDistance = 1.5f;
+        public float timeToConfirmPlayer = 0.2f;
         public float alertDuration = 5f;
         public float chaseLoseDelay = 3f;
 
@@ -150,8 +151,21 @@ namespace FiniteStateMachine
             if (!warnRotating)
             {
                 float dist = Vector3.Distance(transform.position, warnPoint);
-                if (dist > 4f)
+                if (dist > confirmDistance)
+                {
                     MoveTo(warnPoint, warnSpeed);
+                    if (CanSeePlayer())
+                    {
+                        warnPoint = player.position;
+                        playerVisibleTimer += Time.deltaTime;
+                        if (playerVisibleTimer >= timeToConfirmPlayer)
+                        {
+                            playerVisibleTimer = 0f;
+                            ChangeState(NpcState.Chase);
+                            return;
+                        }
+                    }
+                }
                 else
                 {
                     StopMoving();
@@ -178,6 +192,7 @@ namespace FiniteStateMachine
 
                     if (playerVisibleTimer >= timeToConfirmPlayer)
                     {
+                        playerVisibleTimer = 0f;
                         ChangeState(NpcState.Chase);
                         return;
                     }

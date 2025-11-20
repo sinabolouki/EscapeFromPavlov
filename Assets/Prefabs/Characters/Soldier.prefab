@@ -253,7 +253,8 @@ MonoBehaviour:
     m_Bits: 320
   attackDistance: 0.2
   idleDuration: 2
-  timeToConfirmPlayer: 0.25
+  confirmDistance: 1.5
+  timeToConfirmPlayer: 0.5
   alertDuration: 5
   chaseLoseDelay: 3
   warnRotationSpeed: 50
@@ -272,7 +273,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FiniteStateMachine.NpcChatController
   playerProximityThreshold: 5
   chatCooldown: 10
+  chatStartOffset: 2
   textBubble: {fileID: 803355643244606336}
+  systemPrompt: 
+  userPrompt: 
+  npcName: 
 --- !u!1 &7349555060297778107
 GameObject:
   m_ObjectHideFlags: 0
