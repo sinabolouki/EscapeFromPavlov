@@ -356,7 +356,7 @@ namespace FiniteStateMachine
         private bool CanSeePlayer()
         {
             if (player == null || eyes == null) return false;
-
+            if (PlayerContainer.Instance && PlayerContainer.Instance.IsHiding()) return false;
             Vector3 origin = eyes.position;
             Vector3 toTarget = player.position - origin;
             float dist = toTarget.magnitude;

@@ -11,6 +11,7 @@ public class PlayerContainer : MonoBehaviour
 
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private InputActionAsset actionAsset;
+    [SerializeField] private Collider2D playerCollider;
     
     [Header("Sleep Dart")]
     [SerializeField] private SleepDartContainer sleepDartPrefab;
@@ -21,22 +22,38 @@ public class PlayerContainer : MonoBehaviour
     [SerializeField] private int maxDarts = 3;
     private int _dartCount;
     
+    [Header("Hiding Spot")]
+    [SerializeField] private LayerMask hidingSpotLayerMask;
+    [SerializeField] private float hidingSpotDistance;
+    
+    private bool isHiding = false;
+    private HidingSpotContainer currentHidingSpot = null;
     private bool _canShoot = true;
     private float _sleepDartCooldownTimer = 0f;
     
     private InputAction _interactAction;
     private InputAction _moveAction;
+    private InputAction _hideAction;
     private Vector3 _lastMoveDirection;
     
     
 
     private Rigidbody2D _rigidbody2D;
 
+    #region Singleton
+    
+    public static PlayerContainer Instance;
+
+    #endregion
+
     private void Awake()
     {
+        if (Instance) return;
+        Instance = this;
         var actionMap = actionAsset.FindActionMap("Player", true);
         _moveAction = actionMap.FindAction("Move", true);
         _interactAction = actionMap.FindAction("Interact", true);
+        _hideAction = actionMap.FindAction("Hide", true);
         _dartCount = maxDarts;
         _rigidbody2D = GetComponent<Rigidbody2D>();
     }
@@ -51,6 +68,7 @@ public class PlayerContainer : MonoBehaviour
         _moveAction.Enable();
         _interactAction.Enable();
         _interactAction.performed += OnInteractPerformed;
+        _hideAction.performed += OnHidePerformed;
     }
     
     private void OnDisable()
@@ -58,6 +76,7 @@ public class PlayerContainer : MonoBehaviour
         _moveAction.Disable();
         _interactAction.Disable();
         _interactAction.performed -= OnInteractPerformed;
+        _hideAction.performed -= OnHidePerformed;
     }
 
     private void Update()
@@ -75,7 +94,7 @@ public class PlayerContainer : MonoBehaviour
 
     private void OnInteractPerformed(InputAction.CallbackContext obj)
     {
-        if (!_canShoot) return;
+        if (!_canShoot || isHiding) return;
         if (_dartCount <= 0) return;
         _canShoot = false;
         var direction = _lastMoveDirection;
@@ -93,8 +112,52 @@ public class PlayerContainer : MonoBehaviour
         _dartCount--;
         GameUIManager.Instance.SetNumberOfDarts(_dartCount);
     }
+
+    private void OnHidePerformed(InputAction.CallbackContext obj)
+    {
+        if (!isHiding)
+        {
+            var hits = Physics2D.OverlapCircleAll(transform.position, hidingSpotDistance, hidingSpotLayerMask);
+            float bestDist = float.PositiveInfinity;
+            print(hits.Length);
+            currentHidingSpot = null;
+            foreach (var h in hits)
+            {
+                if (!h.TryGetComponent<HidingSpotContainer>(out var spot)) continue;
+                if (!spot.CanHide()) continue;
+
+                float d = (h.transform.position - transform.position).sqrMagnitude;
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    currentHidingSpot = spot;
+                }
+            }
+            
+            currentHidingSpot?.SetHidingSpotOccupied(true, gameObject);
+            if (currentHidingSpot)
+            {
+                isHiding = true;
+                playerCollider.enabled = false;
+            }
+        }
+        else
+        {
+            isHiding = false;
+            currentHidingSpot.SetHidingSpotOccupied(false, gameObject);
+            currentHidingSpot = null;
+            playerCollider.enabled = true;
+        }
+    }
+    
+    public bool IsHiding()
+    {
+        return isHiding;
+    }
+    
     private void FixedUpdate()
     {
+        if (isHiding) return;
         var moveInput = _moveAction.ReadValue<Vector2>();
         moveInput *= moveSpeed;
         _rigidbody2D.linearVelocity = moveInput;

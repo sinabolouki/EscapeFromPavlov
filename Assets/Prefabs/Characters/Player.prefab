@@ -314,11 +314,17 @@ MonoBehaviour:
   animationController: {fileID: 1984109305257619263}
   moveSpeed: 5
   actionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  playerCollider: {fileID: 8226390012237694007}
   sleepDartPrefab: {fileID: 7761448448897222119, guid: 621a6702af08c3e45a394f58672c7b00, type: 3}
   sleepDartDistance: 5
   sleepDartSpeed: 5
   sleepDartCooldown: 5
   sleepDartCooldownImage: {fileID: 8251775843821094960}
+  maxDarts: 3
+  hidingSpotLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  hidingSpotDistance: 4
 --- !u!50 &4992681252395971877
 Rigidbody2D:
   serializedVersion: 5
