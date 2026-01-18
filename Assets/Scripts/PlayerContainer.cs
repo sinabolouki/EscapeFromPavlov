@@ -18,6 +18,8 @@ public class PlayerContainer : MonoBehaviour
     [SerializeField] private float sleepDartSpeed;
     [SerializeField] private float sleepDartCooldown;
     [SerializeField] private Image sleepDartCooldownImage;
+    [SerializeField] private int maxDarts = 3;
+    private int _dartCount;
     
     private bool _canShoot = true;
     private float _sleepDartCooldownTimer = 0f;
@@ -35,8 +37,13 @@ public class PlayerContainer : MonoBehaviour
         var actionMap = actionAsset.FindActionMap("Player", true);
         _moveAction = actionMap.FindAction("Move", true);
         _interactAction = actionMap.FindAction("Interact", true);
-
+        _dartCount = maxDarts;
         _rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+
+    private void Start()
+    {
+        GameUIManager.Instance.SetNumberOfDarts(_dartCount);
     }
     
     private void OnEnable()
@@ -55,7 +62,7 @@ public class PlayerContainer : MonoBehaviour
 
     private void Update()
     {
-        if (_canShoot) return;
+        if (_canShoot || _dartCount <= 0) return;
         _sleepDartCooldownTimer += Time.deltaTime;
         sleepDartCooldownImage.fillAmount = _sleepDartCooldownTimer / sleepDartCooldown;
         if (_sleepDartCooldownTimer >= sleepDartCooldown)
@@ -69,6 +76,7 @@ public class PlayerContainer : MonoBehaviour
     private void OnInteractPerformed(InputAction.CallbackContext obj)
     {
         if (!_canShoot) return;
+        if (_dartCount <= 0) return;
         _canShoot = false;
         var direction = _lastMoveDirection;
         if (direction == Vector3.zero)
@@ -82,6 +90,8 @@ public class PlayerContainer : MonoBehaviour
         sleepDart.maxDistance = sleepDartDistance;
         sleepDartCooldownImage.gameObject.SetActive(true);
         sleepDartCooldownImage.fillAmount = 0f;
+        _dartCount--;
+        GameUIManager.Instance.SetNumberOfDarts(_dartCount);
     }
     private void FixedUpdate()
     {

@@ -9,6 +9,8 @@ namespace UI
 {
     public class GameUIManager : MonoBehaviour
     {
+        [SerializeField] private GameObject dartHUD;
+        [SerializeField] private GameObject dartUIPrefab;
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private GameObject gameOverMenu;
         [SerializeField] private InputActionAsset inputActionAsset;
@@ -85,6 +87,19 @@ namespace UI
         public void QuitGame()
         {
             Application.Quit();
+        }
+
+        public void SetNumberOfDarts(int count)
+        {
+            foreach (Transform child in dartHUD.transform)
+            {
+                Destroy(child.gameObject);
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Instantiate(dartUIPrefab, dartHUD.transform);
+            }
         }
     }
 }
