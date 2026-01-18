@@ -46,6 +46,33 @@ namespace Cooperation
             Instance = this;
         }
 
+        // Add this inside the BlackboardSystem class
+    private void Start()
+    {
+        // Check for music updates every 0.5 seconds to save performance
+        InvokeRepeating(nameof(UpdateMusicState), 0.5f, 0.5f);
+    }
+
+    private void UpdateMusicState()
+    {
+        if (AudioManager.Instance == null) return;
+
+        bool anyAggro = false;
+        foreach (var npc in npcs)
+        {
+            if (npc == null) continue;
+        
+            // If anyone is chasing or attacking, we want combat music
+            if (npc.CurrentState == NpcState.Chase || npc.CurrentState == NpcState.Attack)
+            {
+                anyAggro = true;
+                break;
+            }
+        }
+
+        AudioManager.Instance.SetCombatMusic(anyAggro);
+    }
+
         #region NPC registration
 
         public void RegisterNpc(NpcController npc)
