@@ -162,6 +162,8 @@ namespace FiniteStateMachine
                         if (playerVisibleTimer >= timeToConfirmPlayer)
                         {
                             playerVisibleTimer = 0f;
+                            // lastSeenPlayerPos = player.position;
+                            UpdateLastSeenPlayerPos(player.position);
                             ChangeState(NpcState.Chase);
                             return;
                         }
@@ -189,7 +191,8 @@ namespace FiniteStateMachine
                 if (canSee)
                 {
                     playerVisibleTimer += Time.deltaTime;
-                    lastSeenPlayerPos = player.position;
+                    // lastSeenPlayerPos = player.position;
+                    UpdateLastSeenPlayerPos(player.position);
 
                     if (playerVisibleTimer >= timeToConfirmPlayerInRotation)
                     {
@@ -225,7 +228,7 @@ namespace FiniteStateMachine
 
             if (CanSeePlayer())
             {
-                lastSeenPlayerPos = player.position;
+                UpdateLastSeenPlayerPos(player.position);
                 ChangeState(NpcState.Chase);
                 return;
             }
@@ -235,7 +238,7 @@ namespace FiniteStateMachine
             {
                 if (blackboard.LastKnownPlayerTime > lastConsumedChaseInfoTime)
                 {
-                    lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                    UpdateLastSeenPlayerPos(blackboard.LastKnownPlayerPosition);
                     lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
                     if (Vector3.Distance(transform.position, lastSeenPlayerPos) <= chaseDistanceGlobal)
                         ChangeState(NpcState.Chase, true);
@@ -260,7 +263,7 @@ namespace FiniteStateMachine
 
             if (sees)
             {
-                lastSeenPlayerPos = player.position;
+                UpdateLastSeenPlayerPos(player.position);
                 chaseLoseTimer = chaseLoseDelay;
                 blackboard?.ReportPlayerSeen(player.position);
             }
@@ -270,7 +273,7 @@ namespace FiniteStateMachine
                 {
                     if (blackboard.LastKnownPlayerTime > lastConsumedChaseInfoTime)
                     {
-                        lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                        UpdateLastSeenPlayerPos(blackboard.LastKnownPlayerPosition);
                         lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
                     }
 
@@ -321,13 +324,17 @@ namespace FiniteStateMachine
             float dist = Vector3.Distance(transform.position, player.position);
             if (dist > attackDistance * 1.1f && CanSeePlayer())
             {
-                lastSeenPlayerPos = player.position;
+                UpdateLastSeenPlayerPos(player.position);
                 ChangeState(NpcState.Chase);
                 return;
             }
 
             if (!CanSeePlayer())
                 ChangeState(NpcState.Alert);
+        }
+        private void UpdateLastSeenPlayerPos(Vector2 newPosition)
+        {
+            lastSeenPlayerPos = newPosition;
         }
 
         #endregion
@@ -420,12 +427,15 @@ namespace FiniteStateMachine
                     if (!fromBlackboard && blackboard != null)
                     {
                         blackboard.ReportAlert(this);
+#if UNITY_EDITOR
+                        Debug.Log($"[{name}] : report global alert");
+#endif
                     }
 
                     // Optionally pull team last-known chase info, if any.
                     if (blackboard != null && blackboard.HasFreshChaseInfo())
                     {
-                        lastSeenPlayerPos = blackboard.LastKnownPlayerPosition;
+                        UpdateLastSeenPlayerPos(blackboard.LastKnownPlayerPosition);
                         lastConsumedChaseInfoTime = blackboard.LastKnownPlayerTime;
                     }
                     break;
@@ -435,7 +445,7 @@ namespace FiniteStateMachine
                     if (!fromBlackboard)
                     {
                         Vector3 start = player ? player.position : lastSeenPlayerPos;
-                        lastSeenPlayerPos = start;
+                        UpdateLastSeenPlayerPos(start);
                         blackboard?.ReportInitialChase(this, start);
                         lastConsumedChaseInfoTime = blackboard?.LastKnownPlayerTime ?? 0f;
                     }
@@ -470,13 +480,16 @@ namespace FiniteStateMachine
                 return;
 
             ChangeState(NpcState.Alert, true);
+#if UNITY_EDITOR
+            Debug.Log($"[{name}] : global alert is triggered");
+#endif
         }
 
         public void OnGlobalChaseStart(Vector3 pos, float infoTime)
         {
             if (currentState == NpcState.Sleep || currentState == NpcState.Chase || currentState == NpcState.Attack) return;
 
-            lastSeenPlayerPos = pos;
+            UpdateLastSeenPlayerPos(pos);
             lastConsumedChaseInfoTime = infoTime;
 
             if (Vector3.Distance(transform.position, pos) <= chaseDistanceGlobal)

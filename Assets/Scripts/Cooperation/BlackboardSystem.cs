@@ -37,6 +37,8 @@ namespace Cooperation
         public Vector3 LastKnownPlayerPosition => lastKnownPlayerPosition;
         public float LastKnownPlayerTime => lastKnownPlayerTime;
 
+        private bool isAlertAlreadyTriggered = false;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -78,12 +80,17 @@ namespace Cooperation
 
         public void ReportAlert(NpcController source)
         {
-            if (!isActiveAndEnabled || source == null) return;
+            if (!isActiveAndEnabled || source == null || isAlertAlreadyTriggered) return;
             StartCoroutine(SpreadAlertAfterDelay(source));
         }
 
         private IEnumerator SpreadAlertAfterDelay(NpcController source)
         {
+
+            #if UNITY_EDITOR
+            Debug.Log($"[{name}] : COOK Global ALERT");
+            #endif
+            isAlertAlreadyTriggered = true;
             yield return new WaitForSeconds(alertSpreadDelay);
 
             foreach (var npc in npcs)
@@ -93,6 +100,10 @@ namespace Cooperation
 
                 npc.OnGlobalAlert();
             }
+            isAlertAlreadyTriggered = false;
+            #if UNITY_EDITOR
+            Debug.Log($"[{name}] : FINISHED COOKing Global ALERT");
+            #endif
         }
 
         #endregion
