@@ -36,8 +36,6 @@ public class PlayerContainer : MonoBehaviour
     private InputAction _hideAction;
     private Vector3 _lastMoveDirection;
     
-    
-
     private Rigidbody2D _rigidbody2D;
 
     #region Singleton
