@@ -1,4 +1,4 @@
- using UnityEngine;
+using UnityEngine;
 using System.Collections;
 
 public class AudioManager : MonoBehaviour
@@ -9,9 +9,14 @@ public class AudioManager : MonoBehaviour
     public AudioSource stealthSource;
     public AudioSource chaseSource;
     
-    [Header("SFX Sources")]
-    // Dedicated source for things like footsteps or hits
-    public AudioSource sfxSource; 
+    [Header("SFX Source")]
+    public AudioSource globalSfxSource; 
+
+    [Header("Clips")]
+    public AudioClip footstepClip; // Drag your single-step MP3 here
+    public AudioClip dartShotClip;
+    public AudioClip gameOverClip;
+    public AudioClip gameWonClip;
 
     [Header("Settings")]
     public float fadeDuration = 1.5f;
@@ -22,22 +27,32 @@ public class AudioManager : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
         
-        // Initialize Music
         stealthSource.volume = 1f;
         chaseSource.volume = 0f;
-        
-        if (!stealthSource.isPlaying) stealthSource.Play();
-        if (!chaseSource.isPlaying) chaseSource.Play();
+        stealthSource.Play();
+        chaseSource.Play();
+    }
+
+    // This is the missing method causing your error!
+    public void PlayFootstep(AudioSource source, float volume)
+    {
+        if (footstepClip != null)
+        {
+            source.PlayOneShot(footstepClip, volume);
+        }
+    }
+
+    public void PlayGlobalSFX(AudioClip clip, float volume = 1f)
+    {
+        if (clip != null) globalSfxSource.PlayOneShot(clip, volume);
     }
 
     public void SetCombatMusic(bool active)
     {
         if (isChasing == active) return;
         isChasing = active;
-
         StopAllCoroutines();
-        StartCoroutine(Crossfade(isChasing ? stealthSource : chaseSource, 
-                                 isChasing ? chaseSource : stealthSource));
+        StartCoroutine(Crossfade(isChasing ? stealthSource : chaseSource, isChasing ? chaseSource : stealthSource));
     }
 
     private IEnumerator Crossfade(AudioSource fadeOut, AudioSource fadeIn)
@@ -56,11 +71,5 @@ public class AudioManager : MonoBehaviour
         }
         fadeOut.volume = 0f;
         fadeIn.volume = 1f;
-    }
-
-    // NEW: Helper for SFX (like getting hit or walking)
-    public void PlaySFX(AudioClip clip, float volume = 1f)
-    {
-        if (clip != null) sfxSource.PlayOneShot(clip, volume);
     }
 }

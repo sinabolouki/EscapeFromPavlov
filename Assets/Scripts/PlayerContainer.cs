@@ -5,12 +5,15 @@ using UnityEngine.InputSystem;
 
 public class PlayerContainer : MonoBehaviour
 {
-    // character container to control animations
     [SerializeField] private AnimationController animationController;
-
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private InputActionAsset actionAsset;
     
+    [Header("Audio")]
+    [SerializeField] private AudioSource playerAudioSource;
+    [SerializeField] private float stepInterval = 0.4f;
+    private float _stepTimer;
+
     [Header("Sleep Dart")]
     [SerializeField] private SleepDartContainer sleepDartPrefab;
     [SerializeField] private float sleepDartDistance;
@@ -19,13 +22,9 @@ public class PlayerContainer : MonoBehaviour
     
     private bool _canShoot = true;
     private float _sleepDartCooldownTimer = 0f;
-    
     private InputAction _interactAction;
     private InputAction _moveAction;
     private Vector3 _lastMoveDirection;
-    
-    
-
     private Rigidbody2D _rigidbody2D;
 
     private void Awake()
@@ -33,7 +32,6 @@ public class PlayerContainer : MonoBehaviour
         var actionMap = actionAsset.FindActionMap("Player", true);
         _moveAction = actionMap.FindAction("Move", true);
         _interactAction = actionMap.FindAction("Interact", true);
-
         _rigidbody2D = GetComponent<Rigidbody2D>();
     }
     
@@ -53,12 +51,14 @@ public class PlayerContainer : MonoBehaviour
 
     private void Update()
     {
-        if (_canShoot) return;
-        _sleepDartCooldownTimer += Time.deltaTime;
-        if (_sleepDartCooldownTimer >= sleepDartCooldown)
+        if (!_canShoot)
         {
-            _canShoot = true;
-            _sleepDartCooldownTimer = 0f;
+            _sleepDartCooldownTimer += Time.deltaTime;
+            if (_sleepDartCooldownTimer >= sleepDartCooldown)
+            {
+                _canShoot = true;
+                _sleepDartCooldownTimer = 0f;
+            }
         }
     }
 
@@ -66,44 +66,48 @@ public class PlayerContainer : MonoBehaviour
     {
         if (!_canShoot) return;
         _canShoot = false;
-        var direction = _lastMoveDirection;
-        if (direction == Vector3.zero)
-        {
-            direction = Vector3.left;
-        }
+        var direction = _lastMoveDirection == Vector3.zero ? Vector3.left : _lastMoveDirection;
         var sleepDartDirection = Quaternion.FromToRotation(Vector2.up, direction);
         var sleepDart = Instantiate(sleepDartPrefab, transform.position, sleepDartDirection);
         sleepDart.direction = direction;
         sleepDart.speed = sleepDartSpeed;
         sleepDart.maxDistance = sleepDartDistance;
+        // Play Dart Sound
+        AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.dartShotClip);
     }
+
     private void FixedUpdate()
     {
         var moveInput = _moveAction.ReadValue<Vector2>();
-        moveInput *= moveSpeed;
-        _rigidbody2D.linearVelocity = moveInput;
-        if (moveInput.x != 0 || moveInput.y != 0)
+        _rigidbody2D.linearVelocity = moveInput * moveSpeed;
+
+        if (moveInput != Vector2.zero)
         {
             animationController.SetAnimation(AnimationState.Walk);
             animationController.SetCharacterSide(moveInput.x > 0, moveInput.x < 0);
-            // if (moveInput.x != 0)_wasLastMoveRight = moveInput.x > 0;
+            _lastMoveDirection = moveInput.normalized;
+
+            // Footstep Logic
+            _stepTimer -= Time.fixedDeltaTime;
+            if (_stepTimer <= 0f)
+            {
+                AudioManager.Instance.PlayFootstep(playerAudioSource, 0.5f);
+                _stepTimer = stepInterval;
+            }
         }
         else
         {
             animationController.SetAnimation(AnimationState.Idle);
-        }
-
-        if (moveInput != Vector2.zero)
-        {
-            _lastMoveDirection = moveInput.normalized;
+            _stepTimer = 0f; 
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
+{
+    if (collision.CompareTag("Win"))
     {
-        if (collision.CompareTag("Win"))
-        {
-            GameUIManager.Instance.TurnGameOverMenu(true, true);
-        }
+        AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameWonClip);
+        GameUIManager.Instance.TurnGameOverMenu(true, true);
     }
+}
 }

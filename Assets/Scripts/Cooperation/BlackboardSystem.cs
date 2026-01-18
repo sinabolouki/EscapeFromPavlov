@@ -37,41 +37,29 @@ namespace Cooperation
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
         }
 
-        // Add this inside the BlackboardSystem class
-    private void Start()
-    {
-        // Check for music updates every 0.5 seconds to save performance
-        InvokeRepeating(nameof(UpdateMusicState), 0.5f, 0.5f);
-    }
-
-    private void UpdateMusicState()
-    {
-        if (AudioManager.Instance == null) return;
-
-        bool anyAggro = false;
-        foreach (var npc in npcs)
+        private void Start()
         {
-            if (npc == null) continue;
-        
-            // If anyone is chasing or attacking, we want combat music
-            if (npc.CurrentState == NpcState.Chase || npc.CurrentState == NpcState.Attack)
-            {
-                anyAggro = true;
-                break;
-            }
+            InvokeRepeating(nameof(UpdateMusicState), 0.5f, 0.5f);
         }
 
-        AudioManager.Instance.SetCombatMusic(anyAggro);
-    }
+        private void UpdateMusicState()
+        {
+            if (AudioManager.Instance == null) return;
+            bool anyAggro = false;
+            foreach (var npc in npcs)
+            {
+                if (npc != null && (npc.CurrentState == NpcState.Chase || npc.CurrentState == NpcState.Attack))
+                {
+                    anyAggro = true;
+                    break;
+                }
+            }
+            AudioManager.Instance.SetCombatMusic(anyAggro);
+        }
 
         #region NPC registration
 

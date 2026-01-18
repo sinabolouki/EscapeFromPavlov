@@ -36,6 +36,12 @@ namespace FiniteStateMachine
         [Header("Warn Settings")]
         public float warnRotationSpeed = 180f;
 
+        [Header("Audio")]
+        public AudioSource npcAudioSource;
+        [SerializeField] private float npcStepInterval = 0.45f;
+        [SerializeField] private float maxHearDistance = 12f;
+        private float _npcStepTimer;
+
         private NavMeshAgent nav;
         private NpcState currentState = NpcState.Idle;
 
@@ -94,6 +100,25 @@ namespace FiniteStateMachine
                 case NpcState.Chase: UpdateChase(); break;
                 case NpcState.Attack: UpdateAttack(); break;
             }
+
+            HandleNpcFootsteps(); // Added this
+        }
+
+        private void HandleNpcFootsteps()
+        {
+            if (nav.velocity.magnitude > 0.1f)
+            {
+                _npcStepTimer -= Time.deltaTime;
+                if (_npcStepTimer <= 0f)
+                {
+                    float distance = Vector3.Distance(transform.position, player.position);
+                    float volume = Mathf.Clamp01(1 - (distance / maxHearDistance));
+                    if (volume > 0.05f) 
+                        AudioManager.Instance.PlayFootstep(npcAudioSource, volume);
+                    _npcStepTimer = npcStepInterval;
+                }
+            }
+            else { _npcStepTimer = 0f; }
         }
 
         #region --- FSM Logic ---
@@ -272,6 +297,7 @@ namespace FiniteStateMachine
                 if (d <= attackDistance)
                 {
                     ChangeState(NpcState.Attack);
+                    AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameOverClip);
                     GameUIManager.Instance.TurnGameOverMenu(true, false);
                 }
             }
