@@ -1,14 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
-using DefaultNamespace;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.UI;
 using Utils;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -47,18 +41,7 @@ namespace MapGeneration
         private readonly Color _floorColor = new Color(232 / 255f, 202 / 255f, 153 / 255f);
         private bool _testFlag = false;
 
-        // TODO: update only for test, so delete it
-        private void Update()
-        {
-            if (_testFlag)
-            {
-                _testFlag = true;
-                StreamReader sr = new StreamReader("D:\\Project\\Game\\Unity\\HeavenOrHell\\heaven-or-heal-client\\Assets\\Scripts\\sample_map.txt");
-                String msg = sr.ReadToEnd();
-                sr.Close();
-                ParseMap(msg);
-            }
-        }
+
 
         public void ParseMap(string msg)
         {
@@ -79,7 +62,7 @@ namespace MapGeneration
             var scale = Consts.MapScale;
             for (var y = 0; y < Height; y++)
             {
-                var linesArray = decodedLines[y];
+                var linesArray = decodedLines[Height - y - 1];
                 for (var x = 0; x < Width; x++)
                 {
                     for (var i = scale * x ; i < scale * (x + 1); i++)
@@ -129,15 +112,17 @@ namespace MapGeneration
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                         //TODO: place player
-                        
-                        // if (x % 3 == 0 && y % 3 == 0)
-                        //     minimapTexture.SetPixel(x / 3, y / 3, _floorColor);
+                        if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
+                            GameManager.Instance.SetPlayerSpawnPoint(new Vector2(x, y));
                     } else if (Regex.IsMatch(map[x][y].ToString(), NPCPATTERN))
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                         //TODO: place NPC with id map[x][y]
+                    } else if (map[x][y] == EXIT)
+                    {
+                        floorTilemap.SetTile(new Vector3Int(x, y, 0), x % scale == 0 && y % scale == 0 ? tileset.stairs: tileset.floor);
                     }
-                    
+
                     else
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
@@ -147,35 +132,6 @@ namespace MapGeneration
                 }
             }
             
-        }
-
-
-        private static string DecompressRle(string input, int height = 31, int width = 31)
-        {
-            var output = new StringBuilder();
-            var pattern = @"(\d+)(\#|\.|E|C|S|\$|R)|(\n)|(\#|\.|E|C|S|\$|R)(\n)";
-            
-
-            foreach (Match match in Regex.Matches(input, pattern))
-                if (match.Groups[1].Success && match.Groups[2].Success)
-                {
-                    // Repeated character
-                    var count = int.Parse(match.Groups[1].Value);
-                    var ch = match.Groups[2].Value[0];
-                    output.Append(new string(ch, count));
-                }
-                else if (match.Groups[3].Success)
-                {
-                    // Newline
-                    output.Append('\n');
-                } else if (match.Groups[4].Success && match.Groups[5].Success)
-                {
-                    // Single character followed by newline
-                    output.Append(match.Groups[4].Value[0]);
-                    output.Append('\n');
-                }
-
-            return output.ToString();
         }
     }
 

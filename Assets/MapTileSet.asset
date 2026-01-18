@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapGeneration.MapTileSet
   wallTile: {fileID: 11400000, guid: d0d0101f974af7247ab8ab8cfd96ca1e, type: 2}
   floor: {fileID: 11400000, guid: 613425837479b5843a23cfc0b306578b, type: 2}
+  stairs: {fileID: 11400000, guid: 0d249ae0fffbb4445814004e64c199fc, type: 2}
