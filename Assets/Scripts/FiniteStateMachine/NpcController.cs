@@ -31,6 +31,7 @@ namespace FiniteStateMachine
         public float idleDuration = 2f;
         public float confirmDistance = 1.5f;
         public float timeToConfirmPlayer = 0.2f;
+        public float timeToConfirmPlayerInRotation = 0.1f;
         public float alertDuration = 5f;
         public float chaseLoseDelay = 3f;
 
@@ -190,7 +191,7 @@ namespace FiniteStateMachine
                     playerVisibleTimer += Time.deltaTime;
                     lastSeenPlayerPos = player.position;
 
-                    if (playerVisibleTimer >= timeToConfirmPlayer)
+                    if (playerVisibleTimer >= timeToConfirmPlayerInRotation)
                     {
                         playerVisibleTimer = 0f;
                         ChangeState(NpcState.Chase);
