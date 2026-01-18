@@ -167,9 +167,11 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 320
-  attackDistance: 0.2
+  attackDistance: 0.6
   idleDuration: 2
+  confirmDistance: 1.5
   timeToConfirmPlayer: 0.5
+  timeToConfirmPlayerInRotation: 0.1
   alertDuration: 5
   chaseLoseDelay: 3
   warnRotationSpeed: 50
