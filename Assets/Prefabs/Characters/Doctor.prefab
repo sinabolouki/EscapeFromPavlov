@@ -53,6 +53,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96e33944c1164814ba4eb79f873ca527, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyContainer
+  id: 0
   animationController: {fileID: 5701181341028606944}
   navMeshAgent: {fileID: 1140359127747687985}
   scanLight: {fileID: 5833563433129859472}
@@ -153,12 +154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FiniteStateMachine.NpcController
   player: {fileID: 0}
   eyes: {fileID: 2735335596874586645}
-  patrolPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  patrolPoints: []
   patrolSpeed: 2
   warnSpeed: 3.5
   chaseSpeed: 5
@@ -170,7 +166,7 @@ MonoBehaviour:
   attackDistance: 0.6
   idleDuration: 2
   confirmDistance: 1.5
-  timeToConfirmPlayer: 0.5
+  timeToConfirmPlayer: 0.25
   timeToConfirmPlayerInRotation: 0.1
   alertDuration: 5
   chaseLoseDelay: 3

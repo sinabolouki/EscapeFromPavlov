@@ -106,6 +106,8 @@ namespace MapGeneration
                     } else if (map[x][y] == CAMERA)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
+                            GameManager.Instance.SpawnCameraSensor(new Vector2Int(x, y));
                         //TODO: place camera (connected to a wall?)
                     }
                     else if (map[x][y] == START)
@@ -117,6 +119,8 @@ namespace MapGeneration
                     } else if (Regex.IsMatch(map[x][y].ToString(), NPCPATTERN))
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
+                            GameManager.Instance.SpawnNpc(new Vector2Int(x, y), map[x][y] - 'a');
                         //TODO: place NPC with id map[x][y]
                     } else if (map[x][y] == EXIT)
                     {

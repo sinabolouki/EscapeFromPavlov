@@ -137,6 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96e33944c1164814ba4eb79f873ca527, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyContainer
+  id: 0
   animationController: {fileID: 8927152208284693612}
   navMeshAgent: {fileID: 7096914752520897915}
   scanLight: {fileID: 8288288229103081201}
@@ -237,12 +238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FiniteStateMachine.NpcController
   player: {fileID: 0}
   eyes: {fileID: 33772054347053501}
-  patrolPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  patrolPoints: []
   patrolSpeed: 2
   warnSpeed: 3.5
   chaseSpeed: 5

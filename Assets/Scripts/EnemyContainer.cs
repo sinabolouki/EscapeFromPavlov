@@ -5,6 +5,7 @@ using UnityEngine.Serialization;
 
 public class EnemyContainer : MonoBehaviour
 {
+    public int id;
     // character container to control animations
     [SerializeField] private AnimationController animationController;
     [SerializeField] private NavMeshAgent navMeshAgent;
