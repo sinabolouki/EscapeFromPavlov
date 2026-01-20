@@ -296,8 +296,19 @@ namespace FiniteStateMachine
                 float d = Vector3.Distance(transform.position, player.position);
                 if (d <= attackDistance)
 {
+    // 1. Stop global music and global SFX
     AudioManager.Instance.StopAllMusic();
+
+    // 2. Find all NPCs and stop their footsteps
+    NpcController[] allNpcs = FindObjectsOfType<NpcController>();
+    foreach (NpcController npc in allNpcs)
+    {
+        if (npc.npcAudioSource != null) npc.npcAudioSource.Stop();
+    }
+
+    // 3. Play the game over sound
     AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameOverClip);
+
     ChangeState(NpcState.Attack);
     GameUIManager.Instance.TurnGameOverMenu(true, false);
 }
