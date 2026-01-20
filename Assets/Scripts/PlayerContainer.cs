@@ -105,9 +105,10 @@ public class PlayerContainer : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
 {
     if (collision.CompareTag("Win"))
-    {
-        AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameWonClip);
-        GameUIManager.Instance.TurnGameOverMenu(true, true);
-    }
+{
+    AudioManager.Instance.StopAllMusic(); // ADD THIS
+    AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameWonClip);
+    GameUIManager.Instance.TurnGameOverMenu(true, true);
+}
 }
 }

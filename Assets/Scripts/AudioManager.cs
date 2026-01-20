@@ -13,7 +13,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource globalSfxSource; 
 
     [Header("Clips")]
-    public AudioClip footstepClip; // Drag your single-step MP3 here
+    public AudioClip footstepClip; 
     public AudioClip dartShotClip;
     public AudioClip gameOverClip;
     public AudioClip gameWonClip;
@@ -33,10 +33,17 @@ public class AudioManager : MonoBehaviour
         chaseSource.Play();
     }
 
-    // This is the missing method causing your error!
+    // FIX: This stops the BGM when the game ends
+    public void StopAllMusic()
+    {
+        StopAllCoroutines();
+        if (stealthSource != null) stealthSource.Stop();
+        if (chaseSource != null) chaseSource.Stop();
+    }
+
     public void PlayFootstep(AudioSource source, float volume)
     {
-        if (footstepClip != null)
+        if (footstepClip != null && source != null)
         {
             source.PlayOneShot(footstepClip, volume);
         }
@@ -44,7 +51,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayGlobalSFX(AudioClip clip, float volume = 1f)
     {
-        if (clip != null) globalSfxSource.PlayOneShot(clip, volume);
+        if (clip != null && globalSfxSource != null) 
+            globalSfxSource.PlayOneShot(clip, volume);
     }
 
     public void SetCombatMusic(bool active)

@@ -295,11 +295,12 @@ namespace FiniteStateMachine
             {
                 float d = Vector3.Distance(transform.position, player.position);
                 if (d <= attackDistance)
-                {
-                    ChangeState(NpcState.Attack);
-                    AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameOverClip);
-                    GameUIManager.Instance.TurnGameOverMenu(true, false);
-                }
+{
+    AudioManager.Instance.StopAllMusic();
+    AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameOverClip);
+    ChangeState(NpcState.Attack);
+    GameUIManager.Instance.TurnGameOverMenu(true, false);
+}
             }
         }
 
