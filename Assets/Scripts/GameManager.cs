@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using DefaultNamespace;
 using FiniteStateMachine;
 using MapGeneration;
 using NavMeshPlus.Components;
@@ -20,15 +21,19 @@ public class GameManager : MonoBehaviour
     public Transform npcParent;
     public Transform cctvParent;
     
+    private Dictionary<int, List<Vector2>> _npcIdPatrols = new();
     private List<EnemyContainer> npcs = new();
 
     private void Start()
     {
         Time.timeScale = 1;
+        SceneChangeManager.Instance.GenerateNewSeed();
+        Random.InitState(SceneChangeManager.Instance.seed);
         //TODO: implement navmesh logic, (perhaps in seperate class if needed)
         mapParser.ParseMap(File.ReadAllText("Assets/Scripts/MapGeneration/map-sample.txt"));
         navMesh.transform.position = playerContainer.transform.position;
         navMesh.BuildNavMeshAsync();
+        SpawnNpcs();
     }
     
     public void SetPlayerSpawnPoint(Vector2 position)
@@ -38,13 +43,30 @@ public class GameManager : MonoBehaviour
         playerContainer = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
     }
     
-    public void SpawnNpc(Vector2 position, int npcId)
+    public void AddNpcPatrolPoint(Vector2 position, int npcId)
     {
         var spawnPosition = new Vector3(position.x + 0.5f, position.y + 0.5f, 0);
-        var npcPrefab = npcPrefabs[Random.Range(0, npcPrefabs.Count)];
-        var npcInstance = Instantiate(npcPrefab, spawnPosition, Quaternion.identity, npcParent);
-        npcInstance.id = npcId;
-        npcs.Add(npcInstance);
+        if (!_npcIdPatrols.ContainsKey(npcId)) _npcIdPatrols[npcId] = new List<Vector2>();
+        _npcIdPatrols[npcId].Add(position);
+    }
+
+    private void SpawnNpcs()
+    {
+        foreach (var npcPatrolPoint in _npcIdPatrols)
+        {
+            var startingPoints = npcPatrolPoint.Value;
+            var selectedStartingPointId = Random.Range(0, startingPoints.Count);
+            var selectedStartingPoint = startingPoints[selectedStartingPointId];
+            
+            var npcPrefab = npcPrefabs[Random.Range(0, npcPrefabs.Count)];
+            var npcInstance = Instantiate(npcPrefab, selectedStartingPoint, Quaternion.identity, npcParent);
+            npcInstance.id = npcPatrolPoint.Key;
+            npcs.Add(npcInstance);
+            //set patrol points
+            var npcController = npcInstance.GetComponent<NpcController>();
+            npcController.patrolPoints = npcPatrolPoint.Value.ConvertAll(point => new Vector3(point.x, point.y , 0)).ToArray();
+            npcController.PatrolIndex = (selectedStartingPointId + 1) % startingPoints.Count;
+        }
     }
     
     public void SpawnCameraSensor(Vector2 position)

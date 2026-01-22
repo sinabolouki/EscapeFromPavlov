@@ -120,7 +120,7 @@ namespace MapGeneration
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
-                            GameManager.Instance.SpawnNpc(new Vector2Int(x, y), map[x][y] - 'a');
+                            GameManager.Instance.AddNpcPatrolPoint(new Vector2Int(x, y), map[x][y] - 'a');
                         //TODO: place NPC with id map[x][y]
                     } else if (map[x][y] == EXIT)
                     {

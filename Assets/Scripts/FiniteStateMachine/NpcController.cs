@@ -11,7 +11,7 @@ namespace FiniteStateMachine
         [Header("References")]
         public Transform player;
         public Transform eyes;
-        public Transform[] patrolPoints;
+        public Vector3[] patrolPoints;
 
         [Header("Movement")]
         public float patrolSpeed = 2f;
@@ -64,6 +64,12 @@ namespace FiniteStateMachine
         private float lastConsumedChaseInfoTime;
 
         public NpcState CurrentState => currentState;
+
+        public int PatrolIndex
+        {
+            get => patrolIndex;
+            set => patrolIndex = value;
+        }
 
         private void Awake()
         {
@@ -125,8 +131,8 @@ namespace FiniteStateMachine
         {
             if (patrolPoints != null && patrolPoints.Length > 0)
             {
-                Transform target = patrolPoints[patrolIndex];
-                MoveTo(target.position, currentPatrolSpeed);
+                var target = patrolPoints[patrolIndex];
+                MoveTo(target, currentPatrolSpeed);
 
                 if (!nav.pathPending &&
                     nav.remainingDistance <= nav.stoppingDistance &&
@@ -422,7 +428,7 @@ namespace FiniteStateMachine
 
                 case NpcState.Patrol:
                     if (patrolPoints?.Length > 0)
-                        MoveTo(patrolPoints[patrolIndex].position, patrolSpeed);
+                        MoveTo(patrolPoints[patrolIndex], patrolSpeed);
                     break;
 
                 case NpcState.Warn:
