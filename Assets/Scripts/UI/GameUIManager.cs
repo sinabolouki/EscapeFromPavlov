@@ -79,11 +79,11 @@ namespace UI
             gameOverText.text = won ? winText : loseText;
         }
 
-        public void RestartGame()
+        public void RestartGame(bool restartWithSameSeed = false)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneChangeManager.Instance.RestartScene(restartWithSameSeed);
         }
-
+        
         public void QuitGame()
         {
             Application.Quit();
