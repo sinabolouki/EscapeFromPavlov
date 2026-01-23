@@ -16,6 +16,7 @@ namespace MapGeneration
         [Header("Scene References")]
         [SerializeField] private Tilemap wallTilemap;
         [SerializeField] private Tilemap floorTilemap;
+        [SerializeField] private Tilemap winZoneTilemap;
         // [SerializeField] private Transform propsParent;
         [SerializeField] private MapTileSet tileset;
         
@@ -54,6 +55,7 @@ namespace MapGeneration
             //create a new tilemap with the given width and height
             wallTilemap.ClearAllTiles();
             floorTilemap.ClearAllTiles();
+            winZoneTilemap.ClearAllTiles();
             
             //tilemap is three times the size of the map
             var map = new char[3 * Width][];
@@ -123,7 +125,6 @@ namespace MapGeneration
                             GameManager.Instance.SpawnCameraSensor(new Vector2(x, y) + selectedCameraPos, closestWallDir);
 
                         }
-                        //TODO: place camera (connected to a wall?)
                     }
                     else if (map[x][y] == START)
                     {
@@ -137,7 +138,10 @@ namespace MapGeneration
                             GameManager.Instance.AddNpcPatrolPoint(new Vector2Int(x, y), map[x][y] - 'a');
                     } else if (map[x][y] == EXIT)
                     {
-                        floorTilemap.SetTile(new Vector3Int(x, y, 0), x % scale == 0 && y % scale == 0 ? tileset.stairs: tileset.floor);
+                        if (x % scale == 0 && y % scale == 0 )
+                            winZoneTilemap.SetTile(new Vector3Int(x, y, 0), tileset.stairs);
+                        else
+                            floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                     }
                     else
                     {
