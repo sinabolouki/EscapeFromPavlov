@@ -69,10 +69,11 @@ public class GameManager : MonoBehaviour
         }
     }
     
-    public void SpawnCameraSensor(Vector2 position)
+    public void SpawnCameraSensor(Vector2 position, Vector2 wallDirection)
     {
-        var spawnPosition = new Vector3(position.x + 0.5f, position.y + 0.5f, 0);
+        var spawnPosition = new Vector3(position.x, position.y, 0);
         var cameraInstance = Instantiate(cameraSensorPrefab, spawnPosition, Quaternion.identity);
+        cameraInstance.SetPosAndWallRot(spawnPosition, wallDirection);
         cameraInstance.transform.parent = cctvParent;
     }
 

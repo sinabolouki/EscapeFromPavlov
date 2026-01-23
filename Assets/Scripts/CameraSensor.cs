@@ -15,16 +15,32 @@ public class CameraSensor : MonoBehaviour
 
     [Header("Sweep Settings")]
     [Tooltip("Should the camera rotate automatically back and forth?")]
-    public bool sweep = true;
+    [SerializeField] private bool sweep = true;
     [Tooltip("Speed of sweep rotation (degrees per second).")]
-    public float rotationSpeed = 30f;
+    [SerializeField] private float rotationSpeed = 30f;
     [Tooltip("How far left/right (in degrees) the camera can rotate from its start angle.")]
-    public float sweepAngle = 45f;
+    [SerializeField] private float sweepAngle = 90f;
     private Transform _lightTransform;
     private Transform _player;
     private float _baseRotationZ;
     private bool _rotatingRight = true;
     private float _lastReportTime;
+
+    public void SetPosAndWallRot(Vector2 pos, Vector2 wallDirection)
+    {
+        var cameraTransform = transform;
+        cameraTransform.position = pos;
+        var rotZ = wallDirection.normalized switch
+        {
+            _ when wallDirection.normalized == Vector2.up    => 0f,
+            _ when wallDirection.normalized == Vector2.down  => 180f,
+            _ when wallDirection.normalized == Vector2.left  => 90f,
+            _ when wallDirection.normalized == Vector2.right => -90f,
+            _ => 0f
+        };
+        Debug.Log("positioned camera at " + pos + " with rotation " + rotZ + "wallDir " + wallDirection, gameObject);
+        cameraTransform.rotation = Quaternion.Euler(0f, 0f, rotZ);
+    }
 
     private void Start()
     {

@@ -196,4 +196,4 @@ MonoBehaviour:
     m_Bits: 320
   sweep: 1
   rotationSpeed: 30
-  sweepAngle: 45
+  sweepAngle: 90

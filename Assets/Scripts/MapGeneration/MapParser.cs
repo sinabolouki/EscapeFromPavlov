@@ -87,14 +87,10 @@ namespace MapGeneration
                     else if (map[x][y] == WALL)
                     {
                         wallTilemap.SetTile(new Vector3Int(x, y, 0), tileset.wallTile);
-                        // if (x % 3 == 0 && y % 3 == 0)
-                        //     minimapTexture.SetPixel(x / 3, y / 3, _wallColor);
                     }
                     else if (map[x][y] == FLOOR)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
-                        // if (x % 3 == 0 && y % 3 == 0)
-                        //     minimapTexture.SetPixel(x / 3, y / 3, _floorColor);
                     }
                     else if (map[x][y] == CORRIDOR)
                     {
@@ -107,13 +103,31 @@ namespace MapGeneration
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
-                            GameManager.Instance.SpawnCameraSensor(new Vector2Int(x, y));
+                        {
+                            //Check which wall is closest
+                            var checkWallDirections = new[] {scale * Vector2.right, scale * Vector2.up, Vector2.down, Vector2.left};
+                            var cameraPositions = new[] {new Vector2(scale, scale / 2f), new Vector2(scale/2f, scale), new Vector2(scale / 2f, 0), new Vector2(0, scale / 2f)};
+                            var closestWallDir = Vector2.zero;
+                            var selectedCameraPos = Vector2.zero;
+                            foreach (var direction in checkWallDirections)
+                            {
+                                var checkPos = new Vector2Int(x, y) + Vector2Int.RoundToInt(direction);
+                                if (map[checkPos.x][checkPos.y] == WALL)
+                                {
+                                    //place camera facing that wall
+                                    closestWallDir = direction;
+                                    selectedCameraPos = cameraPositions[System.Array.IndexOf(checkWallDirections, direction)];
+                                    break;
+                                }
+                            }
+                            GameManager.Instance.SpawnCameraSensor(new Vector2(x, y) + selectedCameraPos, closestWallDir);
+
+                        }
                         //TODO: place camera (connected to a wall?)
                     }
                     else if (map[x][y] == START)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
-                        //TODO: place player
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
                             GameManager.Instance.SetPlayerSpawnPoint(new Vector2(x, y));
                     } else if (Regex.IsMatch(map[x][y].ToString(), NPCPATTERN))
@@ -121,17 +135,13 @@ namespace MapGeneration
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
                             GameManager.Instance.AddNpcPatrolPoint(new Vector2Int(x, y), map[x][y] - 'a');
-                        //TODO: place NPC with id map[x][y]
                     } else if (map[x][y] == EXIT)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), x % scale == 0 && y % scale == 0 ? tileset.stairs: tileset.floor);
                     }
-
                     else
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
-                        // if (x % 3 == 0 && y % 3 == 0)
-                            // minimapTexture.SetPixel(x / 3, y / 3, _floorColor);
                     }
                 }
             }
