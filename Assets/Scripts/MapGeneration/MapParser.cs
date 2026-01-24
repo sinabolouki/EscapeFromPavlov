@@ -18,15 +18,8 @@ namespace MapGeneration
         [SerializeField] private Tilemap wallTilemap;
         [SerializeField] private Tilemap floorTilemap;
         [SerializeField] private Tilemap winZoneTilemap;
-        // [SerializeField] private Transform propsParent;
         [SerializeField] private MapTileSet tileset;
         
-        // [Header("Map Generation Sets")]
-        // [SerializeField] private Tileset tileset;
-        // [SerializeField] private PropSet props;
-        
-        // [Header("Minimap")]
-        // [SerializeField] private MiniMapController miniMapController;
         // Legend: # wall | space room-floor | . corridor | O obstacle | C camera | H hide | S start | T target | a-z NPC ids
         public static char WALL = '#';
         public static char CORRIDOR = '.';
