@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5924660593700193362}
   - component: {fileID: 7085963103868504701}
   - component: {fileID: -9072769946397320247}
+  - component: {fileID: 7444410451054006392}
   m_Layer: 0
   m_Name: Hospital_1_Locker
   m_TagString: Untagged
@@ -154,3 +155,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.96, y: 1.77}
   m_EdgeRadius: 0
+--- !u!114 &7444410451054006392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3941096981719031026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8f24cab2f344e4884351a2a8719debf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstaclePlacement.ObstacleContainer
+  width: 1
+  height: 2
+  allowRotate90: 0

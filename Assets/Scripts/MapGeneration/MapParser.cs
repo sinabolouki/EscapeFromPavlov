@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using ObstaclePlacement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Utils;
@@ -57,11 +58,11 @@ namespace MapGeneration
             floorTilemap.ClearAllTiles();
             winZoneTilemap.ClearAllTiles();
             
-            //tilemap is three times the size of the map
-            var map = new char[3 * Width][];
-            for (var index = 0; index < 3 * Width; index++) map[index] = new char[3 * Height];
-            var spawnPoints = new List<Vector2>();
+            //tilemap is "scale" times the size of the map
             var scale = Consts.MapScale;
+            var map = new char[scale * Width][];
+            for (var index = 0; index < scale * Width; index++) map[index] = new char[scale * Height];
+            var spawnPoints = new List<Vector2>();
             for (var y = 0; y < Height; y++)
             {
                 var linesArray = decodedLines[Height - y - 1];
@@ -149,6 +150,7 @@ namespace MapGeneration
                     }
                 }
             }
+            ObstaclePlacer.Instance.GenerateFromCharMap(map);
             
         }
     }
