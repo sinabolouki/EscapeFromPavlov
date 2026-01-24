@@ -101,7 +101,6 @@ namespace MapGeneration
                     } else if (map[x][y] == OBSTACLE)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
-                        //TODO: we have to somehow choose an obstacle to place based on size of the area
                     } else if (map[x][y] == CAMERA)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
