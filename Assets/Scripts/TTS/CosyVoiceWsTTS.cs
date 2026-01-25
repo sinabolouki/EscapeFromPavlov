@@ -40,8 +40,8 @@ namespace TTS
         public int sampleRate = 24000;
         public int channels = 1;
         [Range(0, 100)] public int volume = 50;
-        public float rate = 1.0f;
-        public float pitch = 1.0f;
+        public float speechRate = 1.0f;
+        public float pitchRate = 1.0f;
 
         [Header("Playback / Spatial")]
         [Tooltip("If empty, script will create two AudioSources on this GameObject.")]
@@ -470,8 +470,8 @@ namespace TTS
                 + $"\"format\":\"{JsonEscape(audioFormat)}\","
                 + $"\"sample_rate\":{sampleRate},"
                 + $"\"volume\":{volume},"
-                + $"\"rate\":{rate.ToString(System.Globalization.CultureInfo.InvariantCulture)},"
-                + $"\"pitch\":{pitch.ToString(System.Globalization.CultureInfo.InvariantCulture)}"
+                + $"\"speech_rate\":{speechRate.ToString(System.Globalization.CultureInfo.InvariantCulture)},"
+                + $"\"pitch_rate\":{pitchRate.ToString(System.Globalization.CultureInfo.InvariantCulture)}"
                 + instPart
                 + "},"
                 + "\"input\":{}"
