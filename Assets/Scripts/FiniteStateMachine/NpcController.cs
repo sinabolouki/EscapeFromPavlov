@@ -42,6 +42,12 @@ namespace FiniteStateMachine
         [Tooltip("The distance that can be called for global chase")]
         public float chaseDistanceGlobal = 20f;
 
+        [Header("Audio")]
+        public AudioSource npcAudioSource;
+        [SerializeField] private float npcStepInterval = 0.45f;
+        [SerializeField] private float maxHearDistance = 12f;
+        private float _npcStepTimer;
+
         private NavMeshAgent nav;
         private NpcState currentState = NpcState.Idle;
 
@@ -107,6 +113,25 @@ namespace FiniteStateMachine
                 case NpcState.Chase: UpdateChase(); break;
                 case NpcState.Attack: UpdateAttack(); break;
             }
+
+            HandleNpcFootsteps(); // Added this
+        }
+
+        private void HandleNpcFootsteps()
+        {
+            if (nav.velocity.magnitude > 0.1f)
+            {
+                _npcStepTimer -= Time.deltaTime;
+                if (_npcStepTimer <= 0f)
+                {
+                    float distance = Vector3.Distance(transform.position, player.position);
+                    float volume = Mathf.Clamp01(1 - (distance / maxHearDistance));
+                    if (volume > 0.05f) 
+                        AudioManager.Instance.PlayFootstep(npcAudioSource, volume);
+                    _npcStepTimer = npcStepInterval;
+                }
+            }
+            else { _npcStepTimer = 0f; }
         }
 
         #region --- FSM Logic ---
@@ -319,6 +344,18 @@ namespace FiniteStateMachine
                 float d = Vector3.Distance(transform.position, player.position);
                 if (d <= attackDistance)
                 {
+                    // 1. Stop global music and global SFX
+                    AudioManager.Instance.StopAllMusic();
+
+                    // 2. Find all NPCs and stop their footsteps
+                    NpcController[] allNpcs = FindObjectsOfType<NpcController>();
+                    foreach (NpcController npc in allNpcs)
+                    {
+                        if (npc.npcAudioSource != null) npc.npcAudioSource.Stop();
+                    }
+
+                    // 3. Play the game over sound
+                    AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameOverClip);
                     ChangeState(NpcState.Attack);
                     GameUIManager.Instance.TurnGameOverMenu(true, false);
                     Time.timeScale = 0;

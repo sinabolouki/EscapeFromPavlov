@@ -13,6 +13,11 @@ public class PlayerContainer : MonoBehaviour
     [SerializeField] private InputActionAsset actionAsset;
     [SerializeField] private Collider2D playerCollider;
     
+    [Header("Audio")]
+    [SerializeField] private AudioSource playerAudioSource;
+    [SerializeField] private float stepInterval = 0.4f;
+    private float _stepTimer;
+
     [Header("Sleep Dart")]
     [SerializeField] private SleepDartContainer sleepDartPrefab;
     [SerializeField] private float sleepDartDistance;
@@ -109,6 +114,8 @@ public class PlayerContainer : MonoBehaviour
         sleepDartCooldownImage.fillAmount = 0f;
         _dartCount--;
         GameUIManager.Instance.SetNumberOfDarts(_dartCount);
+        // Play Dart Sound
+        AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.dartShotClip);
     }
 
     private void OnHidePerformed(InputAction.CallbackContext obj)
@@ -163,16 +170,20 @@ public class PlayerContainer : MonoBehaviour
         {
             animationController.SetAnimation(AnimationState.Walk);
             animationController.SetCharacterSide(moveInput.x > 0, moveInput.x < 0);
-            // if (moveInput.x != 0)_wasLastMoveRight = moveInput.x > 0;
+            _lastMoveDirection = moveInput.normalized;
+
+            // Footstep Logic
+            _stepTimer -= Time.fixedDeltaTime;
+            if (_stepTimer <= 0f)
+            {
+                AudioManager.Instance.PlayFootstep(playerAudioSource, 0.5f);
+                _stepTimer = stepInterval;
+            }
         }
         else
         {
             animationController.SetAnimation(AnimationState.Idle);
-        }
-
-        if (moveInput != Vector2.zero)
-        {
-            _lastMoveDirection = moveInput.normalized;
+            _stepTimer = 0f; 
         }
     }
 
@@ -180,6 +191,8 @@ public class PlayerContainer : MonoBehaviour
     {
         if (collision.CompareTag("Win"))
         {
+            AudioManager.Instance.StopAllMusic(); // ADD THIS
+            AudioManager.Instance.PlayGlobalSFX(AudioManager.Instance.gameWonClip);
             GameUIManager.Instance.TurnGameOverMenu(true, true);
             Time.timeScale = 0;
         }

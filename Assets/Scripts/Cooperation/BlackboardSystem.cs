@@ -41,12 +41,7 @@ namespace Cooperation
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
         }
         
@@ -58,6 +53,26 @@ namespace Cooperation
         public string GetChatHistory()
         {
             return string.Join("\n", chatHistory);
+        }
+
+        private void Start()
+        {
+            InvokeRepeating(nameof(UpdateMusicState), 0.5f, 0.5f);
+        }
+
+        private void UpdateMusicState()
+        {
+            if (AudioManager.Instance == null) return;
+            bool anyAggro = false;
+            foreach (var npc in npcs)
+            {
+                if (npc != null && (npc.CurrentState == NpcState.Chase || npc.CurrentState == NpcState.Attack))
+                {
+                    anyAggro = true;
+                    break;
+                }
+            }
+            AudioManager.Instance.SetCombatMusic(anyAggro);
         }
 
         #region NPC registration
