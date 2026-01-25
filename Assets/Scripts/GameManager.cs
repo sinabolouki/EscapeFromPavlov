@@ -3,6 +3,7 @@ using System.IO;
 using DefaultNamespace;
 using FiniteStateMachine;
 using MapGeneration;
+using Minimap;
 using NavMeshPlus.Components;
 using UnityEngine;
 using UnityEngine.AI;
@@ -32,10 +33,12 @@ public class GameManager : MonoBehaviour
         var generatedMap = MapGenerator.Generate(SceneChangeManager.Instance.seed);
         var mapAscii = generatedMap.ToAscii();
         print(mapAscii);
+        File.WriteAllText(Path.Combine(Application.dataPath, "map.txt"), mapAscii);
         //TODO: implement navmesh logic, (perhaps in seperate class if needed)
         mapParser.ParseMap(mapAscii);
         navMesh.transform.position = playerContainer.transform.position;
         navMesh.BuildNavMeshAsync();
+        MiniMapController.Instance.InitializeMinimapDarkMask(playerContainer);
         SpawnNpcs();
     }
     

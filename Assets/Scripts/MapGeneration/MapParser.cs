@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Minimap;
 using ObstaclePlacement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -31,8 +32,8 @@ namespace MapGeneration
         public static char CAMERA = 'C';
         public static string NPCPATTERN = "^[a-z]$";
         
-        private const int Width = 80;
-        private const int Height = 34;
+        private const int Width = Consts.MapWidth;
+        private const int Height = Consts.MapHeight;
         private readonly Color _wallColor = new Color(163 / 255f, 110 / 255f, 52 / 255f);
         private readonly Color _floorColor = new Color(232 / 255f, 202 / 255f, 153 / 255f);
         private bool _testFlag = false;
@@ -86,7 +87,6 @@ namespace MapGeneration
                         {
                             linesArray[x] = WALL;
                             var emptyPosCheck = new Vector2Int(x, y) + Vector2Int.RoundToInt(emptySide);
-                            print("emptySide" + emptySide);
                             decodedLines[Height - emptyPosCheck.y - 1][emptyPosCheck.x] = CAMERA;
                             break;
                         }
@@ -108,7 +108,7 @@ namespace MapGeneration
                     }
                 }
             }
-
+            
             var minimapTexture = new Texture2D(Width, Height);
             for (var x = -scale; x <= scale * Width + scale - 1; x++)
             {
@@ -121,20 +121,30 @@ namespace MapGeneration
                     else if (map[x][y] == WALL)
                     {
                         wallTilemap.SetTile(new Vector3Int(x, y, 0), tileset.wallTile);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _wallColor);
                     }
                     else if (map[x][y] == FLOOR)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
                     }
                     else if (map[x][y] == CORRIDOR)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
                     } else if (map[x][y] == OBSTACLE)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
                     } else if (map[x][y] == CAMERA)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
                         {
                             //Check which wall is closest
@@ -160,28 +170,39 @@ namespace MapGeneration
                     else if (map[x][y] == START)
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
                             GameManager.Instance.SetPlayerSpawnPoint(new Vector2(x, y));
                     } else if (Regex.IsMatch(map[x][y].ToString(), NPCPATTERN))
                     {
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
+
                         if (x % scale == 0 && y % scale == 0 && GameManager.Instance)
                             GameManager.Instance.AddNpcPatrolPoint(new Vector2Int(x, y), map[x][y] - 'a');
                     } else if (map[x][y] == EXIT)
                     {
-                        if (x % scale == 0 && y % scale == 0 )
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
+                        if (x % scale == 0 && y % scale == 0)
                             winZoneTilemap.SetTile(new Vector3Int(x, y, 0), tileset.stairs);
                         else
                             floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                     }
                     else
                     {
+                        if (x % scale == 0 && y % scale == 0)
+                            minimapTexture.SetPixel(x/scale, y/scale, _floorColor);
                         floorTilemap.SetTile(new Vector3Int(x, y, 0), tileset.floor);
                     }
                 }
             }
             if (ObstaclePlacer.Instance) ObstaclePlacer.Instance.GenerateFromCharMap(map);
-            
+            minimapTexture.Apply();
+            minimapTexture.filterMode = FilterMode.Point;
+            MiniMapController.Instance?.SetMinimapTexture(minimapTexture);
         }
     }
 
@@ -199,7 +220,7 @@ public class MapParserEditor : Editor
 
         if (GUILayout.Button("Parse Map"))
         {
-            var generatedMap = MapGenerator.Generate();
+            var generatedMap = MapGenerator.Generate(Random.Range(0,10000));
             mapParser.ParseMap(generatedMap.ToAscii());
         }
     }
