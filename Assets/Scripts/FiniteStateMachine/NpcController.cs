@@ -12,6 +12,7 @@ namespace FiniteStateMachine
         public Transform player;
         public Transform eyes;
         public Vector3[] patrolPoints;
+        public AnimationController animationController;
 
         [Header("Movement")]
         public float patrolSpeed = 2f;
@@ -34,6 +35,7 @@ namespace FiniteStateMachine
         public float timeToConfirmPlayerInRotation = 0.1f;
         public float alertDuration = 5f;
         public float chaseLoseDelay = 3f;
+        public float idleRotateDelay = 3f;
 
         [Header("Warn Settings")]
         public float warnRotationSpeed = 180f;
@@ -54,6 +56,8 @@ namespace FiniteStateMachine
         // Basic timers
         private float idleTimer;
         private int patrolIndex;
+        private float rotateTimer;
+        private bool rotateIsRight = true;
 
         // Warn
         private Vector3 warnPoint;
@@ -166,6 +170,18 @@ namespace FiniteStateMachine
                     patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
                 }
             }
+
+            if (patrolPoints!= null && patrolPoints.Length == 1)
+            {
+                rotateTimer += Time.deltaTime;
+                if (rotateTimer >= idleRotateDelay)
+                {
+                    rotateIsRight = !rotateIsRight;
+                    animationController.SetCharacterSide(rotateIsRight, !rotateIsRight);
+                    rotateTimer = 0f;
+                }
+            }
+            
         }
 
         private void UpdatePatrol()
