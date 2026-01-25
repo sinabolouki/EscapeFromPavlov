@@ -192,7 +192,7 @@ MonoBehaviour:
   playerProximityThreshold: 5
   chatCooldown: 10
   chatStartOffset: 8
-  textBubble: {fileID: 0}
+  textBubble: {fileID: 1186072164261283867}
   systemPrompt: "Rise of Internet-Addiction Camps in China (mid-2000s\u20132010s)
     From 2005\u20132015, as internet use rapidly expanded, anxious parents turned
     to newly emerging \u201Cinternet-addiction schools,\u201D \u201Cboot camps,\u201D
@@ -207,6 +207,7 @@ MonoBehaviour:
     sentence to say something happened today."
   userPrompt: 
   npcName: Jones
+  voiceID: 
 --- !u!82 &3756777931581776986
 AudioSource:
   m_ObjectHideFlags: 0
@@ -923,3 +924,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8017391145529970482, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
   m_PrefabInstance: {fileID: 6959236212865198059}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1186072164261283867 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8134039892462710768, guid: e990f9c2ed1e4103bb9dad1cdb281a9a, type: 3}
+  m_PrefabInstance: {fileID: 6959236212865198059}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e7f3c37929aafdd5a2db3220164609e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

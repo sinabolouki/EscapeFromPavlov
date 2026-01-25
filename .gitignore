@@ -101,4 +101,5 @@ InitTestScene*.unity*
 .idea/
 
 openai_key.txt
+qwen_key.txt
 
