@@ -50,15 +50,15 @@ public class TextBubbleController : MonoBehaviour
         // 强制刷新以获得正确 preferred 值
         text.ForceMeshUpdate();
 
-        var textWidth = text.text.Length * charSize * text.fontSize;
-        text.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, textWidth);
+        // var textWidth = text.text.Length * charSize * text.fontSize;
+        // text.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, textWidth);
 
 
         // 调整背景大小
         // background.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, textSize.x + paddingX);
         // background.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, textSize.y + paddingY);
-        background.drawMode = SpriteDrawMode.Sliced;
-        background.size = new Vector2(textWidth + paddingX, charSize * text.fontSize + paddingY);
+        // background.drawMode = SpriteDrawMode.Sliced;
+        // background.size = new Vector2(textWidth + paddingX, charSize * text.fontSize + paddingY);
     }
 
 }
