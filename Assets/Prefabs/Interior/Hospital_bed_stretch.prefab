@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 7559065107159965314}
   - component: {fileID: 8785341629547549900}
   - component: {fileID: 8737403873482117399}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Hospital_bed_stretch
-  m_TagString: Untagged
+  m_TagString: Env
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -155,14 +155,84 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hospital_56_Bed_2
       objectReference: {fileID: 0}
+    - target: {fileID: 5437204934319789264, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4588007305329474651, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5437204934319789264, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1287340839560417506}
   m_SourcePrefab: {fileID: 100100000, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
 --- !u!4 &783251811809961374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1416008704856930591, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
+  m_PrefabInstance: {fileID: 1835224773832383617}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5912331453737683025 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5437204934319789264, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
+  m_PrefabInstance: {fileID: 1835224773832383617}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1287340839560417506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5912331453737683025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 1
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: ef051f0d8f525242000000002f16c2f0
+  m_ShapePath:
+  - {x: -0.62500095, y: -0.4375, z: 0}
+  - {x: -0.62500095, y: 0.4375, z: 0}
+  - {x: 0.625, y: 0.4375, z: 0}
+  - {x: 0.625, y: -0.4375, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 6886586777951027933}
+  m_ShadowShape2DProvider:
+    rid: 1894576758981656854
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.625, y: 0.4375, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.05
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 2
+  m_PreviousShadowShape2DSource: {fileID: 6886586777951027933}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1894576758981656854
+      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
+--- !u!212 &6886586777951027933 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5109919839530180188, guid: f83ab13762b2e80fa8caa2c9dc571366, type: 3}
   m_PrefabInstance: {fileID: 1835224773832383617}
   m_PrefabAsset: {fileID: 0}

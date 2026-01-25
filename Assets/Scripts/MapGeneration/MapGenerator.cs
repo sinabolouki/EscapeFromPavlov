@@ -27,8 +27,8 @@ namespace MapGeneration
         const double CORRIDOR_OBSTACLE_DENSITY = 0.00; // kept for parity
 
         const string ID_CHARS = "abcdefghijklmnopqrstuvwxyz";
-        const int PATROL_NPCS_PER_CHANNEL = 2;
-        const int EXTRA_GUARDS = 4;
+        const int PATROL_NPCS_PER_CHANNEL = 7;
+        const int EXTRA_GUARDS = 2;
 
         const int CAMERA_COUNT = 6;
         static readonly int[] CAM_FOV_OPTIONS = { 60, 75, 90 };
