@@ -43,7 +43,7 @@ namespace FiniteStateMachine
         public float chaseDistanceGlobal = 20f;
 
         [Header("Audio")]
-        public AudioSource npcAudioSource;
+        // public AudioSource npcAudioSource;
         [SerializeField] private float npcStepInterval = 0.45f;
         [SerializeField] private float maxHearDistance = 12f;
         private float _npcStepTimer;
@@ -126,8 +126,8 @@ namespace FiniteStateMachine
                 {
                     float distance = Vector3.Distance(transform.position, player.position);
                     float volume = Mathf.Clamp01(1 - (distance / maxHearDistance));
-                    if (volume > 0.05f) 
-                        AudioManager.Instance.PlayFootstep(npcAudioSource, volume);
+                    // if (volume > 0.05f) 
+                    //     AudioManager.Instance.PlayFootstep(npcAudioSource, volume);
                     _npcStepTimer = npcStepInterval;
                 }
             }
@@ -351,7 +351,7 @@ namespace FiniteStateMachine
                     NpcController[] allNpcs = FindObjectsOfType<NpcController>();
                     foreach (NpcController npc in allNpcs)
                     {
-                        if (npc.npcAudioSource != null) npc.npcAudioSource.Stop();
+                        // if (npc.npcAudioSource != null) npc.npcAudioSource.Stop();
                     }
 
                     // 3. Play the game over sound

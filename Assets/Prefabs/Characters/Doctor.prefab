@@ -53,8 +53,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 0.2
+  MaxDistance: 8
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -66,20 +66,29 @@ AudioSource:
     - serializedVersion: 3
       time: 0
       value: 1
-      inSlope: 0
-      outSlope: 0
+      inSlope: -3.227792
+      outSlope: -3.227792
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.33333334
+      outWeight: 0.031052329
+    - serializedVersion: 3
+      time: 0.07281734
+      value: 0.11661437
+      inSlope: -0.39303616
+      outSlope: -0.39303616
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.09512121
     - serializedVersion: 3
       time: 1
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: -0.2627015
+      outSlope: -0.2627015
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0.09727024
       outWeight: 0.33333334
     m_PreInfinity: 2
     m_PostInfinity: 2
@@ -89,7 +98,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -104,7 +113,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.24722221
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -302,7 +311,6 @@ MonoBehaviour:
   chaseLoseDelay: 3
   warnRotationSpeed: 50
   chaseDistanceGlobal: 20
-  npcAudioSource: {fileID: 8830638500452108032}
   npcStepInterval: 0.45
   maxHearDistance: 12
 --- !u!114 &1188376504075542415
@@ -843,6 +851,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9193073139184277672, guid: 12dc1888cda72144e99bdf6564f6ac64, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5701181341028606944}
+    - targetCorrespondingSourceObject: {fileID: 8090217959642408005, guid: 12dc1888cda72144e99bdf6564f6ac64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9101024874500966977}
   m_SourcePrefab: {fileID: 100100000, guid: 12dc1888cda72144e99bdf6564f6ac64, type: 3}
 --- !u!224 &1113378133125646236 stripped
 RectTransform:
@@ -867,6 +878,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterContainer
   spumPrefab: {fileID: 7984906683917440981}
+--- !u!1 &5679287239763933763 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8090217959642408005, guid: 12dc1888cda72144e99bdf6564f6ac64, type: 3}
+  m_PrefabInstance: {fileID: 4510033940701060614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9101024874500966977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5679287239763933763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554ce3d5f62f466cbb4a0fc816b4296f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Utils.FunctionCaller
+  footstepSource: {fileID: 8830638500452108032}
+  footstepClip: {fileID: 8300000, guid: d4dc2254cdb6eab439753d43ff5ef8de, type: 3}
 --- !u!114 &7984906683917440981 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5784536909686213075, guid: 12dc1888cda72144e99bdf6564f6ac64, type: 3}
