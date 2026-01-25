@@ -2,6 +2,8 @@ using System.Collections;
 using Cooperation;
 using UnityEngine;
 using LLM;
+using System;
+using NPCTextUI;
 
 namespace FiniteStateMachine
 {
@@ -38,6 +40,12 @@ namespace FiniteStateMachine
                             " Generate sentences no longer than 10 words";
         }
 
+        public void SetUserParameters(String newName, String newUserPrompt)
+        {
+            npcName = newName;
+            userPrompt = newUserPrompt;
+        }
+
         [System.Obsolete]
         private void Update()
         {
@@ -66,8 +74,11 @@ namespace FiniteStateMachine
 
                 string message = task.Result;
                 BlackboardSystem.Instance.AddChatHistory(npcName, message);
-                if (textBubble != null)
-                    textBubble.SetupText(message);
+                // if (textBubble != null)
+                //     textBubble.SetupText(message);
+                if (NPCTextBoxManager.Instance != null) {
+                    NPCTextBoxManager.Instance.AddTextBox(npcName, message);
+                }
             }
         }
     }
