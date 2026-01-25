@@ -29,8 +29,11 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1;
         SceneChangeManager.Instance.GenerateNewSeed();
         Random.InitState(SceneChangeManager.Instance.seed);
+        var generatedMap = MapGenerator.Generate(SceneChangeManager.Instance.seed);
+        var mapAscii = generatedMap.ToAscii();
+        print(mapAscii);
         //TODO: implement navmesh logic, (perhaps in seperate class if needed)
-        mapParser.ParseMap(File.ReadAllText("Assets/Scripts/MapGeneration/map-sample.txt"));
+        mapParser.ParseMap(mapAscii);
         navMesh.transform.position = playerContainer.transform.position;
         navMesh.BuildNavMeshAsync();
         SpawnNpcs();

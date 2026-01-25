@@ -180,7 +180,7 @@ namespace MapGeneration
                     }
                 }
             }
-            ObstaclePlacer.Instance.GenerateFromCharMap(map);
+            if (ObstaclePlacer.Instance) ObstaclePlacer.Instance.GenerateFromCharMap(map);
             
         }
     }
@@ -197,7 +197,11 @@ public class MapParserEditor : Editor
 
         var mapParser = (MapParser)target;
 
-        if (GUILayout.Button("Parse Map")) mapParser.ParseMap(File.ReadAllText("Assets/Scripts/MapGeneration/map-sample.txt"));
+        if (GUILayout.Button("Parse Map"))
+        {
+            var generatedMap = MapGenerator.Generate();
+            mapParser.ParseMap(generatedMap.ToAscii());
+        }
     }
 }
 #endif
