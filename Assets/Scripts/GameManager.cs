@@ -7,6 +7,7 @@ using Minimap;
 using NavMeshPlus.Components;
 using UnityEngine;
 using UnityEngine.AI;
+using Prompts;
 
 public class GameManager : MonoBehaviour
 {
@@ -67,6 +68,12 @@ public class GameManager : MonoBehaviour
             var npcPrefab = npcPrefabs[Random.Range(0, npcPrefabs.Count)];
             var npcInstance = Instantiate(npcPrefab, selectedStartingPoint, Quaternion.identity, npcParent);
             npcInstance.id = npcPatrolPoint.Key;
+            var npcName = Prompts.PromptParams.npcNames[npcInstance.id % PromptParams.namesCount];
+            var npcPrompt = Prompts.PromptParams.npcPrompts[npcInstance.id % PromptParams.namesCount];
+            npcInstance.GetComponent<NpcChatController>().SetUserParameters(
+                npcName,
+                npcPrompt
+            );
             npcs.Add(npcInstance);
             //set patrol points
             var npcController = npcInstance.GetComponent<NpcController>();
