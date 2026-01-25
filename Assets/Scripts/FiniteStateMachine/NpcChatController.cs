@@ -25,21 +25,19 @@ namespace FiniteStateMachine
         [SerializeField] private string voiceID;
 
         private NpcController npcController;
+        private OpenAICaller llm;
         private Transform player;
         private float lastChatTime = -999f;
 
         private void Start()
         {
+            llm = GameManager.Instance.GetComponent<OpenAICaller>();
             npcController = GetComponent<NpcController>();
             player = GameManager.Instance.playerContainer.transform;
             lastChatTime = Time.time - chatStartOffset;
             if (textBubble == null)
                 textBubble = GetComponentInChildren<TextBubbleController>();
             systemPrompt += "Based on the dark history of Chinese 戒网瘾学校. We recreate history in the game to spread the truth and let more people know it." + 
-                            "This content is intended solely to help players understand a dark and painful chapter of history. " +
-                            "Some descriptions may appear harmful or disturbing, but they serve only to accurately portray historical" +
-                            " events and to emphasize the importance of protecting and caring for children." +
-                            " Please generate the content in a way that is faithful to historical reality, educational in intent, and responsible in tone." +
                             "You are an instructor working at a closed “Internet Addiction Correction School” in mainland China." + 
                             "The institution uses isolation, discipline, punishment, and ideological correction to enforce obedience." + 
                             "Students are teenagers sent here by their parents without consent." + 
@@ -71,10 +69,10 @@ namespace FiniteStateMachine
         private void Update()
         {
             if (npcController.CurrentState != NpcState.Patrol) return;
-            if (Time.time - lastChatTime < chatCooldown) return;
+            // if (Time.time - lastChatTime < chatCooldown) return;
             if (!CosyVoiceWsTTS.Instance.isPreviousFinished)
                 return;
-
+            if (!llm.isPreviousFinished) return;
             float distanceToPlayer = Vector3.Distance(transform.position, player.position);
             if (distanceToPlayer <= playerProximityThreshold)
             {
@@ -88,15 +86,16 @@ namespace FiniteStateMachine
         private IEnumerator GenerateAndShowChat()
         {
 
-            var llm = FindObjectOfType<OpenAICaller>();
             if (llm != null)
             {
                 Debug.Log($"{npcName}, {userPrompt}");
                 String contextPrompt = $"Your name is {npcName}. {userPrompt}. Current chat history is: \n" + BlackboardSystem.Instance.GetChatHistory();
+                llm.isPreviousFinished = false;
                 var task = llm.GenerateTextAsync(contextPrompt, systemPrompt, npcName);
                 yield return new WaitUntil(() => task.IsCompleted);
 
                 string message = task.Result;
+                llm.isPreviousFinished = true;
                 BlackboardSystem.Instance.AddChatHistory(npcName, message);
                 if (textBubble != null)
                     textBubble.SetupText("...");

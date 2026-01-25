@@ -34,6 +34,7 @@ namespace LLM
         private static string apiKey;
         private const string apiUrl = "https://api.openai.com/v1/chat/completions";
         private const string model = "gpt-5-mini"; // lightweight & fast enough for in-game use
+        public bool isPreviousFinished = true;
 
         private void Awake()
         {

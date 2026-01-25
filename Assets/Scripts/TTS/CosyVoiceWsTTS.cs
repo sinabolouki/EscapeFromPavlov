@@ -52,8 +52,8 @@ namespace TTS
         [Tooltip("3D spatial blend (1 = fully 3D, 0 = 2D).")] [Range(0f, 1f)]
         public float spatialBlend = 1f;
 
-        [Tooltip("Ring buffer seconds per channel. Larger = more jitter tolerance, more latency.")] [Range(0.2f, 5f)]
-        public float bufferSeconds = 1.0f;
+        [Tooltip("Ring buffer seconds per channel. Larger = more jitter tolerance, more latency.")] [Range(0.2f, 17f)]
+        public float bufferSeconds = 3.0f;
 
         [Header("Crossfade")]
         [Tooltip("Seconds to fade out old speaker and fade in new speaker.")] [Range(0.05f, 2f)]
@@ -66,7 +66,7 @@ namespace TTS
         public bool autoStopAfterFinish = true;
 
         [Tooltip("How much audio must be buffered before starting playback (seconds).")] [Range(0f, 0.5f)]
-        public float minBufferedSecondsToStart = 0.06f;
+        public float minBufferedSecondsToStart = 0.15f;
 
         public bool isPreviousFinished = true;
 
