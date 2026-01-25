@@ -16,6 +16,7 @@ namespace NPCTextUI
         private String chatHistory = "";
 
         public static NPCTextBoxManager Instance;
+        public float activeTransparency = 0.02f;
 
         private void Awake()
         {
@@ -39,7 +40,7 @@ namespace NPCTextUI
                 return;
             }
             Color newColor = GetComponent<UnityEngine.UI.Image>().color;
-            newColor.a = 0.075f;
+            newColor.a = activeTransparency;
             GetComponent<UnityEngine.UI.Image>().color = newColor;
 
             if (textItems[0] == null)
