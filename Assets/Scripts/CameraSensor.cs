@@ -12,6 +12,7 @@ public class CameraSensor : MonoBehaviour
     [SerializeField] private float detectionRange = 10f;
     [SerializeField] private float detectionAngle = 45f;
     [SerializeField] private LayerMask obstacleMask;
+    [SerializeField] private Transform raycastStartPoint;
 
     [Header("Sweep Settings")]
     [Tooltip("Should the camera rotate automatically back and forth?")]
@@ -76,13 +77,12 @@ public class CameraSensor : MonoBehaviour
         Vector2 toPlayer = _player.position - transform.position;
         float distance = toPlayer.magnitude;
         if (distance > detectionRange) return;
-
         Vector2 forward = _lightTransform.up;
         float angle = Vector2.Angle(forward, toPlayer.normalized);
         if (angle > detectionAngle / 2f) return;
 
         // Raycast to check obstacles
-        if (Physics2D.Raycast(transform.position, toPlayer.normalized, distance, obstacleMask))
+        if (Physics2D.Raycast(raycastStartPoint.position, toPlayer.normalized, distance, obstacleMask))
             return;
 
         // Throttle so we don't spam BlackboardSystem
