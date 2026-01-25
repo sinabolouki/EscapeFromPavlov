@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using ObstaclePlacement;
 using UnityEngine;
@@ -45,7 +46,7 @@ namespace MapGeneration
             // var lines = 
             var lines = msg;
             // var decodedLines = DecompressRle(lines, Height, Width).Split('\n');
-            var decodedLines = lines.Split('\n');
+            var decodedLines = lines.Split('\n').Select(s => s.ToCharArray()).ToArray();
             //create a new tilemap with the given width and height
             wallTilemap.ClearAllTiles();
             floorTilemap.ClearAllTiles();
@@ -56,6 +57,43 @@ namespace MapGeneration
             var map = new char[scale * Width][];
             for (var index = 0; index < scale * Width; index++) map[index] = new char[scale * Height];
             var spawnPoints = new List<Vector2>();
+            
+            //run 1: fix camera position
+            for (var y = 0; y < Height; y++)
+            {
+                var linesArray = decodedLines[Height - y - 1];
+                for (var x = 0; x < Width; x++)
+                {
+                    if (linesArray[x] == CAMERA)
+                    {
+                        //Check if three sides are walls, if so, change to wall, put camera on open side
+                        var checkWallDirections = new[] {Vector2.right, Vector2.up, Vector2.down, Vector2.left};
+                        var emptySide = Vector2.zero;
+                        var wallCount = 0;
+                        foreach (var direction in checkWallDirections)
+                        {
+                            var checkPos = new Vector2Int(x, y) + Vector2Int.RoundToInt(direction);
+                            if (decodedLines[Height - checkPos.y - 1][checkPos.x] == WALL)
+                            {
+                                wallCount++;
+                            }
+                            else
+                            {
+                                emptySide = direction;
+                            }
+                        }
+                        if (wallCount == 3)
+                        {
+                            linesArray[x] = WALL;
+                            var emptyPosCheck = new Vector2Int(x, y) + Vector2Int.RoundToInt(emptySide);
+                            print("emptySide" + emptySide);
+                            decodedLines[Height - emptyPosCheck.y - 1][emptyPosCheck.x] = CAMERA;
+                            break;
+                        }
+                    }
+                }
+            }
+            
             for (var y = 0; y < Height; y++)
             {
                 var linesArray = decodedLines[Height - y - 1];
