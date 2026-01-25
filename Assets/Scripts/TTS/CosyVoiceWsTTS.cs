@@ -68,6 +68,8 @@ namespace TTS
         [Tooltip("How much audio must be buffered before starting playback (seconds).")] [Range(0f, 0.5f)]
         public float minBufferedSecondsToStart = 0.06f;
 
+        public bool isPreviousFinished = true;
+
         // =========================================================
         // Singleton
         // =========================================================
@@ -374,6 +376,7 @@ namespace TTS
 
                     if (evt == "task-started" && !sentContinueAndFinish)
                     {
+                        isPreviousFinished = false;
                         // 2) continue-task (text)
                         string contJson = BuildContinueTaskJson(taskId, text);
                         await SendTextAsync(ws, contJson, ct);
@@ -386,6 +389,7 @@ namespace TTS
                     }
                     else if (evt == "task-finished")
                     {
+                        isPreviousFinished = true;
                         channel.TaskFinished = true;
                         break;
                     }

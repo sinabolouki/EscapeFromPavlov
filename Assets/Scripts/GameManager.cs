@@ -70,9 +70,11 @@ public class GameManager : MonoBehaviour
             npcInstance.id = npcPatrolPoint.Key;
             var npcName = Prompts.PromptParams.npcNames[npcInstance.id % PromptParams.namesCount];
             var npcPrompt = Prompts.PromptParams.npcPrompts[npcInstance.id % PromptParams.namesCount];
+            var voiceID = Prompts.PromptParams.voiceIDs[npcInstance.id % PromptParams.namesCount];
             npcInstance.GetComponent<NpcChatController>().SetUserParameters(
                 npcName,
-                npcPrompt
+                npcPrompt,
+                voiceID
             );
             npcs.Add(npcInstance);
             //set patrol points

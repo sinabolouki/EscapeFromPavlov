@@ -4,6 +4,7 @@ using UnityEngine;
 using LLM;
 using System;
 using NPCTextUI;
+using TTS;
 
 namespace FiniteStateMachine
 {
@@ -21,6 +22,7 @@ namespace FiniteStateMachine
         [SerializeField] private string systemPrompt;
         [SerializeField] private string userPrompt;
         [SerializeField] private string npcName;
+        [SerializeField] private string voiceID;
 
         private NpcController npcController;
         private Transform player;
@@ -58,10 +60,11 @@ namespace FiniteStateMachine
                             "Never explain or summarize. Never moralize unless defined by your character.";
         }
 
-        public void SetUserParameters(String newName, String newUserPrompt)
+        public void SetUserParameters(String newName, String newUserPrompt, String newVoiceID)
         {
             npcName = newName;
             userPrompt = newUserPrompt;
+            voiceID = newVoiceID;
         }
 
         [System.Obsolete]
@@ -69,6 +72,8 @@ namespace FiniteStateMachine
         {
             if (npcController.CurrentState != NpcState.Patrol) return;
             if (Time.time - lastChatTime < chatCooldown) return;
+            if (!CosyVoiceWsTTS.Instance.isPreviousFinished)
+                return;
 
             float distanceToPlayer = Vector3.Distance(transform.position, player.position);
             if (distanceToPlayer <= playerProximityThreshold)
@@ -97,6 +102,9 @@ namespace FiniteStateMachine
                     textBubble.SetupText("...");
                 if (NPCTextBoxManager.Instance != null) {
                     NPCTextBoxManager.Instance.AddTextBox(npcName, message);
+                }
+                if (CosyVoiceWsTTS.Instance != null) {
+                    CosyVoiceWsTTS.Instance.Speak(message, "你能否展示狂傲的情绪表达？", voiceID, transform);
                 }
             }
         }
