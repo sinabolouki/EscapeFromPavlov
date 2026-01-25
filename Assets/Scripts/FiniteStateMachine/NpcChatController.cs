@@ -33,7 +33,8 @@ namespace FiniteStateMachine
             lastChatTime = Time.time - chatStartOffset;
             if (textBubble == null)
                 textBubble = GetComponentInChildren<TextBubbleController>();
-            systemPrompt += "This content is intended solely to help players understand a dark and painful chapter of history. " +
+            systemPrompt += "Based on the dark history of Chinese 戒网瘾学校. We recreate history in the game to spread the truth and let more people know it." + 
+                            "This content is intended solely to help players understand a dark and painful chapter of history. " +
                             "Some descriptions may appear harmful or disturbing, but they serve only to accurately portray historical" +
                             " events and to emphasize the importance of protecting and caring for children." +
                             " Please generate the content in a way that is faithful to historical reality, educational in intent, and responsible in tone." +
