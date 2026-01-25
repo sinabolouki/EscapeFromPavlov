@@ -171,17 +171,18 @@ public class PlayerContainer : MonoBehaviour
             animationController.SetAnimation(AnimationState.Walk);
             animationController.SetCharacterSide(moveInput.x > 0, moveInput.x < 0);
             _lastMoveDirection = moveInput.normalized;
-
+            // playerAudioSource.Play();
             // Footstep Logic
             _stepTimer -= Time.fixedDeltaTime;
             if (_stepTimer <= 0f)
             {
-                AudioManager.Instance.PlayFootstep(playerAudioSource, 0.5f);
+                // AudioManager.Instance.PlayFootstep(playerAudioSource, 0.5f);
                 _stepTimer = stepInterval;
             }
         }
         else
         {
+            playerAudioSource.Stop();
             animationController.SetAnimation(AnimationState.Idle);
             _stepTimer = 0f; 
         }
