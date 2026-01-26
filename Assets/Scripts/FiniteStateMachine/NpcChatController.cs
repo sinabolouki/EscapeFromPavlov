@@ -29,6 +29,7 @@ namespace FiniteStateMachine
         private Transform player;
 
         public static bool IsPreviousChatFinished = true;
+        public static bool IsPreviousChaseChatFinished = true;
 
         public string[] chasingPhrases =
         {
@@ -76,16 +77,18 @@ namespace FiniteStateMachine
 
         private void Update()
         {
-            if (!IsPreviousChatFinished)
-                return;
             if (npcController.CurrentState == NpcState.Chase)
             {
-                IsPreviousChatFinished = false;
+                if (!IsPreviousChaseChatFinished)
+                    return;
+                IsPreviousChaseChatFinished = false;
                 int index = Random.Range(0, chasingPhrases.Length);
                 HandleMessageResult(chasingPhrases[index], "请非常生气地说一句话。", 1);
             }
             else if (npcController.CurrentState == NpcState.Patrol)
             {
+                if (!IsPreviousChatFinished)
+                    return;
                 float distanceToPlayer = Vector3.Distance(transform.position, player.position);
                 if (distanceToPlayer <= playerProximityThreshold)
                 {
@@ -120,6 +123,7 @@ namespace FiniteStateMachine
             }
             else
             {
+                IsPreviousChaseChatFinished = true;
                 IsPreviousChatFinished = true;
             }
         }
@@ -135,6 +139,7 @@ namespace FiniteStateMachine
                 Debug.LogException(task.Exception);
             }
             IsPreviousChatFinished = true;
+            IsPreviousChaseChatFinished = true;
         }
     }
 }
