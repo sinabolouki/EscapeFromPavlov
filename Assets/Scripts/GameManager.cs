@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using System.IO;
-using DefaultNamespace;
+using System.Threading;
 using FiniteStateMachine;
 using MapGeneration;
 using Minimap;
 using NavMeshPlus.Components;
 using UnityEngine;
-using UnityEngine.AI;
 using Prompts;
 
 public class GameManager : MonoBehaviour
@@ -22,7 +21,7 @@ public class GameManager : MonoBehaviour
     public NavMeshSurface navMesh;
     public Transform npcParent;
     public Transform cctvParent;
-    
+
     private Dictionary<int, List<Vector2>> _npcIdPatrols = new();
     private List<EnemyContainer> npcs = new();
 
@@ -40,16 +39,18 @@ public class GameManager : MonoBehaviour
         navMesh.transform.position = playerContainer.transform.position;
         navMesh.BuildNavMeshAsync();
         MiniMapController.Instance.InitializeMinimapDarkMask(playerContainer);
+        Interlocked.Exchange(ref NpcChatController.IsPreviousChaseChatFinished, 1);
+        Interlocked.Exchange(ref NpcChatController.IsPreviousChatFinished, 1);
         SpawnNpcs();
     }
-    
+
     public void SetPlayerSpawnPoint(Vector2 position)
     {
         if (playerContainer != null) return;
         var spawnPosition = new Vector3(position.x + 0.5f, position.y + 0.5f, 0);
         playerContainer = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
     }
-    
+
     public void AddNpcPatrolPoint(Vector2 position, int npcId)
     {
         var spawnPosition = new Vector3(position.x + 0.5f, position.y + 0.5f, 0);
@@ -62,7 +63,7 @@ public class GameManager : MonoBehaviour
         foreach (var npcPatrolPoint in _npcIdPatrols)
         {
             var startingPoints = npcPatrolPoint.Value;
-            
+
             // If NPC has only one patrol point, create a second point 1 unit away in random direction
             if (startingPoints.Count == 1)
             {
@@ -74,7 +75,7 @@ public class GameManager : MonoBehaviour
             }
             var selectedStartingPointId = Random.Range(0, startingPoints.Count);
             var selectedStartingPoint = startingPoints[selectedStartingPointId];
-            
+
             var npcPrefab = npcPrefabs[Random.Range(0, npcPrefabs.Count)];
             var npcInstance = Instantiate(npcPrefab, selectedStartingPoint, Quaternion.identity, npcParent);
             npcInstance.id = npcPatrolPoint.Key;
@@ -93,7 +94,7 @@ public class GameManager : MonoBehaviour
             npcController.PatrolIndex = (selectedStartingPointId + 1) % startingPoints.Count;
         }
     }
-    
+
     public void SpawnCameraSensor(Vector2 position, Vector2 wallDirection)
     {
         var spawnPosition = new Vector3(position.x, position.y, 0);

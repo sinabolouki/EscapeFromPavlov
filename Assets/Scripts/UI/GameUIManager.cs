@@ -1,9 +1,6 @@
-﻿using System;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.Timeline;
 
 namespace UI
 {
@@ -14,15 +11,15 @@ namespace UI
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private GameObject gameOverMenu;
         [SerializeField] private InputActionAsset inputActionAsset;
-        
+
         [Header("Game Over Menu Elements")]
         [SerializeField] private TextMeshProUGUI gameOverText;
         [SerializeField] private string winText = "You Win!";
         [SerializeField] private string loseText = "Game Over:(";
-        
-        
+
+
         private InputAction _pauseAction;
-        
+
         #region Singleton
 
         private static GameUIManager _instance;
@@ -48,7 +45,7 @@ namespace UI
             _pauseAction.Enable();
             _pauseAction.performed += OnPausePerformed;
         }
-        
+
         private void OnDisable()
         {
             _pauseAction.Disable();
@@ -83,7 +80,7 @@ namespace UI
         {
             SceneChangeManager.Instance.RestartScene(restartWithSameSeed);
         }
-        
+
         public void QuitGame()
         {
             Application.Quit();

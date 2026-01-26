@@ -29,8 +29,8 @@ namespace FiniteStateMachine
         private OpenAICaller llm;
         private Transform player;
 
-        private static int _isPreviousChatFinished = 1;      // 1 = true, 0 = false
-        private static int _isPreviousChaseChatFinished = 1; // 1 = true, 0 = false
+        public static int IsPreviousChatFinished = 1;      // 1 = true, 0 = false
+        public static int IsPreviousChaseChatFinished = 1; // 1 = true, 0 = false
 
         public string[] chasingPhrases =
         {
@@ -80,21 +80,21 @@ namespace FiniteStateMachine
         {
             if (npcController.CurrentState == NpcState.Chase)
             {
-                if (_isPreviousChatFinished == 0)
+                if (IsPreviousChatFinished == 0)
                     return;
-                Interlocked.Exchange(ref _isPreviousChatFinished, 0);
+                Interlocked.Exchange(ref IsPreviousChatFinished, 0);
                 int index = Random.Range(0, chasingPhrases.Length);
                 HandleMessageResult(chasingPhrases[index], "请非常生气地说一句话。", 1);
             }
             else if (npcController.CurrentState == NpcState.Patrol)
             {
-                if (_isPreviousChatFinished == 0)
+                if (IsPreviousChatFinished == 0)
                     return;
-                    
+
                 float distanceToPlayer = Vector3.Distance(transform.position, player.position);
                 if (distanceToPlayer <= playerProximityThreshold)
                 {
-                    Interlocked.Exchange(ref _isPreviousChatFinished, 0);
+                    Interlocked.Exchange(ref IsPreviousChatFinished, 0);
                     StartCoroutine(GenerateAndShowChat());
                 }
             }
@@ -124,8 +124,8 @@ namespace FiniteStateMachine
             }
             else
             {
-                Interlocked.Exchange(ref _isPreviousChaseChatFinished, 1);
-                Interlocked.Exchange(ref _isPreviousChatFinished, 1);
+                Interlocked.Exchange(ref IsPreviousChaseChatFinished, 1);
+                Interlocked.Exchange(ref IsPreviousChatFinished, 1);
             }
         }
 
@@ -139,8 +139,8 @@ namespace FiniteStateMachine
             {
                 Debug.LogException(task.Exception);
             }
-            Interlocked.Exchange(ref _isPreviousChatFinished, 1);
-            Interlocked.Exchange(ref _isPreviousChaseChatFinished, 1);
+            Interlocked.Exchange(ref IsPreviousChatFinished, 1);
+            Interlocked.Exchange(ref IsPreviousChaseChatFinished, 1);
         }
     }
 }
