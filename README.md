@@ -15,6 +15,7 @@ A 2D stealth game where a student attempts to escape from an internet addiction 
   - [Procedural Content Generation (PCG)](#procedural-content-generation-pcg)
   - [LLM Chatting System](#llm-chatting-system)
   - [Text-to-Speech (TTS) System](#text-to-speech-tts-system)
+  - [Minimap with Fog of War](#minimap-with-fog-of-war)
 - [Technical Implementation Details](#technical-implementation-details)
 - [Getting Started](#getting-started)
 
@@ -445,6 +446,97 @@ public string[] chasingPhrases = {
 
 ---
 
+### Minimap with Fog of War
+
+The game features a dynamic minimap system with progressive fog of war reveal, enhancing exploration and strategic gameplay.
+
+#### System Overview
+
+The minimap displays the procedurally generated map with a dark mask overlay that is progressively revealed as the player explores. This creates a classic "fog of war" effect commonly seen in strategy and stealth games.
+
+```mermaid
+flowchart LR
+    subgraph Textures["Texture Layers"]
+        Map["Map Texture\n(Full Layout)"]
+        Mask["Dark Mask Texture\n(Fog of War)"]
+    end
+    
+    subgraph Update["Per-Frame Update"]
+        Pos["Player Position"] --> Reveal["Reveal Radius\nCalculation"]
+        Reveal --> Clear["Clear Pixels\n(Set Alpha = 0)"]
+    end
+    
+    Map --> Composite["Composite\nDisplay"]
+    Mask --> Composite
+    Clear --> Mask
+```
+
+#### Implementation Details
+
+| Component | Description |
+|-----------|-------------|
+| **Map Texture** | Base layer showing the full procedurally generated layout |
+| **Dark Mask Texture** | Overlay texture initialized as fully opaque black |
+| **Reveal Range** | Configurable radius around player (default: 1 unit) |
+| **Scale Factor** | Mask resolution multiplier for smooth edges (default: 10x) |
+
+#### Fog Reveal Algorithm
+
+The system clears pixels within a square radius around the player's position each frame:
+
+```csharp
+private void UpdateDarkMask(Vector2 playerPos)
+{
+    for (int x = -soulRevealRange * darkMaskScale; x <= soulRevealRange * darkMaskScale; x++)
+    {
+        for (int y = -soulRevealRange * darkMaskScale; y <= soulRevealRange * darkMaskScale; y++)
+        {
+            int posX = Mathf.RoundToInt(playerPos.x * darkMaskScale) + x;
+            int posY = Mathf.RoundToInt(playerPos.y * darkMaskScale) + y;
+            if (posX >= 0 && posX < width * darkMaskScale && 
+                posY >= 0 && posY < height * darkMaskScale)
+            {
+                // Set alpha to 0 (transparent) to reveal the map underneath
+                _minimapDarkMaskTexture.SetPixel(posX, posY, new Color(0, 0, 0, 0));
+            }
+        }
+    }
+    _minimapDarkMaskTexture.Apply();
+}
+```
+
+#### Critical: Point Filter Mode
+
+A key technical decision is using **`FilterMode.Point`** for the dark mask texture:
+
+```csharp
+_minimapDarkMaskTexture.filterMode = FilterMode.Point;
+```
+
+**Why Point filtering matters:**
+
+| Filter Mode | Effect on Fog Edges |
+|-------------|--------------------|
+| **Bilinear** (default) | Blurry, smeared edges that look muddy when revealing |
+| **Point** ✓ | Crisp, pixel-perfect edges for smooth, clean fog removal |
+
+With Point filtering, each revealed pixel creates a clean boundary rather than blending with adjacent dark pixels. This results in:
+- **Smoother reveal animation**: No gradual blur artifacts at edges
+- **Cleaner visual style**: Matches the pixel-art aesthetic of 2D games
+- **Better performance**: No interpolation calculations needed
+
+#### Additional Features
+
+| Feature | Description |
+|---------|-------------|
+| **Player Marker** | Dynamic icon tracking player position in real-time |
+| **Scalable Display** | Automatic sizing based on map dimensions |
+| **Maximized View** | Toggle between corner minimap and fullscreen map view |
+
+[<Minimap showing partially revealed map with fog of war>]
+
+---
+
 ## Technical Implementation Details
 
 ### Project Structure
@@ -465,6 +557,9 @@ Assets/Scripts/
 ├── MapGeneration/
 │   ├── MapGenerator.cs       # PCG algorithm
 │   └── MapParser.cs          # Map instantiation
+├── UI/
+│   ├── MiniMapController.cs  # Fog of war minimap
+│   └── GameUIManager.cs      # HUD and menus
 └── ...
 ```
 
