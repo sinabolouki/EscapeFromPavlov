@@ -47,6 +47,12 @@ namespace NPCTextUI
             {
                 textItems.RemoveAt(0);
             }
+
+            if (textItems.Count >= 5)
+            {
+                Destroy(textItems[0].gameObject);
+                textItems.RemoveAt(0);
+            }
         }
 
         private void UpdateTextItemsDesiredPositions()
@@ -63,7 +69,7 @@ namespace NPCTextUI
         public void AddTextBox(String name, String phrase)
         {
             GameObject newItem = Instantiate(
-                npcTextItemPrefab, 
+                npcTextItemPrefab,
                 new Vector3(0, 0, 0),
                 Quaternion.identity,
                 transform
