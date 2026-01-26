@@ -4,7 +4,11 @@ using System.IO;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Cooperation;
+using FiniteStateMachine;
 using Newtonsoft.Json;
+using NPCTextUI;
+using TTS;
 using UnityEngine;
 
 namespace LLM
@@ -34,7 +38,6 @@ namespace LLM
         private static string apiKey;
         private const string apiUrl = "https://api.openai.com/v1/chat/completions";
         private const string model = "gpt-5-mini"; // lightweight & fast enough for in-game use
-        public bool isPreviousFinished = true;
 
         private void Awake()
         {
@@ -64,7 +67,7 @@ namespace LLM
         /// <summary>
         /// Generates text from the LLM based on a given prompt.
         /// </summary>
-        public async Task<string> GenerateTextAsync(string prompt,string systemPrompt, string npcName = "Guard")
+        public async Task<string> GenerateTextAsync(string prompt,string systemPrompt, string npcName = "Guard", NpcChatController npcChatController = null)
         {
             try
             {
@@ -97,6 +100,8 @@ namespace LLM
                 {
                     string message = result.choices[0].message.content.Trim();
                     Debug.Log($"[LLM] {npcName} says: {message}");
+                    if (npcChatController != null)
+                        npcChatController.HandleMessageResult(message);
                     return message;
                 }
 
@@ -108,5 +113,7 @@ namespace LLM
                 return "(Error getting response)";
             }
         }
+
+
     }
 }
