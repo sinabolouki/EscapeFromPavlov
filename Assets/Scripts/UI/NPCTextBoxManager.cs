@@ -25,7 +25,6 @@ namespace NPCTextUI
             }
 
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
 
         private void Update()

@@ -3,6 +3,7 @@ using Cooperation;
 using UnityEngine;
 using LLM;
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using NPCTextUI;
 using TTS;
@@ -28,8 +29,8 @@ namespace FiniteStateMachine
         private OpenAICaller llm;
         private Transform player;
 
-        public static bool IsPreviousChatFinished = true;
-        public static bool IsPreviousChaseChatFinished = true;
+        private static int _isPreviousChatFinished = 1;      // 1 = true, 0 = false
+        private static int _isPreviousChaseChatFinished = 1; // 1 = true, 0 = false
 
         public string[] chasingPhrases =
         {
@@ -79,21 +80,21 @@ namespace FiniteStateMachine
         {
             if (npcController.CurrentState == NpcState.Chase)
             {
-                if (!IsPreviousChaseChatFinished)
+                if (_isPreviousChatFinished == 0)
                     return;
-                IsPreviousChaseChatFinished = false;
+                Interlocked.Exchange(ref _isPreviousChatFinished, 0);
                 int index = Random.Range(0, chasingPhrases.Length);
                 HandleMessageResult(chasingPhrases[index], "请非常生气地说一句话。", 1);
             }
             else if (npcController.CurrentState == NpcState.Patrol)
             {
-                if (!IsPreviousChatFinished)
+                if (_isPreviousChatFinished == 0)
                     return;
+                    
                 float distanceToPlayer = Vector3.Distance(transform.position, player.position);
                 if (distanceToPlayer <= playerProximityThreshold)
                 {
-                    // Trigger chat
-                    IsPreviousChatFinished = false;
+                    Interlocked.Exchange(ref _isPreviousChatFinished, 0);
                     StartCoroutine(GenerateAndShowChat());
                 }
             }
@@ -123,8 +124,8 @@ namespace FiniteStateMachine
             }
             else
             {
-                IsPreviousChaseChatFinished = true;
-                IsPreviousChatFinished = true;
+                Interlocked.Exchange(ref _isPreviousChaseChatFinished, 1);
+                Interlocked.Exchange(ref _isPreviousChatFinished, 1);
             }
         }
 
@@ -138,8 +139,8 @@ namespace FiniteStateMachine
             {
                 Debug.LogException(task.Exception);
             }
-            IsPreviousChatFinished = true;
-            IsPreviousChaseChatFinished = true;
+            Interlocked.Exchange(ref _isPreviousChatFinished, 1);
+            Interlocked.Exchange(ref _isPreviousChaseChatFinished, 1);
         }
     }
 }
