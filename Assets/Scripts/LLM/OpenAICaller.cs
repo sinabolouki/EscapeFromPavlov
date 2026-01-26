@@ -4,7 +4,11 @@ using System.IO;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Cooperation;
+using FiniteStateMachine;
 using Newtonsoft.Json;
+using NPCTextUI;
+using TTS;
 using UnityEngine;
 
 namespace LLM
@@ -64,7 +68,7 @@ namespace LLM
         /// <summary>
         /// Generates text from the LLM based on a given prompt.
         /// </summary>
-        public async Task<string> GenerateTextAsync(string prompt,string systemPrompt, string npcName = "Guard")
+        public async Task<string> GenerateTextAsync(string prompt,string systemPrompt, string npcName = "Guard", NpcChatController npcChatController = null)
         {
             try
             {
@@ -97,6 +101,7 @@ namespace LLM
                 {
                     string message = result.choices[0].message.content.Trim();
                     Debug.Log($"[LLM] {npcName} says: {message}");
+                    HandleMessageResult(message, npcChatController);
                     return message;
                 }
 
@@ -106,6 +111,20 @@ namespace LLM
             {
                 Debug.LogError($"[OpenAICaller] Exception: {e.Message}");
                 return "(Error getting response)";
+            }
+        }
+
+        private void HandleMessageResult(string message, NpcChatController npcChatController)
+        {
+            isPreviousFinished = true;
+            BlackboardSystem.Instance.AddChatHistory(npcChatController.npcName, message);
+            if (npcChatController.textBubble != null)
+                npcChatController.textBubble.SetupText("...");
+            if (NPCTextBoxManager.Instance != null) {
+                NPCTextBoxManager.Instance.AddTextBox(npcChatController.npcName, message);
+            }
+            if (CosyVoiceWsTTS.Instance != null) {
+                CosyVoiceWsTTS.Instance.Speak(message, "你能否展示狂傲的情绪表达？", npcChatController.voiceID, npcChatController.transform);
             }
         }
     }
