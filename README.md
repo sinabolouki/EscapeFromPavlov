@@ -2,7 +2,7 @@
 
 A 2D stealth game where a student attempts to escape from an internet addiction rehabilitation school. The game serves as a technical demonstration of modern AI techniques applied to game development, including Finite State Machines (FSM), Blackboard Systems, Procedural Content Generation (PCG), Large Language Model (LLM) integration, and real-time Text-to-Speech (TTS).
 
-[<Main game screen showing the player navigating through the procedurally generated facility>]
+![gameplay0](_attachments/README/vlcsnap-2026-01-26-21h38m13s473.png)
 
 ---
 
@@ -27,13 +27,15 @@ A 2D stealth game where a student attempts to escape from an internet addiction 
 
 ### Core Gameplay Features
 
-- **Stealth Mechanics**: Hide from guard line-of-sight, use obstacles for cover
+- **Stealth Mechanics**: Hide from guard line-of-sight, use obstacles for cover, or use maximum 3 tranquilizer syringes to disable guards temporarily for improving fault tolerance.
 - **Procedurally Generated Maps**: Each playthrough features a unique facility layout
 - **Intelligent NPCs**: Guards exhibit realistic patrol and investigation behaviors
 - **Dynamic AI Conversations**: Guards converse with each other using LLM-generated dialogue
 - **Real-time Voice Acting**: All NPC dialogue is voiced using AI text-to-speech
 
-[<Gameplay showing a player hiding from patrolling guards>]
+![stand-with-camera-and-npc-sight](_attachments/README/vlcsnap-2026-01-26-21h40m54s138.png)
+![tranquilizer](_attachments/README/vlcsnap-2026-01-26-21h39m16s501.png)
+![exit](_attachments/README/vlcsnap-2026-01-26-21h42m08s562.png)
 
 ---
 
@@ -114,7 +116,7 @@ private bool CanSeePlayer()
 }
 ```
 
-[<Guard vision cone visualization showing the detection area>]
+![chasing](_attachments/README/vlcsnap-2026-01-26-21h38m33s849.png)
 
 ---
 
@@ -241,7 +243,7 @@ The system pre-computes a threat heatmap considering:
 - **Distance Falloff**: `1 / (1 + 0.09 * distance)`
 - **Angular Falloff**: Reduced threat at cone edges
 
-[<Generated map visualization showing rooms, corridors, and threat heatmap overlay>]
+![map](_attachments/README/image.png)
 
 ---
 
@@ -442,7 +444,8 @@ public string[] chasingPhrases = {
 };
 ```
 
-[<NPC speaking with visible text bubble showing the dialogue>]
+![chat](_attachments/README/image-1.png)
+![chat-chasing](_attachments/README/image-3.png)
 
 ---
 
@@ -533,7 +536,7 @@ With Point filtering, each revealed pixel creates a clean boundary rather than b
 | **Scalable Display** | Automatic sizing based on map dimensions |
 | **Maximized View** | Toggle between corner minimap and fullscreen map view |
 
-[<Minimap showing partially revealed map with fog of war>]
+![minimap](_attachments/README/image-2.png)
 
 ---
 
