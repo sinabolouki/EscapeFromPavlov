@@ -62,6 +62,16 @@ public class GameManager : MonoBehaviour
         foreach (var npcPatrolPoint in _npcIdPatrols)
         {
             var startingPoints = npcPatrolPoint.Value;
+            
+            // If NPC has only one patrol point, create a second point 1 unit away in random direction
+            if (startingPoints.Count == 1)
+            {
+                var originalPoint = startingPoints[0];
+                var randomAngle = Random.Range(0f, 2f * Mathf.PI);
+                var offset = new Vector2(Mathf.Cos(randomAngle), Mathf.Sin(randomAngle));
+                var secondPoint = originalPoint + offset;
+                startingPoints.Add(secondPoint);
+            }
             var selectedStartingPointId = Random.Range(0, startingPoints.Count);
             var selectedStartingPoint = startingPoints[selectedStartingPointId];
             
