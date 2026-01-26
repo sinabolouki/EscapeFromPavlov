@@ -1,5 +1,11 @@
 # Escape From Pavlov
 
+**Yifei Liu, Andrey Roytman, Alexandru Mircea Ulesa, Sina Bolouki**
+
+*This project uses fictional reconstruction to examine the historical phenomenon of behavioral correction institutions, aiming to encourage critical reflection through interactive storytelling.*
+
+---
+
 A 2D stealth game where a student attempts to escape from an internet addiction rehabilitation school. The game serves as a technical demonstration of modern AI techniques applied to game development, including Finite State Machines (FSM), Blackboard Systems, Procedural Content Generation (PCG), Large Language Model (LLM) integration, and real-time Text-to-Speech (TTS).
 
 ![gameplay0](_attachments/README/vlcsnap-2026-01-26-21h38m13s473.png)
@@ -34,7 +40,9 @@ A 2D stealth game where a student attempts to escape from an internet addiction 
 - **Real-time Voice Acting**: All NPC dialogue is voiced using AI text-to-speech
 
 ![stand-with-camera-and-npc-sight](_attachments/README/vlcsnap-2026-01-26-21h40m54s138.png)
+
 ![tranquilizer](_attachments/README/vlcsnap-2026-01-26-21h39m16s501.png)
+
 ![exit](_attachments/README/vlcsnap-2026-01-26-21h42m08s562.png)
 
 ---
@@ -445,6 +453,7 @@ public string[] chasingPhrases = {
 ```
 
 ![chat](_attachments/README/image-1.png)
+
 ![chat-chasing](_attachments/README/image-3.png)
 
 ---
@@ -624,7 +633,3 @@ Key parameters can be adjusted in the Unity Inspector:
 ## Credits
 
 Developed as a technical demonstration for AI in Games coursework, showcasing the integration of multiple AI systems into a cohesive gameplay experience.
-
----
-
-*This project uses fictional reconstruction to examine the historical phenomenon of behavioral correction institutions, aiming to encourage critical reflection through interactive storytelling.*
