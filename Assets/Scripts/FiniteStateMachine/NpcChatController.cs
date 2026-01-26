@@ -3,8 +3,10 @@ using Cooperation;
 using UnityEngine;
 using LLM;
 using System;
+using System.Threading.Tasks;
 using NPCTextUI;
 using TTS;
+using Random = UnityEngine.Random;
 
 namespace FiniteStateMachine
 {
@@ -26,6 +28,21 @@ namespace FiniteStateMachine
         private OpenAICaller llm;
         private Transform player;
 
+        public static bool IsPreviousChatFinished = true;
+
+        public string[] chasingPhrases =
+        {
+            "You can't escape me!",
+            "I'll catch you!",
+            "Running won't help you!",
+            "You're not getting away!",
+            "I see you there!",
+            "He’s over there! ",
+            "Don’t let him get away! ",
+            "Move! ",
+            "Catch him!"
+        };
+
         private void Start()
         {
             llm = GameManager.Instance.GetComponent<OpenAICaller>();
@@ -34,17 +51,19 @@ namespace FiniteStateMachine
             if (textBubble == null)
                 textBubble = GetComponentInChildren<TextBubbleController>();
             systemPrompt += @"
-                        This project uses fictional reconstruction to examine the historical phenomenon of “Internet Addiction Correction Schools” in mainland China, aiming to encourage critical reflection.
+                        This game project uses fictional reconstruction to examine the historical phenomenon of “Internet Addiction Correction Schools” in mainland China, aiming to encourage critical reflection.
                         
-                        You are a staff member working at a closed behavioral correction institution for teenagers. Students are sent here by their parents without meaningful consent. The institution emphasizes discipline, isolation, ideological instruction, and behavioral reform.
+                        You are play an role of NPC who is a staff member working at a closed behavioral correction institution for teenagers. Students are sent here by their parents without meaningful consent. The institution emphasizes discipline, isolation, ideological instruction, and behavioral reform.
                         
-                        You need chat with other stuff and reflect your daily work. Your tone is 狂傲的吹嘘闲聊.
+                        You need chat with other stuff. Your tone is 狂傲的吹嘘闲聊.
 
-                        bureaucratic justification, normalization of institutional practices, discussion of students’ behavior and “management measures” in vague, non-graphic terms.
+                        Discuss the students’ behavior and “management measures” in not vague and not non-graphic terms. Or discuss something more daily life. You can continue previous topic based on chat history or start a new topic randomly and ignore chat history.
                         
-                        Maintain a restrained, institutional voice. Imply severity through atmosphere and language rather than explicit acts.
+                        Imply severity through atmosphere and language rather than explicit acts.
                         
                         Each response must be between 20–30 English words. Never exceed 30 words. Prefer concision when appropriate.
+
+                        Only response the sentences will say, and not add self name prefix.
                         ";
         }
 
@@ -57,16 +76,23 @@ namespace FiniteStateMachine
 
         private void Update()
         {
-            if (npcController.CurrentState != NpcState.Patrol) return;
-            // if (Time.time - lastChatTime < chatCooldown) return;
-            if (!CosyVoiceWsTTS.Instance.isPreviousFinished)
+            if (!IsPreviousChatFinished)
                 return;
-            if (!llm.isPreviousFinished) return;
-            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-            if (distanceToPlayer <= playerProximityThreshold)
+            if (npcController.CurrentState == NpcState.Chase)
             {
-                // Trigger chat
-                StartCoroutine(GenerateAndShowChat());
+                IsPreviousChatFinished = false;
+                int index = Random.Range(0, chasingPhrases.Length);
+                HandleMessageResult(chasingPhrases[index], "请非常生气地说一句话。", 1);
+            }
+            else if (npcController.CurrentState == NpcState.Patrol)
+            {
+                float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+                if (distanceToPlayer <= playerProximityThreshold)
+                {
+                    // Trigger chat
+                    IsPreviousChatFinished = false;
+                    StartCoroutine(GenerateAndShowChat());
+                }
             }
         }
 
@@ -76,10 +102,39 @@ namespace FiniteStateMachine
             {
                 Debug.Log($"{npcName}, {userPrompt}");
                 String contextPrompt = $"Your name is {npcName}. {userPrompt}. Current chat history is: \n" + BlackboardSystem.Instance.GetChatHistory();
-                llm.isPreviousFinished = false;
                 var task = llm.GenerateTextAsync(contextPrompt, systemPrompt, npcName, this);
                 yield return new WaitUntil(() => task.IsCompleted);
             }
+        }
+
+        public void HandleMessageResult(string message, string instruction = "用自然亲切的闲聊风格叙述。", int priority = 0)
+        {
+            BlackboardSystem.Instance.AddChatHistory(npcName, message);
+            if (textBubble != null)
+                textBubble.SetupText("...");
+            if (NPCTextBoxManager.Instance != null) {
+                NPCTextBoxManager.Instance.AddTextBox(npcName, message);
+            }
+            if (CosyVoiceWsTTS.Instance != null) {
+                StartCoroutine(Speak(message, instruction, voiceID, transform, priority));
+            }
+            else
+            {
+                IsPreviousChatFinished = true;
+            }
+        }
+
+        public IEnumerator Speak(string text, string instruction, string voiceId, Transform npcTransform, int priority)
+        {
+            Task task = CosyVoiceWsTTS.Instance.SpeakAsync(text, instruction, voiceId, npcTransform, priority);
+
+            yield return new WaitUntil(() => task.IsCompleted);
+
+            if (task.Exception != null)
+            {
+                Debug.LogException(task.Exception);
+            }
+            IsPreviousChatFinished = true;
         }
     }
 }

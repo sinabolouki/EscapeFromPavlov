@@ -38,7 +38,6 @@ namespace LLM
         private static string apiKey;
         private const string apiUrl = "https://api.openai.com/v1/chat/completions";
         private const string model = "gpt-5-mini"; // lightweight & fast enough for in-game use
-        public bool isPreviousFinished = true;
 
         private void Awake()
         {
@@ -101,7 +100,8 @@ namespace LLM
                 {
                     string message = result.choices[0].message.content.Trim();
                     Debug.Log($"[LLM] {npcName} says: {message}");
-                    HandleMessageResult(message, npcChatController);
+                    if (npcChatController != null)
+                        npcChatController.HandleMessageResult(message);
                     return message;
                 }
 
@@ -114,18 +114,6 @@ namespace LLM
             }
         }
 
-        private void HandleMessageResult(string message, NpcChatController npcChatController)
-        {
-            isPreviousFinished = true;
-            BlackboardSystem.Instance.AddChatHistory(npcChatController.npcName, message);
-            if (npcChatController.textBubble != null)
-                npcChatController.textBubble.SetupText("...");
-            if (NPCTextBoxManager.Instance != null) {
-                NPCTextBoxManager.Instance.AddTextBox(npcChatController.npcName, message);
-            }
-            if (CosyVoiceWsTTS.Instance != null) {
-                CosyVoiceWsTTS.Instance.Speak(message, "你能否展示狂傲的情绪表达？", npcChatController.voiceID, npcChatController.transform);
-            }
-        }
+
     }
 }

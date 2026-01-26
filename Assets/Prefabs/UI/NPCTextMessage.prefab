@@ -149,5 +149,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 862805f519ab89eb68941ef6bd565fb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fadeOutTime: 7.5
-  fadeOutSpeed: 0.5
+  fadeOutTime: 20
+  fadeOutSpeed: 1
